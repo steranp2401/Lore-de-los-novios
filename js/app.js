@@ -19,13 +19,63 @@ const BOOK_PAGES = [
     available: true
   },
   {
-    chapter: "Capítulo II · Próximamente",
-    title: "Crónicas del Bosque",
+    chapter: "Capítulo II · Vida Acogedora",
+    title: "Animal Crossing",
     description:
-      "Página reservada para tu siguiente juego de rol o vida acogedora. Cuando quieras añadirlo, solo hay que enlazar su HTML.",
-    image: "",
-    url: "",
-    cta: "En preparación",
+      "Diario de la isla, vecinos, colecciones, calendario de estaciones, planos y recuerdos del campamento.",
+    image: "assets/games/animal-crossing.jpg",
+    url: "html/animal-crossing.html",
+    cta: "Próximamente",
+    available: false
+  },
+  {
+    chapter: "Capítulo III · Rivellon",
+    title: "Divinity: Original Sin 2",
+    description:
+      "Crónicas del grupo, pactos, builds, decisiones de origen y batallas tácticas por turnos.",
+    image: "assets/games/divinity-os2.jpg",
+    url: "html/divinity.html",
+    cta: "Próximamente",
+    available: false
+  },
+  {
+    chapter: "Capítulo IV · Thedas",
+    title: "Dragon Age: Inquisition",
+    description:
+      "Informes de la Inquisición, compañeros, romances, fortalezas y decisiones del Consejo.",
+    image: "assets/games/dragon-age.jpg",
+    url: "html/dragon-age.html",
+    cta: "Próximamente",
+    available: false
+  },
+  {
+    chapter: "Capítulo V · Tamriel Norte",
+    title: "Skyrim",
+    description:
+      "Registro del Sangre de Dragón, gremios, casas, gritos y rutas por las montañas nevadas.",
+    image: "assets/games/skyrim.jpg",
+    url: "html/skyrim.html",
+    cta: "Próximamente",
+    available: false
+  },
+  {
+    chapter: "Capítulo VI · Cyrodiil",
+    title: "Oblivion",
+    description:
+      "Memorias de la Crisis de Oblivion, cofradías, reliquias y andanzas por Ciudad Imperial.",
+    image: "assets/games/oblivion.jpg",
+    url: "html/oblivion.html",
+    cta: "Próximamente",
+    available: false
+  },
+  {
+    chapter: "Capítulo VII · Relato Abierto",
+    title: "Tale of...",
+    description:
+      "Tomo reservado para tu historia de Tale of (puedes renombrar el título o enlazar su bitácora cuando la crees).",
+    image: "assets/games/tale-of.jpg",
+    url: "html/tale-of.html",
+    cta: "Próximamente",
     available: false
   }
 ];
