@@ -3,74 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animal Crossing — Diario de la Isla</title>
+  <title>Animal Crossing · Registro de jueguitos</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fondamento:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="has-fixed-header game-page theme-ac" data-base="../" data-game="ac">
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
 
   <section class="hero game-hero-ac">
-    <div class="hero-crest">🍃 Isla &amp; Campamento</div>
-    <h2>Diario de la Isla · Animal Crossing</h2>
-    <p>Vecinos, proyectos de decoración, colecciones del museo y recuerdos de cada estación.</p>
-    <button class="btn-hero" id="openJournalModalBtn">+ Nueva nota de isla</button>
+    <span class="hero-crest">Capítulo II · Isla y Vecinos</span>
+    <h2>Animal Crossing</h2>
+    <p>Vecinos de la isla, mapas, caminos e ideas de diseño.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn-hero" id="openVillagerModalBtn">+ Añadir vecino</button>
+      <button type="button" class="btn-hero" id="openDesignModalBtn">+ Añadir diseño / mapa</button>
+    </div>
   </section>
 
   <div class="top-controls">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="gameSearchInput" placeholder="Buscar vecino, proyecto, bicho, recuerdo...">
+      <input type="search" id="acSearch" placeholder="Buscar vecino, especie o diseño...">
     </div>
     <div class="stats-badges">
-      <span class="stat-pill">Entradas: <strong id="statGameEntries">0</strong></span>
-      <span class="stat-pill">Temporada: <strong>Bosque</strong></span>
+      <div class="stat-pill">Vecinos: <strong id="statVillagers">0</strong></div>
+      <div class="stat-pill">Diseños: <strong id="statDesigns">0</strong></div>
     </div>
   </div>
 
-  <div class="main-layout">
-    <nav class="sims-sidebar">
-      <button class="nav-card active" data-game-tab="all"><div class="card-icon-box">🌿</div><h3>Todo</h3><p>Visión general de la isla.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Vecino"><div class="card-icon-box">🏡</div><h3>Vecinos</h3><p>Aldeanos, regalos y casas.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Proyecto"><div class="card-icon-box">🪵</div><h3>Proyectos</h3><p>Puentes, rampas y zonas.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Colección"><div class="card-icon-box">🦋</div><h3>Museo</h3><p>Fósiles, peces y arte.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-    </nav>
-    <main>
-      <section class="tab-content active">
-        <div class="tree-header-flex">
-          <div><h3>Cuaderno de Sherwood / Isla</h3><p>Guardado local por navegador</p></div>
-          <button class="action-btn" id="openJournalModalBtnInline">+ Añadir entrada</button>
-        </div>
-        <div class="cards-grid" id="journalGrid"></div>
-      </section>
-    </main>
-  </div>
+  <main class="main-layout">
+    <aside class="sims-sidebar">
+      <button type="button" class="nav-card active" data-ac-tab="villagers">
+        <div class="card-icon-box">🏡</div>
+        <h3>Vecinos</h3>
+        <p>Fotos, especie y personalidad.</p>
+        <div class="card-action-row"><span>Ver</span><span>→</span></div>
+      </button>
+      <button type="button" class="nav-card" data-ac-tab="designs">
+        <div class="card-icon-box">🗺️</div>
+        <h3>Diseños y Mapas</h3>
+        <p>Ideas, códigos y capturas.</p>
+        <div class="card-action-row"><span>Ver</span><span>→</span></div>
+      </button>
+    </aside>
 
-  <div class="modal-overlay" id="journalModal">
+    <section class="tab-content active">
+      <div class="cards-grid" id="acGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Vecino -->
+  <div class="modal-overlay" id="villagerModal">
     <div class="modal-card">
-      <h2>Nueva entrada · Animal Crossing</h2>
-      <form id="journalForm">
-        <div class="form-group"><label>Título:</label><input type="text" id="journalTitle" required placeholder="Ej: Cascada de Canela"></div>
-        <div class="form-group">
-          <label>Categoría:</label>
-          <select id="journalMeta">
-            <option value="Vecino">Vecino</option>
-            <option value="Proyecto">Proyecto</option>
-            <option value="Colección">Colección</option>
-            <option value="Recuerdo">Recuerdo</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Notas:</label><textarea id="journalDesc" rows="4" required placeholder="Detalles, ideas o regalos..."></textarea></div>
+      <h3 style="font-family:'Fondamento',cursive;margin-bottom:12px;">Añadir vecino</h3>
+      <form id="villagerForm">
+        <div class="form-group"><label>Nombre</label><input type="text" id="vName" required></div>
+        <div class="form-group"><label>URL de imagen</label><input type="url" id="vImage" placeholder="https://..."></div>
+        <div class="form-group"><label>Especie</label><input type="text" id="vSpecies" placeholder="Gato, Lobo, Perro..."></div>
+        <div class="form-group"><label>Personalidad</label><input type="text" id="vPersonality" placeholder="Dulce, Alegre, Gruñón..."></div>
+        <div class="form-group"><label>Notas</label><textarea id="vNotes" rows="3"></textarea></div>
         <div class="modal-actions">
-          <button type="button" class="cancel-btn" id="closeJournalModalBtn">Cancelar</button>
+          <button type="button" class="cancel-btn" id="closeVillagerModalBtn">Cancelar</button>
           <button type="submit" class="action-btn">Guardar</button>
         </div>
       </form>
     </div>
   </div>
+
+  <!-- Modal Diseño / Mapa -->
+  <div class="modal-overlay" id="designModal">
+    <div class="modal-card">
+      <h3 style="font-family:'Fondamento',cursive;margin-bottom:12px;">Añadir diseño o mapa</h3>
+      <form id="designForm">
+        <div class="form-group"><label>Título</label><input type="text" id="dTitle" required></div>
+        <div class="form-group"><label>URL de imagen</label><input type="url" id="dImage" placeholder="https://..."></div>
+        <div class="form-group"><label>Tipo</label>
+          <select id="dType">
+            <option value="Mapa">Mapa</option>
+            <option value="Zona">Zona</option>
+            <option value="Camino">Camino</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Idea">Idea</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Código (MO-XXXX / MA-XXXX)</label><input type="text" id="dCode"></div>
+        <div class="form-group"><label>Notas</label><textarea id="dNotes" rows="3"></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeDesignModalBtn">Cancelar</button>
+          <button type="submit" class="action-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="../js/app.js"></script>
 </body>
 </html>
-
