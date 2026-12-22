@@ -20,7 +20,7 @@
     </div>
 
     <div class="book-arena" id="bookArena">
-      <!-- LIBRO CERRADO (COMPACTO) -->
+      <!-- LIBRO CERRADO -->
       <div class="book-closed-wrap" id="bookClosedWrap">
         <button type="button" class="book-cover-closed" id="openBookBtn" aria-label="Abrir el grimorio">
           <span class="cover-corner tl">❧</span>
@@ -33,19 +33,24 @@
         </button>
       </div>
 
-      <!-- LIBRO ABIERTO -->
+      <!-- LIBRO ABIERTO DE DOS HOJAS TÁCTILES -->
       <div class="book-open-wrap is-hidden" id="bookOpenWrap">
-        <div class="book-frame" id="bookFrame">
-          <div class="book-spine"></div>
-          <div class="book-page" id="bookPage"></div>
-          <div class="page-leaf" id="pageLeaf" aria-hidden="true"></div>
+        <div class="book-topbar">
+          <div class="book-dots" id="bookDots" aria-label="Índice de capítulos"></div>
+          <button type="button" class="book-close-btn" id="closeBookBtn">Cerrar libro</button>
         </div>
 
-        <div class="book-controls-bar">
-          <button type="button" class="book-nav-btn" id="prevPageBtn">‹ Anterior</button>
-          <div class="book-dots" id="bookDots" aria-label="Selector de páginas"></div>
-          <button type="button" class="book-nav-btn" id="nextPageBtn">Siguiente ›</button>
-          <button type="button" class="book-close-btn" id="closeBookBtn">Cerrar</button>
+        <div class="book-spread-shell" id="bookSpreadShell">
+          <div class="book-gutter" aria-hidden="true"></div>
+
+          <!-- HOJA IZQUIERDA (TOCABLE PARA IR ATRÁS) -->
+          <div class="book-leaf book-leaf--left" id="leftPage" role="button" tabindex="0" aria-label="Página anterior"></div>
+
+          <!-- HOJA DERECHA (TOCABLE PARA IR ADELANTE) -->
+          <div class="book-leaf book-leaf--right" id="rightPage" role="button" tabindex="0" aria-label="Página siguiente"></div>
+
+          <!-- HOJA 3D EN MOVIMIENTO AL PASAR -->
+          <div class="flip-sheet" id="flipSheet" aria-hidden="true"></div>
         </div>
       </div>
     </div>
