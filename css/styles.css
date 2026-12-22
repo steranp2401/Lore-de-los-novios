@@ -433,3 +433,50 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   .main-layout { grid-template-columns: 1fr; gap: 16px; padding: 0 12px; }
   .top-controls { padding: 0 12px; }
 }
+
+
+.hero-crest {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  border: 1px solid currentColor;
+  color: var(--theme-accent);
+  background: rgba(251, 246, 235, 0.72);
+}
+
+.game-hero-ac {
+  background: radial-gradient(circle at 50% 20%, #eef7e8 0%, #c8dfc0 65%, #9ec29a 100%);
+  border-bottom: 4px solid #3d7a4a;
+}
+
+.game-hero-divinity {
+  background: radial-gradient(circle at 50% 20%, #3a231d 0%, #241410 70%, #140b09 100%);
+  border-bottom: 4px solid #c47a45;
+}
+.game-hero-divinity h2, .game-hero-divinity p { color: #f6ead8; }
+
+.game-hero-dragonage {
+  background: radial-gradient(circle at 50% 20%, #4b1824 0%, #260d14 70%, #14060a 100%);
+  border-bottom: 4px solid #d4af5a;
+}
+.game-hero-dragonage h2, .game-hero-dragonage p { color: #f7ece8; }
+
+.game-hero-skyrim {
+  background: radial-gradient(circle at 50% 20%, #dce8f2 0%, #9ab4c9 65%, #5c7c96 100%);
+  border-bottom: 4px solid #2b4e6b;
+}
+
+.game-hero-oblivion {
+  background: radial-gradient(circle at 50% 20%, #f8edd2 0%, #e1c78e 65%, #b89146 100%);
+  border-bottom: 4px solid #8c5d14;
+}
+
+.game-hero-taleof {
+  background: radial-gradient(circle at 50% 20%, #efe7f7 0%, #d5c5e8 65%, #a892c4 100%);
+  border-bottom: 4px solid #5e437a;
+}
