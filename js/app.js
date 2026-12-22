@@ -11,100 +11,135 @@ const BOOK_PAGES = [
   {
     chapter: "Capítulo I · Legado y Lore",
     title: "Los Sims",
-    description:
-      "La Profecía del Primogénito: capítulos, fichas de Sims, árbol genealógico con parejas, animalines y residencias.",
+    description: "La Profecía del Primogénito: capítulos, fichas de Sims, árbol genealógico con parejas, animalines y residencias.",
     image: "assets/games/sims.jpg",
     url: "html/sims.html",
     cta: "Abrir bitácora de Los Sims",
-    available: true
+    accent: "#2f6f7e",
+    glow: "rgba(47, 111, 126, 0.28)",
+    badgeBg: "rgba(47, 111, 126, 0.16)",
+    paper: "#f5f9fa",
+    gradient: "linear-gradient(135deg, #1b434d, #2f6f7e)",
+    icon: "💎"
   },
   {
-    chapter: "Capítulo II · Vida Acogedora",
+    chapter: "Capítulo II · Isla y Vecinos",
     title: "Animal Crossing",
-    description:
-      "Diario de la isla, vecinos, colecciones, calendario de estaciones, planos y recuerdos del campamento.",
+    description: "Cuaderno de campamento, vecinos, estaciones, colecciones y paseos bajo los pinos.",
     image: "assets/games/animal-crossing.jpg",
     url: "html/animal-crossing.html",
-    cta: "Próximamente",
-    available: false
+    cta: "Abrir diario de la isla",
+    accent: "#3d7a4a",
+    glow: "rgba(61, 122, 74, 0.28)",
+    badgeBg: "rgba(61, 122, 74, 0.16)",
+    paper: "#f7faf4",
+    gradient: "linear-gradient(135deg, #24472c, #4b8255)",
+    icon: "🍃"
   },
   {
     chapter: "Capítulo III · Rivellon",
     title: "Divinity: Original Sin 2",
-    description:
-      "Crónicas del grupo, pactos, builds, decisiones de origen y batallas tácticas por turnos.",
+    description: "Crónicas del grupo, pactos elementales, builds y decisiones que marcaron el viaje.",
     image: "assets/games/divinity-os2.jpg",
     url: "html/divinity.html",
-    cta: "Próximamente",
-    available: false
+    cta: "Abrir crónicas de Rivellon",
+    accent: "#8c3b2b",
+    glow: "rgba(140, 59, 43, 0.28)",
+    badgeBg: "rgba(140, 59, 43, 0.16)",
+    paper: "#fcf6f2",
+    gradient: "linear-gradient(135deg, #421b15, #8c3b2b)",
+    icon: "⚔️"
   },
   {
     chapter: "Capítulo IV · Thedas",
     title: "Dragon Age: Inquisition",
-    description:
-      "Informes de la Inquisición, compañeros, romances, fortalezas y decisiones del Consejo.",
+    description: "Informes de la Inquisición, romances, fortalezas y decisiones del Consejo.",
     image: "assets/games/dragon-age.jpg",
     url: "html/dragon-age.html",
-    cta: "Próximamente",
-    available: false
+    cta: "Abrir archivos de Thedas",
+    accent: "#7a263a",
+    glow: "rgba(122, 38, 58, 0.28)",
+    badgeBg: "rgba(122, 38, 58, 0.16)",
+    paper: "#fbf4f6",
+    gradient: "linear-gradient(135deg, #36121b, #7a263a)",
+    icon: "🐉"
   },
   {
     chapter: "Capítulo V · Tamriel Norte",
     title: "Skyrim",
-    description:
-      "Registro del Sangre de Dragón, gremios, casas, gritos y rutas por las montañas nevadas.",
+    description: "Registro del Sangre de Dragón, gremios, hogares y rutas por las cumbres nevadas.",
     image: "assets/games/skyrim.jpg",
     url: "html/skyrim.html",
-    cta: "Próximamente",
-    available: false
+    cta: "Abrir cantos de Skyrim",
+    accent: "#335c81",
+    glow: "rgba(51, 92, 129, 0.28)",
+    badgeBg: "rgba(51, 92, 129, 0.16)",
+    paper: "#f4f7fa",
+    gradient: "linear-gradient(135deg, #1a3045, #335c81)",
+    icon: "🏔️"
   },
   {
     chapter: "Capítulo VI · Cyrodiil",
     title: "Oblivion",
-    description:
-      "Memorias de la Crisis de Oblivion, cofradías, reliquias y andanzas por Ciudad Imperial.",
+    description: "Memorias de las puertas, cofradías, reliquias y paseos por Ciudad Imperial.",
     image: "assets/games/oblivion.jpg",
     url: "html/oblivion.html",
-    cta: "Próximamente",
-    available: false
+    cta: "Abrir memorias de Cyrodiil",
+    accent: "#9c6b1f",
+    glow: "rgba(156, 107, 31, 0.28)",
+    badgeBg: "rgba(156, 107, 31, 0.16)",
+    paper: "#fcf9f0",
+    gradient: "linear-gradient(135deg, #4a320d, #9c6b1f)",
+    icon: "🏛️"
   },
   {
     chapter: "Capítulo VII · Relato Abierto",
-    title: "Tale of...",
-    description:
-      "Tomo reservado para tu historia de Tale of (puedes renombrar el título o enlazar su bitácora cuando la crees).",
+    title: "Tale of",
+    description: "Tomo reservado para tu historia de Tale of: capítulos, personajes y notas de partida.",
     image: "assets/games/tale-of.jpg",
     url: "html/tale-of.html",
-    cta: "Próximamente",
-    available: false
+    cta: "Abrir tomo Tale of",
+    accent: "#5e437a",
+    glow: "rgba(94, 67, 122, 0.28)",
+    badgeBg: "rgba(94, 67, 122, 0.16)",
+    paper: "#f8f5fb",
+    gradient: "linear-gradient(135deg, #2d1f3d, #5e437a)",
+    icon: "📜"
   }
 ];
 
 let currentBookPage = 0;
 let isTurningPage = false;
 
-function getCoupleAvatarUrl() {
-  try {
-    return localStorage.getItem(COUPLE_AVATAR_STORAGE_KEY) || "";
-  } catch {
-    return "";
+function mountAmbientLeaves() {
+  const layer = document.getElementById("ambientLayer");
+  if (!layer || layer.childElementCount > 0) return;
+  const glyphs = ["🍃", "🍂", "✦", "🌿"];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement("span");
+    el.className = "leaf-particle";
+    el.textContent = glyphs[i % glyphs.length];
+    el.style.left = `${(i * 8.5) % 98}%`;
+    el.style.animationDuration = `${11 + (i % 6) * 2.5}s`;
+    el.style.animationDelay = `${-(i * 1.7)}s`;
+    layer.appendChild(el);
   }
+}
+
+function getCoupleAvatarUrl() {
+  try { return localStorage.getItem(COUPLE_AVATAR_STORAGE_KEY) || ""; } catch { return ""; }
 }
 
 function renderCoupleAvatarContent() {
   const url = getCoupleAvatarUrl();
-  if (url) {
-    return `<img src="${url}" alt="Foto de pareja" onerror="this.remove(); this.parentElement.textContent='💑';">`;
-  }
+  if (url) return `<img src="${url}" alt="Foto de pareja" onerror="this.remove(); this.parentElement.textContent='💑';">`;
   return "💑";
 }
 
 function mountFixedHeader() {
-  if (!document.body.classList.contains("has-fixed-header")) return;
-  if (document.getElementById("siteHeader")) return;
-
+  if (!document.body.classList.contains("has-fixed-header") || document.getElementById("siteHeader")) return;
   const base = document.body.dataset.base || "./";
-  const isSims = document.body.classList.contains("sims-page");
+  const isHome = document.body.classList.contains("hub-page");
 
   const header = document.createElement("header");
   header.id = "siteHeader";
@@ -112,30 +147,30 @@ function mountFixedHeader() {
   header.innerHTML = `
     <a class="site-brand" href="${base}index.html">✦ Bitácora de Mundos</a>
     <div class="header-couple-slot">
-      <button type="button" class="couple-avatar-btn" id="coupleAvatarBtn" title="Cambiar foto de pareja">
-        ${renderCoupleAvatarContent()}
-      </button>
-      <nav class="site-nav">
-        <a href="${base}index.html" class="${!isSims ? "active" : ""}">Inicio</a>
-        <a href="${base}html/sims.html" class="${isSims ? "active" : ""}">Los Sims</a>
-      </nav>
+      <button type="button" class="couple-avatar-btn" id="coupleAvatarBtn" title="Cambiar foto de pareja">${renderCoupleAvatarContent()}</button>
+      <nav class="site-nav"><a href="${base}index.html" class="${isHome ? "active" : ""}">Inicio</a></nav>
     </div>
   `;
   document.body.prepend(header);
 
-  const avatarBtn = document.getElementById("coupleAvatarBtn");
-  if (avatarBtn) {
-    avatarBtn.addEventListener("click", () => {
-      const current = getCoupleAvatarUrl();
-      const nextUrl = prompt("Pega la URL de vuestra foto para el círculo del header (vacío para quitarla):", current);
-      if (nextUrl === null) return;
-      try {
-        if (nextUrl.trim()) localStorage.setItem(COUPLE_AVATAR_STORAGE_KEY, nextUrl.trim());
-        else localStorage.removeItem(COUPLE_AVATAR_STORAGE_KEY);
-      } catch {}
-      avatarBtn.innerHTML = renderCoupleAvatarContent();
-    });
-  }
+  document.getElementById("coupleAvatarBtn")?.addEventListener("click", () => {
+    const current = getCoupleAvatarUrl();
+    const nextUrl = prompt("Pega la URL de vuestra foto para el círculo del header (vacío para quitarla):", current);
+    if (nextUrl === null) return;
+    try {
+      if (nextUrl.trim()) localStorage.setItem(COUPLE_AVATAR_STORAGE_KEY, nextUrl.trim());
+      else localStorage.removeItem(COUPLE_AVATAR_STORAGE_KEY);
+    } catch {}
+    document.getElementById("coupleAvatarBtn").innerHTML = renderCoupleAvatarContent();
+  });
+}
+
+function applyBookTheme(item) {
+  const root = document.documentElement;
+  root.style.setProperty("--theme-accent", item.accent);
+  root.style.setProperty("--theme-glow", item.glow);
+  root.style.setProperty("--theme-badge-bg", item.badgeBg);
+  root.style.setProperty("--theme-paper", item.paper);
 }
 
 function renderBookPageContent(index) {
@@ -144,29 +179,25 @@ function renderBookPageContent(index) {
   if (!pageEl) return;
 
   const item = BOOK_PAGES[index] || BOOK_PAGES[0];
-  const coverMarkup = item.image
-    ? `<img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='<div class=\\'book-cover-fallback\\'><span>📖</span><span>${item.title}</span></div>';">`
-    : `<div class="book-cover-fallback"><span>🌿</span><span>${item.title}</span></div>`;
-
-  const actionMarkup = item.available
-    ? `<a class="book-open-btn" href="${item.url}">${item.cta} <span>→</span></a>`
-    : `<span class="book-open-btn is-locked">${item.cta}</span>`;
+  applyBookTheme(item);
 
   pageEl.innerHTML = `
     <div class="book-spread">
-      <div class="book-cover-box">${coverMarkup}</div>
+      <div class="book-cover-box">
+        <img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='<div class=\\'book-cover-art\\' style=\\'background:${item.gradient}\\'><span>${item.icon}</span><span>${item.title}</span></div>';" />
+      </div>
       <div class="book-details">
         <span class="book-chapter-tag">${item.chapter}</span>
         <h3>${item.title}</h3>
         <p>${item.description}</p>
-        ${actionMarkup}
+        <a class="book-open-btn" href="${item.url}">${item.cta} <span>→</span></a>
       </div>
     </div>
   `;
 
   if (dotsEl) {
-    dotsEl.innerHTML = BOOK_PAGES.map((_, i) =>
-      `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="Ir a página ${i + 1}" onclick="turnBookTo(${i})"></button>`
+    dotsEl.innerHTML = BOOK_PAGES.map((p, i) =>
+      `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="${p.title}" onclick="turnBookTo(${i})"></button>`
     ).join("");
   }
 }
@@ -177,145 +208,146 @@ window.turnBookTo = function(targetIndex, direction = "next") {
   const normalized = ((targetIndex % total) + total) % total;
   if (normalized === currentBookPage) return;
 
-  const pageEl = document.getElementById("bookPage");
-  if (!pageEl) {
-    currentBookPage = normalized;
-    renderBookPageContent(currentBookPage);
-    return;
-  }
-
+  const leaf = document.getElementById("pageLeaf");
   isTurningPage = true;
-  const turnClass = direction === "prev" ? "is-turning-prev" : "is-turning-next";
-  pageEl.classList.add(turnClass);
+  if (leaf) {
+    leaf.classList.remove("flip-next", "flip-prev");
+    void leaf.offsetWidth;
+    leaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+  }
 
   setTimeout(() => {
     currentBookPage = normalized;
     renderBookPageContent(currentBookPage);
-    pageEl.classList.remove("is-turning-next", "is-turning-prev");
+  }, 260);
+
+  setTimeout(() => {
+    if (leaf) leaf.classList.remove("flip-next", "flip-prev");
     isTurningPage = false;
-  }, 360);
+  }, 680);
 };
 
 function initStorybookHub() {
   renderBookPageContent(currentBookPage);
-  const prevBtn = document.getElementById("prevPageBtn");
-  const nextBtn = document.getElementById("nextPageBtn");
-  if (prevBtn) prevBtn.addEventListener("click", () => window.turnBookTo(currentBookPage - 1, "prev"));
-  if (nextBtn) nextBtn.addEventListener("click", () => window.turnBookTo(currentBookPage + 1, "next"));
+  document.getElementById("prevPageBtn")?.addEventListener("click", () => window.turnBookTo(currentBookPage - 1, "prev"));
+  document.getElementById("nextPageBtn")?.addEventListener("click", () => window.turnBookTo(currentBookPage + 1, "next"));
 }
 
-let simsData = [];
-let extraLore = [];
-let housesData = [];
-let petsData = [];
+/* BITÁCORA LOCAL PARA EL RESTO DE JUEGOS */
+function initGameJournal(gameKey) {
+  const storageKey = `bitacora_journal_${gameKey}`;
+  const grid = document.getElementById("journalGrid");
+  const modal = document.getElementById("journalModal");
+  const form = document.getElementById("journalForm");
+  if (!grid || !modal || !form) return;
 
-let searchQuery = "";
-let selectedFamily = "";
-let expandedSims = new Set();
+  const readEntries = () => {
+    try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch { return []; }
+  };
+  const writeEntries = (list) => {
+    try { localStorage.setItem(storageKey, JSON.stringify(list)); } catch {}
+  };
 
-async function loadAllData() {
-  if (!db) {
-    renderAll();
-    return;
-  }
-  try {
-    await Promise.all([fetchSims(), fetchLore(), fetchHouses(), fetchPets()]);
-  } catch (err) {
-    console.error("Error cargando datos:", err);
-  } finally {
-    updateFamilyFilterOptions();
-    renderAll();
-  }
-}
+  const render = () => {
+    const entries = readEntries();
+    if (!entries.length) {
+      grid.innerHTML = `<div class="info-card"><h3>✦ Primera página en blanco</h3><p>Añade tu primera crónica, misión o nota de partida.</p></div>`;
+      return;
+    }
+    grid.innerHTML = entries.map((e, idx) => `
+      <div class="info-card">
+        <button class="delete-btn" data-del="${idx}" title="Eliminar">✕</button>
+        <h3>${e.title}</h3>
+        <div class="meta" style="color:var(--theme-accent); font-size:0.8rem; font-weight:700;">${e.meta || "Crónica"}</div>
+        <p style="font-size:0.88rem; line-height:1.5;">${e.desc}</p>
+      </div>
+    `).join("");
 
-async function fetchSims() {
-  if (!db) return;
-  const { data, error } = await db.from('sims').select('*').order('id', { ascending: true });
-  if (!error && data) simsData = data;
-}
+    grid.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = readEntries().filter((_, i) => i !== Number(btn.dataset.del));
+        writeEntries(next);
+        render();
+      });
+    });
+  };
 
-async function fetchLore() {
-  if (!db) return;
-  const { data, error } = await db.from('lore_events').select('*').order('id', { ascending: true });
-  if (!error && data) extraLore = data;
-}
+  document.getElementById("openJournalModalBtn")?.addEventListener("click", () => { modal.style.display = "flex"; });
+  document.getElementById("closeJournalModalBtn")?.addEventListener("click", () => { modal.style.display = "none"; });
 
-async function fetchHouses() {
-  if (!db) return;
-  const { data, error } = await db.from('houses').select('*').order('id', { ascending: true });
-  if (!error && data) housesData = data;
-}
-
-async function fetchPets() {
-  if (!db) return;
-  const { data, error } = await db.from('pets').select('*').order('id', { ascending: true });
-  if (!error && data) petsData = data;
-}
-
-window.switchTab = function(tabId, ev) {
-  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.nav-card').forEach(el => el.classList.remove('active'));
-
-  const targetTab = document.getElementById(tabId);
-  if (targetTab) targetTab.classList.add('active');
-
-  const activeBtn = document.getElementById('btn-' + tabId);
-  if (activeBtn) activeBtn.classList.add('active');
-  else if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
-};
-
-window.openModal = function(id) { document.getElementById(id).style.display = 'flex'; };
-window.closeModal = function(id) { document.getElementById(id).style.display = 'none'; };
-
-window.openSimModal = function(parentId = null, editId = null) {
-  document.getElementById('simForm').reset();
-  document.getElementById('simId').value = "";
-
-  const fatherSelect = document.getElementById('simFatherSelect');
-  const motherSelect = document.getElementById('simMotherSelect');
-
-  fatherSelect.innerHTML = '<option value="">-- Ninguno --</option>';
-  motherSelect.innerHTML = '<option value="">-- Ninguna --</option>';
-
-  simsData.forEach(sim => {
-    fatherSelect.innerHTML += `<option value="${sim.id}">${sim.name} (${sim.generation || ''})</option>`;
-    motherSelect.innerHTML += `<option value="${sim.id}">${sim.name} (${sim.generation || ''})</option>`;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const list = readEntries();
+    list.unshift({
+      title: document.getElementById("journalTitle").value.trim(),
+      meta: document.getElementById("journalMeta").value.trim(),
+      desc: document.getElementById("journalDesc").value.trim()
+    });
+    writeEntries(list);
+    form.reset();
+    modal.style.display = "none";
+    render();
   });
 
-  if (parentId) fatherSelect.value = parentId;
+  render();
+}
 
+/* LÓGICA DE LOS SIMS (SUPABASE) */
+let simsData = [], extraLore = [], housesData = [], petsData = [];
+let searchQuery = "", selectedFamily = "", expandedSims = new Set();
+
+async function loadAllData() {
+  if (!db) { renderAll(); return; }
+  try {
+    await Promise.all([fetchSims(), fetchLore(), fetchHouses(), fetchPets()]);
+  } catch (err) { console.error(err); }
+  finally { updateFamilyFilterOptions(); renderAll(); }
+}
+async function fetchSims() { const { data } = await db.from('sims').select('*').order('id', { ascending: true }); if (data) simsData = data; }
+async function fetchLore() { const { data } = await db.from('lore_events').select('*').order('id', { ascending: true }); if (data) extraLore = data; }
+async function fetchHouses() { const { data } = await db.from('houses').select('*').order('id', { ascending: true }); if (data) housesData = data; }
+async function fetchPets() { const { data } = await db.from('pets').select('*').order('id', { ascending: true }); if (data) petsData = data; }
+
+window.switchTab = (tabId, ev) => {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-card').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId)?.classList.add('active');
+  document.getElementById('btn-' + tabId)?.classList.add('active') || ev?.currentTarget?.classList.add('active');
+};
+window.openModal = (id) => { const el = document.getElementById(id); if (el) el.style.display = 'flex'; };
+window.closeModal = (id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; };
+
+window.openSimModal = (parentId = null, editId = null) => {
+  document.getElementById('simForm').reset();
+  document.getElementById('simId').value = "";
+  const fSel = document.getElementById('simFatherSelect'), mSel = document.getElementById('simMotherSelect');
+  fSel.innerHTML = '<option value="">-- Ninguno --</option>';
+  mSel.innerHTML = '<option value="">-- Ninguna --</option>';
+  simsData.forEach(s => { fSel.innerHTML += `<option value="${s.id}">${s.name}</option>`; mSel.innerHTML += `<option value="${s.id}">${s.name}</option>`; });
+  if (parentId) fSel.value = parentId;
   if (editId) {
-    document.getElementById('simModalTitle').innerText = "Editar Sim";
     const sim = simsData.find(s => String(s.id) === String(editId));
     if (sim) {
       document.getElementById('simId').value = sim.id;
       document.getElementById('simName').value = sim.name || "";
       document.getElementById('simFamily').value = sim.family || "";
       document.getElementById('simGen').value = sim.generation || "Generación 1";
-      fatherSelect.value = sim.father_id || "";
-      motherSelect.value = sim.mother_id || "";
+      fSel.value = sim.father_id || ""; mSel.value = sim.mother_id || "";
       document.getElementById('simSpouse').value = sim.spouse || "";
       document.getElementById('simImage').value = sim.image_url || "";
       document.getElementById('simTraits').value = sim.traits || "";
       document.getElementById('simHouse').value = sim.house || "";
       document.getElementById('simLore').value = sim.lore || "";
     }
-  } else {
-    document.getElementById('simModalTitle').innerText = "Añadir Nuevo Sim";
   }
   window.openModal('simModal');
 };
-
-window.saveSim = async function(e) {
-  e.preventDefault();
-  if (!db) return;
+window.saveSim = async (e) => {
+  e.preventDefault(); if (!db) return;
   const editId = document.getElementById('simId').value;
-  const fatherVal = document.getElementById('simFatherSelect').value;
-  const motherVal = document.getElementById('simMotherSelect').value;
-
-  const simPayload = {
-    father_id: fatherVal ? fatherVal : null,
-    mother_id: motherVal ? motherVal : null,
+  const payload = {
+    father_id: document.getElementById('simFatherSelect').value || null,
+    mother_id: document.getElementById('simMotherSelect').value || null,
     name: document.getElementById('simName').value,
     family: document.getElementById('simFamily').value || "Principal",
     generation: document.getElementById('simGen').value,
@@ -325,503 +357,135 @@ window.saveSim = async function(e) {
     house: document.getElementById('simHouse').value || "",
     lore: document.getElementById('simLore').value || ""
   };
-
-  const res = editId
-    ? await db.from('sims').update(simPayload).eq('id', editId)
-    : await db.from('sims').insert([simPayload]);
-
-  if (res.error) alert("Error al guardar Sim: " + res.error.message);
-  else {
-    window.closeModal('simModal');
-    await fetchSims();
-    updateFamilyFilterOptions();
-    renderAll();
-  }
+  const res = editId ? await db.from('sims').update(payload).eq('id', editId) : await db.from('sims').insert([payload]);
+  if (res.error) alert(res.error.message); else { window.closeModal('simModal'); await fetchSims(); updateFamilyFilterOptions(); renderAll(); }
 };
-
-window.openLoreModal = function(editId = null) {
-  document.getElementById('loreForm').reset();
-  document.getElementById('loreId').value = "";
-
-  const simsSelect = document.getElementById('loreSimsSelect');
-  simsSelect.innerHTML = '<option value="">-- Seleccionar Sim --</option>';
-  simsData.forEach(sim => {
-    simsSelect.innerHTML += `<option value="${sim.name}">${sim.name}</option>`;
-  });
-
-  if (editId) {
-    const ev = extraLore.find(l => String(l.id) === String(editId));
-    if (ev) {
-      document.getElementById('loreId').value = ev.id;
-      document.getElementById('loreTitle').value = ev.title || "";
-      simsSelect.value = ev.sims || "";
-      document.getElementById('loreDesc').value = ev.desc || "";
-    }
-  }
+window.openLoreModal = (editId = null) => {
+  document.getElementById('loreForm').reset(); document.getElementById('loreId').value = "";
+  const sel = document.getElementById('loreSimsSelect'); sel.innerHTML = '<option value="">-- Seleccionar Sim --</option>';
+  simsData.forEach(s => { sel.innerHTML += `<option value="${s.name}">${s.name}</option>`; });
+  if (editId) { const ev = extraLore.find(l => String(l.id) === String(editId)); if (ev) { document.getElementById('loreId').value = ev.id; document.getElementById('loreTitle').value = ev.title || ""; sel.value = ev.sims || ""; document.getElementById('loreDesc').value = ev.desc || ""; } }
   window.openModal('loreModal');
 };
-
-window.saveLoreEvent = async function(e) {
-  e.preventDefault();
-  if (!db) return;
+window.saveLoreEvent = async (e) => {
+  e.preventDefault(); if (!db) return;
   const editId = document.getElementById('loreId').value;
-  const payload = {
-    title: document.getElementById('loreTitle').value,
-    sims: document.getElementById('loreSimsSelect').value || "",
-    desc: document.getElementById('loreDesc').value
-  };
-
-  const res = editId
-    ? await db.from('lore_events').update(payload).eq('id', editId)
-    : await db.from('lore_events').insert([payload]);
-
-  if (res.error) alert("Error: " + res.error.message);
-  else {
-    window.closeModal('loreModal');
-    await fetchLore();
-    renderAll();
-  }
+  const payload = { title: document.getElementById('loreTitle').value, sims: document.getElementById('loreSimsSelect').value || "", desc: document.getElementById('loreDesc').value };
+  const res = editId ? await db.from('lore_events').update(payload).eq('id', editId) : await db.from('lore_events').insert([payload]);
+  if (res.error) alert(res.error.message); else { window.closeModal('loreModal'); await fetchLore(); renderAll(); }
 };
-
-window.openHouseModal = function(editId = null) {
-  document.getElementById('houseForm').reset();
-  document.getElementById('houseId').value = "";
-
-  if (editId) {
-    const h = housesData.find(item => String(item.id) === String(editId));
-    if (h) {
-      document.getElementById('houseId').value = h.id;
-      document.getElementById('houseName').value = h.name || "";
-      document.getElementById('houseWorld').value = h.world || "";
-      document.getElementById('houseSims').value = h.sims || "";
-      document.getElementById('houseDesc').value = h.desc || "";
-    }
-  }
+window.openHouseModal = (editId = null) => {
+  document.getElementById('houseForm').reset(); document.getElementById('houseId').value = "";
+  if (editId) { const h = housesData.find(i => String(i.id) === String(editId)); if (h) { document.getElementById('houseId').value = h.id; document.getElementById('houseName').value = h.name || ""; document.getElementById('houseWorld').value = h.world || ""; document.getElementById('houseSims').value = h.sims || ""; document.getElementById('houseDesc').value = h.desc || ""; } }
   window.openModal('houseModal');
 };
-
-window.saveHouse = async function(e) {
-  e.preventDefault();
-  if (!db) return;
+window.saveHouse = async (e) => {
+  e.preventDefault(); if (!db) return;
   const editId = document.getElementById('houseId').value;
-  const payload = {
-    name: document.getElementById('houseName').value,
-    world: document.getElementById('houseWorld').value || "",
-    sims: document.getElementById('houseSims').value || "",
-    desc: document.getElementById('houseDesc').value || ""
-  };
-
-  const res = editId
-    ? await db.from('houses').update(payload).eq('id', editId)
-    : await db.from('houses').insert([payload]);
-
-  if (res.error) alert("Error: " + res.error.message);
-  else {
-    window.closeModal('houseModal');
-    await fetchHouses();
-    renderAll();
-  }
+  const payload = { name: document.getElementById('houseName').value, world: document.getElementById('houseWorld').value || "", sims: document.getElementById('houseSims').value || "", desc: document.getElementById('houseDesc').value || "" };
+  const res = editId ? await db.from('houses').update(payload).eq('id', editId) : await db.from('houses').insert([payload]);
+  if (res.error) alert(res.error.message); else { window.closeModal('houseModal'); await fetchHouses(); renderAll(); }
 };
-
-window.openPetModal = function(parentId = null, editId = null) {
-  document.getElementById('petForm').reset();
-  document.getElementById('petId').value = "";
-
-  const select = document.getElementById('petParentSelect');
-  select.innerHTML = '<option value="">-- Ninguno (Fundador) --</option>';
-  petsData.forEach(p => {
-    select.innerHTML += `<option value="${p.id}">${p.name} (${p.meta || ''})</option>`;
-  });
-  if (parentId) select.value = parentId;
-
-  if (editId) {
-    const pet = petsData.find(item => String(item.id) === String(editId));
-    if (pet) {
-      document.getElementById('petId').value = pet.id;
-      document.getElementById('petName').value = pet.name || "";
-      select.value = pet.parent_id || "";
-      document.getElementById('petMeta').value = pet.meta || "";
-      document.getElementById('petOwner').value = pet.owner || "";
-      document.getElementById('petImage').value = pet.image_url || "";
-      document.getElementById('petDesc').value = pet.desc || "";
-    }
-  }
+window.openPetModal = (parentId = null, editId = null) => {
+  document.getElementById('petForm').reset(); document.getElementById('petId').value = "";
+  const sel = document.getElementById('petParentSelect'); sel.innerHTML = '<option value="">-- Ninguno (Fundador) --</option>';
+  petsData.forEach(p => { sel.innerHTML += `<option value="${p.id}">${p.name}</option>`; });
+  if (parentId) sel.value = parentId;
+  if (editId) { const p = petsData.find(i => String(i.id) === String(editId)); if (p) { document.getElementById('petId').value = p.id; document.getElementById('petName').value = p.name || ""; sel.value = p.parent_id || ""; document.getElementById('petMeta').value = p.meta || ""; document.getElementById('petOwner').value = p.owner || ""; document.getElementById('petImage').value = p.image_url || ""; document.getElementById('petDesc').value = p.desc || ""; } }
   window.openModal('petModal');
 };
-
-window.savePet = async function(e) {
-  e.preventDefault();
-  if (!db) return;
+window.savePet = async (e) => {
+  e.preventDefault(); if (!db) return;
   const editId = document.getElementById('petId').value;
-  const parentSelectVal = document.getElementById('petParentSelect').value;
-
-  const payload = {
-    parent_id: parentSelectVal ? parentSelectVal : null,
-    name: document.getElementById('petName').value,
-    meta: document.getElementById('petMeta').value || "",
-    owner: document.getElementById('petOwner').value || "",
-    image_url: document.getElementById('petImage').value || "",
-    desc: document.getElementById('petDesc').value || ""
-  };
-
-  const res = editId
-    ? await db.from('pets').update(payload).eq('id', editId)
-    : await db.from('pets').insert([payload]);
-
-  if (res.error) alert("Error: " + res.error.message);
-  else {
-    window.closeModal('petModal');
-    await fetchPets();
-    renderAll();
-  }
+  const payload = { parent_id: document.getElementById('petParentSelect').value || null, name: document.getElementById('petName').value, meta: document.getElementById('petMeta').value || "", owner: document.getElementById('petOwner').value || "", image_url: document.getElementById('petImage').value || "", desc: document.getElementById('petDesc').value || "" };
+  const res = editId ? await db.from('pets').update(payload).eq('id', editId) : await db.from('pets').insert([payload]);
+  if (res.error) alert(res.error.message); else { window.closeModal('petModal'); await fetchPets(); renderAll(); }
 };
-
-window.deleteItem = async function(type, id) {
-  if (!db) return;
-  if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
+window.deleteItem = async (type, id) => {
+  if (!db || !confirm("¿Seguro que deseas eliminar este registro?")) return;
   const table = type === 'sim' ? 'sims' : type === 'lore' ? 'lore_events' : type === 'house' ? 'houses' : 'pets';
-  const { error } = await db.from(table).delete().eq('id', id);
-  if (error) alert("Error: " + error.message);
+  await db.from(table).delete().eq('id', id);
   await loadAllData();
 };
-
 function updateFamilyFilterOptions() {
-  const select = document.getElementById('familyFilter');
-  if (!select) return;
+  const select = document.getElementById('familyFilter'); if (!select) return;
   const families = [...new Set(simsData.map(s => s.family).filter(Boolean))];
-  let html = '<option value="">Todas las familias</option>';
-  families.forEach(f => {
-    html += `<option value="${f}" ${selectedFamily === f ? 'selected' : ''}>${f}</option>`;
-  });
-  select.innerHTML = html;
+  select.innerHTML = '<option value="">Todas las familias</option>' + families.map(f => `<option value="${f}" ${selectedFamily === f ? 'selected' : ''}>${f}</option>`).join('');
 }
-
-window.handleFamilyFilter = function() {
-  const select = document.getElementById('familyFilter');
-  selectedFamily = select ? select.value : "";
-  renderTree();
-};
+window.handleFamilyFilter = () => { selectedFamily = document.getElementById('familyFilter')?.value || ""; renderTree(); };
+window.toggleSimBio = (id) => { expandedSims.has(String(id)) ? expandedSims.delete(String(id)) : expandedSims.add(String(id)); renderSims(); };
+window.handleSearch = () => { searchQuery = (document.getElementById('searchInput')?.value || "").toLowerCase().trim(); renderAll(); };
 
 function renderTree() {
-  const container = document.getElementById('treeView');
-  if (!container) return;
-
-  let filteredSims = simsData.filter(s =>
-    (s.name && s.name.toLowerCase().includes(searchQuery)) ||
-    (s.traits && s.traits.toLowerCase().includes(searchQuery))
-  );
-  if (selectedFamily) filteredSims = filteredSims.filter(s => s.family === selectedFamily);
-
-  if (filteredSims.length === 0) {
-    container.innerHTML = `<div class="empty-state" style="padding:40px; color:#695547;">No hay Sims en esta familia. ¡Añade tu primer fundador!</div>`;
-    return;
-  }
-
-  function renderSingleCard(sim) {
-    const avatarContent = sim.image_url ? `<img src="${sim.image_url}" alt="Sim">` : `🔮`;
-    return `
-      <div class="sim-tree-card">
-        <div class="sim-avatar">${avatarContent}</div>
-        <h4>${sim.name}</h4>
-        <div class="sim-tree-meta">${sim.generation || ''}</div>
-        ${sim.spouse ? `<div style="font-size:0.75rem; color:#9c5a3c; font-weight:600;">💍 ${sim.spouse}</div>` : ''}
-        ${sim.traits ? `<div style="font-size:0.7rem; color:#695547; margin-top:2px;">${sim.traits}</div>` : ''}
-        <div class="card-actions-bottom">
-          <button class="mini-btn" onclick="openSimModal(null, '${sim.id}')">Editar</button>
-          <button class="mini-btn" onclick="openSimModal('${sim.id}')">+ Hijo</button>
-          <button class="mini-btn" onclick="deleteItem('sim', '${sim.id}')" style="color:#a93226;">✕</button>
-        </div>
-      </div>
-    `;
-  }
-
-  const renderedSimIds = new Set();
-
-  function buildRecursiveTree(parentIds) {
-    const children = filteredSims.filter(s =>
-      (parentIds.includes(String(s.father_id)) || parentIds.includes(String(s.mother_id))) &&
-      !renderedSimIds.has(String(s.id))
-    );
-    if (children.length === 0) return '';
-
-    let branchHtml = '<ul>';
-    children.forEach(child => {
-      if (renderedSimIds.has(String(child.id))) return;
-      const partner = filteredSims.find(p =>
-        String(p.id) !== String(child.id) &&
-        !renderedSimIds.has(String(p.id)) &&
-        (
-          (child.spouse && p.name && p.name.toLowerCase().includes(child.spouse.toLowerCase())) ||
-          (p.spouse && child.name && child.name.toLowerCase().includes(p.spouse.toLowerCase())) ||
-          filteredSims.some(grandchild =>
-            (String(grandchild.father_id) === String(child.id) && String(grandchild.mother_id) === String(p.id)) ||
-            (String(grandchild.mother_id) === String(child.id) && String(grandchild.father_id) === String(p.id))
-          )
-        )
-      );
-
-      renderedSimIds.add(String(child.id));
-      if (partner) {
-        renderedSimIds.add(String(partner.id));
-        branchHtml += `
-          <li>
-            <div class="couple-container">
-              ${renderSingleCard(child)}
-              <div class="couple-heart">💍</div>
-              ${renderSingleCard(partner)}
-            </div>
-            ${buildRecursiveTree([String(child.id), String(partner.id)])}
-          </li>
-        `;
-      } else {
-        branchHtml += `<li>${renderSingleCard(child)}${buildRecursiveTree([String(child.id)])}</li>`;
-      }
-    });
-    return branchHtml + '</ul>';
-  }
-
-  const rootSims = filteredSims.filter(s => !s.father_id && !s.mother_id);
-  let treeHtml = '<ul>';
-  rootSims.forEach(sim => {
-    if (renderedSimIds.has(String(sim.id))) return;
-    const partner = rootSims.find(p =>
-      String(p.id) !== String(sim.id) &&
-      !renderedSimIds.has(String(p.id)) &&
-      (
-        (sim.spouse && p.name && p.name.toLowerCase().includes(sim.spouse.toLowerCase())) ||
-        (p.spouse && sim.name && sim.name.toLowerCase().includes(p.spouse.toLowerCase())) ||
-        filteredSims.some(child =>
-          (String(child.father_id) === String(sim.id) && String(child.mother_id) === String(p.id)) ||
-          (String(child.mother_id) === String(sim.id) && String(child.father_id) === String(p.id))
-        )
-      )
-    );
-    renderedSimIds.add(String(sim.id));
-    if (partner) {
-      renderedSimIds.add(String(partner.id));
-      treeHtml += `
-        <li>
-          <div class="couple-container">
-            ${renderSingleCard(sim)}
-            <div class="couple-heart">💍</div>
-            ${renderSingleCard(partner)}
-          </div>
-          ${buildRecursiveTree([String(sim.id), String(partner.id)])}
-        </li>
-      `;
-    } else {
-      treeHtml += `<li>${renderSingleCard(sim)}${buildRecursiveTree([String(sim.id)])}</li>`;
-    }
-  });
-  container.innerHTML = treeHtml + '</ul>';
+  const c = document.getElementById('treeView'); if (!c) return;
+  let list = simsData.filter(s => (!searchQuery || (s.name || '').toLowerCase().includes(searchQuery) || (s.traits || '').toLowerCase().includes(searchQuery)) && (!selectedFamily || s.family === selectedFamily));
+  if (!list.length) { c.innerHTML = `<div style="padding:40px; color:#675345;">No hay Sims en esta familia.</div>`; return; }
+  const used = new Set();
+  const card = (s) => `<div class="sim-tree-card"><div class="sim-avatar">${s.image_url ? `<img src="${s.image_url}" alt="Sim">` : '🔮'}</div><h4>${s.name}</h4><div class="sim-tree-meta">${s.generation || ''}</div>${s.spouse ? `<div style="font-size:0.75rem;color:var(--terracotta);font-weight:600;">💍 ${s.spouse}</div>` : ''}<div class="card-actions-bottom"><button class="mini-btn" onclick="openSimModal(null,'${s.id}')">Editar</button><button class="mini-btn" onclick="openSimModal('${s.id}')">+ Hijo</button><button class="mini-btn" onclick="deleteItem('sim','${s.id}')" style="color:#a93226;">✕</button></div></div>`;
+  const branch = (pids) => {
+    const kids = list.filter(s => (pids.includes(String(s.father_id)) || pids.includes(String(s.mother_id))) && !used.has(String(s.id)));
+    if (!kids.length) return '';
+    return '<ul>' + kids.map(k => {
+      if (used.has(String(k.id))) return '';
+      const sp = list.find(p => String(p.id) !== String(k.id) && !used.has(String(p.id)) && k.spouse && (p.name || '').toLowerCase().includes(k.spouse.toLowerCase()));
+      used.add(String(k.id));
+      if (sp) { used.add(String(sp.id)); return `<li><div class="couple-container">${card(k)}<div class="couple-heart">💍</div>${card(sp)}</div>${branch([String(k.id), String(sp.id)])}</li>`; }
+      return `<li>${card(k)}${branch([String(k.id)])}</li>`;
+    }).join('') + '</ul>';
+  };
+  const roots = list.filter(s => !s.father_id && !s.mother_id);
+  c.innerHTML = '<ul>' + roots.map(r => {
+    if (used.has(String(r.id))) return '';
+    const sp = list.find(p => String(p.id) !== String(r.id) && !used.has(String(p.id)) && r.spouse && (p.name || '').toLowerCase().includes(r.spouse.toLowerCase()));
+    used.add(String(r.id));
+    if (sp) { used.add(String(sp.id)); return `<li><div class="couple-container">${card(r)}<div class="couple-heart">💍</div>${card(sp)}</div>${branch([String(r.id), String(sp.id)])}</li>`; }
+    return `<li>${card(r)}${branch([String(r.id)])}</li>`;
+  }).join('') + '</ul>';
 }
-
 function renderPetTree() {
-  const container = document.getElementById('petTreeView');
-  if (!container) return;
-  const filteredPets = petsData.filter(p =>
-    (p.name && p.name.toLowerCase().includes(searchQuery)) ||
-    (p.meta && p.meta.toLowerCase().includes(searchQuery))
-  );
-  if (filteredPets.length === 0) {
-    container.innerHTML = `<div style="padding:15px; color:#695547; font-size:0.8rem;">No hay linaje de mascotas registrado.</div>`;
-    return;
-  }
-  function buildPetBranch(parentId) {
-    const children = filteredPets.filter(p => String(p.parent_id) === String(parentId));
-    if (children.length === 0) return '';
-    let html = '<ul>';
-    children.forEach(child => {
-      const avatarContent = child.image_url ? `<img src="${child.image_url}" alt="Mascota">` : `🐾`;
-      html += `
-        <li>
-          <div class="sim-tree-card" style="width:140px;">
-            <div class="sim-avatar">${avatarContent}</div>
-            <h4>${child.name}</h4>
-            <div class="sim-tree-meta">${child.meta || ''}</div>
-            <div class="card-actions-bottom">
-              <button class="mini-btn" onclick="openPetModal(null, '${child.id}')">Editar</button>
-              <button class="mini-btn" onclick="openPetModal('${child.id}')">+ Cachorro</button>
-            </div>
-          </div>
-          ${buildPetBranch(child.id)}
-        </li>
-      `;
-    });
-    return html + '</ul>';
-  }
-  const roots = filteredPets.filter(p => !p.parent_id);
-  let html = '<ul>';
-  roots.forEach(root => {
-    const avatarContent = root.image_url ? `<img src="${root.image_url}" alt="Mascota">` : `🐾`;
-    html += `
-      <li>
-        <div class="sim-tree-card" style="width:140px;">
-          <div class="sim-avatar">${avatarContent}</div>
-          <h4>${root.name}</h4>
-          <div class="sim-tree-meta">${root.meta || ''}</div>
-          <div class="card-actions-bottom">
-            <button class="mini-btn" onclick="openPetModal(null, '${root.id}')">Editar</button>
-            <button class="mini-btn" onclick="openPetModal('${root.id}')">+ Cachorro</button>
-          </div>
-        </div>
-        ${buildPetBranch(root.id)}
-      </li>
-    `;
-  });
-  container.innerHTML = html + '</ul>';
+  const c = document.getElementById('petTreeView'); if (!c) return;
+  const roots = petsData.filter(p => !p.parent_id);
+  if (!roots.length) { c.innerHTML = `<div style="padding:15px;color:#675345;font-size:0.85rem;">Sin linaje de mascotas.</div>`; return; }
+  const b = (pid) => { const kids = petsData.filter(p => String(p.parent_id) === String(pid)); return kids.length ? '<ul>' + kids.map(k => `<li><div class="sim-tree-card" style="width:140px;"><h4>${k.name}</h4><div class="sim-tree-meta">${k.meta || ''}</div></div>${b(k.id)}</li>`).join('') + '</ul>' : ''; };
+  c.innerHTML = '<ul>' + roots.map(r => `<li><div class="sim-tree-card" style="width:140px;"><h4>${r.name}</h4><div class="sim-tree-meta">${r.meta || ''}</div></div>${b(r.id)}</li>`).join('') + '</ul>';
 }
-
 function renderLore() {
-  const loreGrid = document.getElementById('loreGrid');
-  if (!loreGrid) return;
-  let html = '';
-  extraLore.forEach(ev => {
-    if (searchQuery && !ev.title.toLowerCase().includes(searchQuery) && !ev.desc.toLowerCase().includes(searchQuery)) return;
-    html += `
-      <div class="info-card">
-        <button class="delete-btn" onclick="deleteItem('lore', '${ev.id}')">✕</button>
-        <h3>📖 ${ev.title}</h3>
-        <div class="meta" style="color:#9c5a3c; font-size:0.78rem;">Sims: ${ev.sims || 'Sin definir'}</div>
-        <p style="font-size:0.85rem;">${ev.desc}</p>
-        <div class="card-actions-bottom">
-          <button class="mini-btn" onclick="openLoreModal('${ev.id}')">Editar Capítulo</button>
-        </div>
-      </div>
-    `;
-  });
-  loreGrid.innerHTML = html || `<div class="empty-state">No hay eventos de historia registrados.</div>`;
+  const g = document.getElementById('loreGrid'); if (!g) return;
+  const items = extraLore.filter(e => !searchQuery || e.title.toLowerCase().includes(searchQuery) || e.desc.toLowerCase().includes(searchQuery));
+  g.innerHTML = items.length ? items.map(e => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('lore','${e.id}')">✕</button><h3>📖 ${e.title}</h3><div style="color:var(--theme-accent);font-size:0.78rem;">Sims: ${e.sims || 'Sin definir'}</div><p style="font-size:0.85rem;">${e.desc}</p><div class="card-actions-bottom"><button class="mini-btn" onclick="openLoreModal('${e.id}')">Editar</button></div></div>`).join('') : `<div class="info-card"><p>No hay capítulos.</p></div>`;
 }
-
-window.toggleSimBio = function(id) {
-  if (expandedSims.has(String(id))) expandedSims.delete(String(id));
-  else expandedSims.add(String(id));
-  renderSims();
-};
-
 function renderSims() {
-  const simsGrid = document.getElementById('simsGrid');
-  if (!simsGrid) return;
-  let html = '';
-  simsData.forEach(sim => {
-    if (searchQuery && !sim.name.toLowerCase().includes(searchQuery) && !(sim.lore && sim.lore.toLowerCase().includes(searchQuery))) return;
-    const avatarContent = sim.image_url ? `<img src="${sim.image_url}" alt="Sim" style="width:100%; height:100%; object-fit:cover;">` : `👤`;
-    const loreText = sim.lore || "";
-    const isLong = loreText.length > 140;
-    const isExpanded = expandedSims.has(String(sim.id));
-    const displayLore = (isLong && !isExpanded) ? loreText.substring(0, 140) + "..." : loreText;
-
-    html += `
-      <div class="sim-expanded-card">
-        <button class="delete-btn" onclick="deleteItem('sim', '${sim.id}')">✕</button>
-        <div style="display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#e6d7be; overflow:hidden; border:2px solid #b99f7d; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            ${avatarContent}
-          </div>
-          <div style="flex:1; min-width:220px;">
-            <h3 style="margin-bottom:2px; font-size:1.2rem; color:#1f352b;">${sim.name}</h3>
-            <div class="meta" style="color:#9c5a3c; font-size:0.8rem; margin-bottom:8px; font-weight:600;">${sim.generation || ''} • Dinastía: ${sim.family || 'Principal'}</div>
-            <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.83rem; margin-bottom:8px; color:#695547;">
-              ${sim.spouse ? `<span>💍 <strong>Cónyuge:</strong> ${sim.spouse}</span>` : ''}
-              ${sim.traits ? `<span>✨ <strong>Rasgos:</strong> ${sim.traits}</span>` : ''}
-              ${sim.house ? `<span>🏡 <strong>Hogar:</strong> ${sim.house}</span>` : ''}
-            </div>
-            <div class="sim-expanded-content" style="font-size:0.88rem; line-height:1.45;">
-              ${displayLore || '<span style="color:#8a7968; font-style:italic;">Sin biografía registrada.</span>'}
-              ${isLong ? `<br><button class="read-more-btn" onclick="toggleSimBio('${sim.id}')">${isExpanded ? 'Leer menos ▲' : 'Leer más ▼'}</button>` : ''}
-            </div>
-          </div>
-        </div>
-        <div class="card-actions-bottom" style="justify-content:flex-end;">
-          <button class="mini-btn" onclick="openSimModal(null, '${sim.id}')">Editar Ficha</button>
-        </div>
-      </div>
-    `;
-  });
-  simsGrid.innerHTML = html || `<div class="empty-state">No hay fichas de Sims registradas.</div>`;
+  const g = document.getElementById('simsGrid'); if (!g) return;
+  const items = simsData.filter(s => !searchQuery || s.name.toLowerCase().includes(searchQuery) || (s.lore || '').toLowerCase().includes(searchQuery));
+  g.innerHTML = items.length ? items.map(s => {
+    const long = (s.lore || '').length > 140, exp = expandedSims.has(String(s.id));
+    const txt = long && !exp ? s.lore.slice(0, 140) + '...' : (s.lore || '');
+    return `<div class="sim-expanded-card"><button class="delete-btn" onclick="deleteItem('sim','${s.id}')">✕</button><h3>${s.name}</h3><div style="color:var(--theme-accent);font-size:0.8rem;">${s.generation || ''} · ${s.family || 'Principal'}</div><div class="sim-expanded-content">${txt}${long ? `<br><button class="read-more-btn" onclick="toggleSimBio('${s.id}')">${exp ? 'Leer menos ▲' : 'Leer más ▼'}</button>` : ''}</div><div class="card-actions-bottom" style="justify-content:flex-end;"><button class="mini-btn" onclick="openSimModal(null,'${s.id}')">Editar Ficha</button></div></div>`;
+  }).join('') : `<div class="info-card"><p>No hay fichas.</p></div>`;
 }
-
 function renderHouses() {
-  const housesGrid = document.getElementById('casasGrid');
-  if (!housesGrid) return;
-  let html = '';
-  housesData.forEach(h => {
-    if (searchQuery && !h.name.toLowerCase().includes(searchQuery) && !h.world.toLowerCase().includes(searchQuery)) return;
-    const residentSims = simsData.filter(s => s.house && s.house.toLowerCase().trim() === h.name.toLowerCase().trim());
-    const finalResidents = residentSims.map(s => s.name).join(', ') || h.sims || 'Sin asignación';
-    html += `
-      <div class="info-card">
-        <button class="delete-btn" onclick="deleteItem('house', '${h.id}')">✕</button>
-        <h3>🏰 ${h.name}</h3>
-        <div class="meta" style="font-size:0.78rem;">📍 Mundo: ${h.world || 'Mundo Sim'}</div>
-        <div class="meta" style="color:#9c5a3c; font-size:0.78rem;">👥 Residentes: ${finalResidents}</div>
-        <p style="font-size:0.85rem;">${h.desc || "Sin notas."}</p>
-        <div class="card-actions-bottom">
-          <button class="mini-btn" onclick="openHouseModal('${h.id}')">Editar Residencia</button>
-        </div>
-      </div>
-    `;
-  });
-  housesGrid.innerHTML = html || `<div class="empty-state">No hay residencias registradas.</div>`;
+  const g = document.getElementById('casasGrid'); if (!g) return;
+  g.innerHTML = housesData.length ? housesData.map(h => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('house','${h.id}')">✕</button><h3>🏰 ${h.name}</h3><p style="font-size:0.85rem;">${h.desc || ''}</p></div>`).join('') : `<div class="info-card"><p>No hay residencias.</p></div>`;
 }
-
 function renderPets() {
   renderPetTree();
-  const mascotasGrid = document.getElementById('mascotasGrid');
-  if (!mascotasGrid) return;
-  let html = '';
-  petsData.forEach(p => {
-    if (searchQuery && !p.name.toLowerCase().includes(searchQuery) && !p.owner.toLowerCase().includes(searchQuery)) return;
-    html += `
-      <div class="info-card">
-        <button class="delete-btn" onclick="deleteItem('pet', '${p.id}')">✕</button>
-        <h3>🐾 ${p.name}</h3>
-        <div class="meta" style="font-size:0.78rem;">${p.meta || ''} • Dueño: ${p.owner || ''}</div>
-        <p style="font-size:0.85rem;">${p.desc || "Sin notas."}</p>
-        <div class="card-actions-bottom">
-          <button class="mini-btn" onclick="openPetModal(null, '${p.id}')">Editar Mascota</button>
-        </div>
-      </div>
-    `;
-  });
-  mascotasGrid.innerHTML = html || `<div class="empty-state">No hay mascotas registradas.</div>`;
+  const g = document.getElementById('mascotasGrid'); if (!g) return;
+  g.innerHTML = petsData.length ? petsData.map(p => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('pet','${p.id}')">✕</button><h3>🐾 ${p.name}</h3><p style="font-size:0.85rem;">${p.desc || ''}</p></div>`).join('') : `<div class="info-card"><p>No hay mascotas.</p></div>`;
 }
-
 function updateStats() {
-  const map = {
-    statSims: simsData.length,
-    statLore: extraLore.length,
-    statHouses: housesData.length,
-    statPets: petsData.length
-  };
-  Object.entries(map).forEach(([id, val]) => {
-    const el = document.getElementById(id);
-    if (el) el.innerText = val;
-  });
+  const m = { statSims: simsData.length, statLore: extraLore.length, statHouses: housesData.length, statPets: petsData.length };
+  Object.entries(m).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.innerText = v; });
 }
-
-window.handleSearch = function() {
-  const input = document.getElementById('searchInput');
-  if (input) {
-    searchQuery = input.value.toLowerCase().trim();
-    renderAll();
-  }
-};
-
-function renderAll() {
-  renderTree();
-  renderLore();
-  renderSims();
-  renderHouses();
-  renderPets();
-  updateStats();
-}
+function renderAll() { renderTree(); renderLore(); renderSims(); renderHouses(); renderPets(); updateStats(); }
 
 document.addEventListener('DOMContentLoaded', () => {
   mountFixedHeader();
+  mountAmbientLeaves();
   if (document.body.classList.contains('hub-page')) {
     initStorybookHub();
-  } else {
+  } else if (document.body.classList.contains('sims-page')) {
     loadAllData();
+  } else if (document.body.dataset.game) {
+    initGameJournal(document.body.dataset.game);
   }
 });
