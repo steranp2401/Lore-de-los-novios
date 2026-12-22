@@ -239,7 +239,12 @@ function initGameJournal(gameKey) {
   const grid = document.getElementById("journalGrid");
   const modal = document.getElementById("journalModal");
   const form = document.getElementById("journalForm");
+  const searchEl = document.getElementById("gameSearchInput");
+  const statEl = document.getElementById("statGameEntries");
   if (!grid || !modal || !form) return;
+
+  let activeCategory = "all";
+  let query = "";
 
   const readEntries = () => {
     try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch { return []; }
@@ -250,16 +255,28 @@ function initGameJournal(gameKey) {
 
   const render = () => {
     const entries = readEntries();
-    if (!entries.length) {
-      grid.innerHTML = `<div class="info-card"><h3>✦ Primera página en blanco</h3><p>Añade tu primera crónica, misión o nota de partida.</p></div>`;
+    if (statEl) statEl.textContent = String(entries.length);
+
+    const filtered = entries
+      .map((entry, idx) => ({ entry, idx }))
+      .filter(({ entry }) => {
+        const matchCat = activeCategory === "all" || entry.meta === activeCategory;
+        const q = query.toLowerCase().trim();
+        const matchQ = !q || (entry.title || "").toLowerCase().includes(q) || (entry.desc || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="info-card"><h3>✦ Sin entradas aquí</h3><p>Añade una nueva crónica o cambia de pestaña.</p></div>`;
       return;
     }
-    grid.innerHTML = entries.map((e, idx) => `
+
+    grid.innerHTML = filtered.map(({ entry, idx }) => `
       <div class="info-card">
         <button class="delete-btn" data-del="${idx}" title="Eliminar">✕</button>
-        <h3>${e.title}</h3>
-        <div class="meta" style="color:var(--theme-accent); font-size:0.8rem; font-weight:700;">${e.meta || "Crónica"}</div>
-        <p style="font-size:0.88rem; line-height:1.5;">${e.desc}</p>
+        <h3>${entry.title}</h3>
+        <div class="meta" style="color:var(--theme-accent); font-size:0.8rem; font-weight:700;">${entry.meta || "Crónica"}</div>
+        <p style="font-size:0.88rem; line-height:1.5;">${entry.desc}</p>
       </div>
     `).join("");
 
@@ -272,8 +289,24 @@ function initGameJournal(gameKey) {
     });
   };
 
-  document.getElementById("openJournalModalBtn")?.addEventListener("click", () => { modal.style.display = "flex"; });
+  const openModal = () => { modal.style.display = "flex"; };
+  document.getElementById("openJournalModalBtn")?.addEventListener("click", openModal);
+  document.getElementById("openJournalModalBtnInline")?.addEventListener("click", openModal);
   document.getElementById("closeJournalModalBtn")?.addEventListener("click", () => { modal.style.display = "none"; });
+
+  document.querySelectorAll("[data-game-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-game-tab]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.gameTab || "all";
+      render();
+    });
+  });
+
+  searchEl?.addEventListener("input", () => {
+    query = searchEl.value || "";
+    render();
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
