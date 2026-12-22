@@ -12,16 +12,14 @@
 </head>
 <body class="has-fixed-header sims-page" data-base="../">
 
-  <!-- SECCIÓN HERO -->
   <section class="hero">
     <span class="hero-sparkle-left">✨</span>
-    <span class="hero-sparkle-right">🌙</span>
+    <span class="hero-sparkle-right">🌿</span>
     <h2>La Profecía del Primogénito</h2>
     <p>Todo comenzó con la desesperada lucha de unos padres por proteger a su primer hijo frente al destino.</p>
     <button class="btn-hero" onclick="openLoreModal()">✨ Crear una nueva historia</button>
   </section>
 
-  <!-- CONTROLES Y BUSCADOR -->
   <div class="top-controls">
     <div class="search-box">
       <span class="search-icon">🔍</span>
@@ -35,9 +33,8 @@
     </div>
   </div>
 
-  <!-- LAYOUT PRINCIPAL -->
   <div class="main-layout">
-    <nav>
+    <nav class="sims-sidebar">
       <button class="nav-card active" onclick="switchTab('lore', event)" id="btn-lore">
         <div class="card-icon-box">📖</div>
         <h3>Historia</h3>
@@ -102,12 +99,12 @@
           <div>
             <h3>Árbol genealógico</h3>
             <div style="margin-top:6px;">
-              <select id="familyFilter" onchange="handleFamilyFilter()" style="padding:4px 10px; border-radius:8px; border:1px solid #e3d8f8; font-size:0.8rem;">
+              <select id="familyFilter" onchange="handleFamilyFilter()" class="filter-select">
                 <option value="">Todas las familias</option>
               </select>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="tree-actions-inline">
             <div class="gen-pill">♡ Arbolito de novios</div>
             <button class="action-btn" onclick="openSimModal()">+ Añadir Sim</button>
           </div>
@@ -125,7 +122,7 @@
           </div>
           <button class="action-btn" onclick="openPetModal()">+ Añadir Mascota</button>
         </div>
-        <div class="tree-viewport" style="margin-bottom:20px;" id="petTreeContainer">
+        <div class="tree-viewport tree-viewport--compact" id="petTreeContainer">
           <div class="tree-wrapper" id="petTreeView"></div>
         </div>
         <div class="cards-grid" id="mascotasGrid"></div>
