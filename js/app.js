@@ -210,29 +210,32 @@ function applyBookTheme(item) {
 }
 
 function renderBookPageContent(index) {
-  const pageEl = document.getElementById("bookPage");
+  const leftEl = document.getElementById("leftPage");
+  const rightEl = document.getElementById("rightPage");
   const dotsEl = document.getElementById("bookDots");
-  if (!pageEl) return;
+  if (!leftEl || !rightEl) return;
+
   const item = BOOK_PAGES[index] || BOOK_PAGES[0];
   applyBookTheme(item);
 
-  pageEl.innerHTML = `
-    <div class="book-spread">
-      <div class="book-cover-box">
-        <img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='<div class=\\'book-cover-art\\' style=\\'background:${item.gradient}\\'><span>${item.icon}</span><span>${item.title}</span></div>';" />
-      </div>
-      <div class="book-details">
-        <span class="book-chapter-tag">${item.chapter}</span>
-        <h3>${item.title}</h3>
-        <p>${item.description}</p>
-        <a class="book-open-btn" href="${item.url}">${item.cta} <span>→</span></a>
-      </div>
+  leftEl.innerHTML = `
+    <div class="book-cover-box">
+      <img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='<div class=\\'book-cover-art\\' style=\\'background:${item.gradient}\\'><span>${item.icon}</span><span>${item.title}</span></div>';" />
     </div>
+    <span class="page-turn-hint">‹ Toca para retroceder</span>
+  `;
+
+  rightEl.innerHTML = `
+    <span class="book-chapter-tag">${item.chapter}</span>
+    <h3>${item.title}</h3>
+    <p>${item.description}</p>
+    <a class="book-open-btn" href="${item.url}">${item.cta} <span>→</span></a>
+    <span class="page-turn-hint">Toca para pasar ›</span>
   `;
 
   if (dotsEl) {
     dotsEl.innerHTML = BOOK_PAGES.map((p, i) =>
-      `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="${p.title}" onclick="turnBookTo(${i})"></button>`
+      `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="${p.title}" onclick="turnBookTo(${i}, '${i >= index ? "forward" : "backward"}')"></button>`
     ).join("");
   }
 }
@@ -248,22 +251,30 @@ function setBookOpened(opened) {
   if (opened) renderBookPageContent(currentBookPage);
 }
 
-window.turnBookTo = function(targetIndex) {
+window.turnBookTo = function(targetIndex, direction = "forward") {
   if (isTurningPage) return;
   const total = BOOK_PAGES.length;
   const normalized = ((targetIndex % total) + total) % total;
   if (normalized === currentBookPage) return;
 
-  const pageEl = document.getElementById("bookPage");
+  const sheet = document.getElementById("flipSheet");
   isTurningPage = true;
-  pageEl?.classList.add("is-fading");
+
+  if (sheet) {
+    sheet.classList.remove("turn-forward", "turn-backward");
+    void sheet.offsetWidth;
+    sheet.classList.add(direction === "backward" ? "turn-backward" : "turn-forward");
+  }
 
   setTimeout(() => {
     currentBookPage = normalized;
     renderBookPageContent(currentBookPage);
-    pageEl?.classList.remove("is-fading");
+  }, 260);
+
+  setTimeout(() => {
+    sheet?.classList.remove("turn-forward", "turn-backward");
     isTurningPage = false;
-  }, 240);
+  }, 660);
 };
 
 function initStorybookHub() {
@@ -275,10 +286,22 @@ function initStorybookHub() {
     }
   })();
   setBookOpened(wasOpened);
+
   document.getElementById("openBookBtn")?.addEventListener("click", () => setBookOpened(true));
   document.getElementById("closeBookBtn")?.addEventListener("click", () => setBookOpened(false));
-  document.getElementById("prevPageBtn")?.addEventListener("click", () => window.turnBookTo(currentBookPage - 1));
-  document.getElementById("nextPageBtn")?.addEventListener("click", () => window.turnBookTo(currentBookPage + 1));
+
+  const leftEl = document.getElementById("leftPage");
+  const rightEl = document.getElementById("rightPage");
+
+  leftEl?.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    window.turnBookTo(currentBookPage - 1, "backward");
+  });
+
+  rightEl?.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    window.turnBookTo(currentBookPage + 1, "forward");
+  });
 }
 
 /* BITÁCORA CON SUPABASE (tabla game_entries) + FALLBACK LOCALSTORAGE */
