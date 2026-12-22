@@ -3,73 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Divinity: Original Sin 2 — Crónicas de Rivellon</title>
+  <title>Divinity: Original Sin 2 · Registro de jueguitos</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fondamento:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="has-fixed-header game-page theme-divinity" data-base="../" data-game="divinity">
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
 
   <section class="hero game-hero-divinity">
-    <div class="hero-crest">⚔️ Fuente &amp; Origen</div>
-    <h2>Crónicas de Rivellon · Divinity: Original Sin 2</h2>
-    <p>Pactos del grupo, combinaciones elementales, builds y decisiones que marcaron la campaña.</p>
-    <button class="btn-hero" id="openJournalModalBtn">+ Registrar pacto o combate</button>
+    <span class="hero-crest">Capítulo III · Rivellon</span>
+    <h2>Divinity: Original Sin 2</h2>
+    <p>Builds, razas, clases, habilidades civiles y de combate de vuestro grupo.</p>
+    <button type="button" class="btn-hero" id="openDivModalBtn">+ Añadir personaje</button>
   </section>
 
   <div class="top-controls">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="gameSearchInput" placeholder="Buscar origen, acto, combo, reliquia...">
+      <input type="search" id="divSearch" placeholder="Buscar personaje, raza o clase...">
     </div>
     <div class="stats-badges">
-      <span class="stat-pill">Crónicas: <strong id="statGameEntries">0</strong></span>
-      <span class="stat-pill">Plano: <strong>Rivellon</strong></span>
+      <div class="stat-pill">Personajes: <strong id="statDivinity">0</strong></div>
     </div>
   </div>
 
-  <div class="main-layout">
-    <nav class="sims-sidebar">
-      <button class="nav-card active" data-game-tab="all"><div class="card-icon-box">📜</div><h3>Todo</h3><p>Bitácora completa del grupo.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Origen"><div class="card-icon-box">🩸</div><h3>Orígenes</h3><p>Historias personales y lealtades.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Combate"><div class="card-icon-box">🔥</div><h3>Combate</h3><p>Sinergias, superficies y jefes.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Decisión"><div class="card-icon-box">⚖️</div><h3>Decisiones</h3><p>Consecuencias de acto.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-    </nav>
-    <main>
-      <section class="tab-content active">
-        <div class="tree-header-flex">
-          <div><h3>Libro de los Buscadores</h3><p>Registro de partida en Rivellon</p></div>
-          <button class="action-btn" id="openJournalModalBtnInline">+ Añadir crónica</button>
-        </div>
-        <div class="cards-grid" id="journalGrid"></div>
-      </section>
-    </main>
-  </div>
+  <main style="position:relative;z-index:2;width:min(1240px,100% - 24px);margin:20px auto 36px;">
+    <div class="cards-grid" id="divinityGrid"></div>
+  </main>
 
-  <div class="modal-overlay" id="journalModal">
+  <div class="modal-overlay" id="divModal">
     <div class="modal-card">
-      <h2>Nueva crónica · Divinity OS2</h2>
-      <form id="journalForm">
-        <div class="form-group"><label>Título:</label><input type="text" id="journalTitle" required placeholder="Ej: La arena de Fort Joy"></div>
-        <div class="form-group">
-          <label>Categoría:</label>
-          <select id="journalMeta">
-            <option value="Origen">Origen</option>
-            <option value="Combate">Combate</option>
-            <option value="Decisión">Decisión</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Notas:</label><textarea id="journalDesc" rows="4" required></textarea></div>
+      <h3 style="font-family:'Fondamento',cursive;margin-bottom:12px;">Nuevo personaje · Divinity OS2</h3>
+      <form id="divForm">
+        <div class="form-group"><label>Nombre</label><input type="text" id="divName" required></div>
+        <div class="form-group"><label>URL de imagen</label><input type="url" id="divImage" placeholder="https://..."></div>
+        <div class="form-group"><label>Origen</label><input type="text" id="divOrigin" value="Personalizado" placeholder="Personalizado, Fane, Ifan, Lohse, Sebille..."></div>
+        <div class="form-group"><label>Raza</label><input type="text" id="divRace" placeholder="Humano, Elfo, Enano, Lagarto, No-muerto"></div>
+        <div class="form-group"><label>Clase / Preset</label><input type="text" id="divClass" placeholder="Caballero, Mago, Pícaro, Invocador..."></div>
+        <div class="form-group"><label>Atributos</label><input type="text" id="divAttributes" placeholder="Fuerza, Finura, Inteligencia, Constitución, Memoria, Ingenio"></div>
+        <div class="form-group"><label>Habilidades de combate</label><input type="text" id="divCombat" placeholder="Guerra, Piromancia, Nigromancia..."></div>
+        <div class="form-group"><label>Habilidades civiles</label><input type="text" id="divCivil" placeholder="Persuasión, Trueque, Suerte, Robo..."></div>
+        <div class="form-group"><label>Talentos</label><input type="text" id="divTalents" placeholder="Lobo Solitario, Peón, Ejecución..."></div>
+        <div class="form-group"><label>Etiquetas</label><input type="text" id="divTags" placeholder="Daño físico, Soporte, Mago..."></div>
+        <div class="form-group"><label>Descripción</label><textarea id="divDesc" rows="3"></textarea></div>
         <div class="modal-actions">
-          <button type="button" class="cancel-btn" id="closeJournalModalBtn">Cancelar</button>
+          <button type="button" class="cancel-btn" id="closeDivModalBtn">Cancelar</button>
           <button type="submit" class="action-btn">Guardar</button>
         </div>
       </form>
     </div>
   </div>
+
   <script src="../js/app.js"></script>
 </body>
 </html>
-
