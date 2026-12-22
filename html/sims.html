@@ -10,16 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fondamento:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="has-fixed-header sims-page" data-base="../">
-
+<body class="has-fixed-header sims-page game-page theme-sims" data-base="../">
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
   <section class="hero">
-    <span class="hero-sparkle-left">✨</span>
-    <span class="hero-sparkle-right">🌿</span>
     <h2>La Profecía del Primogénito</h2>
     <p>Todo comenzó con la desesperada lucha de unos padres por proteger a su primer hijo frente al destino.</p>
     <button class="btn-hero" onclick="openLoreModal()">✨ Crear una nueva historia</button>
   </section>
-
   <div class="top-controls">
     <div class="search-box">
       <span class="search-icon">🔍</span>
@@ -32,198 +29,26 @@
       <span class="stat-pill">Mascotas: <strong id="statPets">0</strong></span>
     </div>
   </div>
-
   <div class="main-layout">
     <nav class="sims-sidebar">
-      <button class="nav-card active" onclick="switchTab('lore', event)" id="btn-lore">
-        <div class="card-icon-box">📖</div>
-        <h3>Historia</h3>
-        <p>Capítulos mágicos y acontecimientos.</p>
-        <div class="card-action-row"><span>Ver</span><span>→</span></div>
-      </button>
-
-      <button class="nav-card" onclick="switchTab('sims', event)" id="btn-sims">
-        <div class="card-icon-box">👤</div>
-        <h3>Sims</h3>
-        <p>Fichas y biografías de los miembros del legado.</p>
-        <div class="card-action-row"><span>Ver</span><span>→</span></div>
-      </button>
-
-      <button class="nav-card" onclick="switchTab('arbol', event)" id="btn-arbol">
-        <div class="card-icon-box">👥</div>
-        <h3>Árbol genealógico</h3>
-        <p>Legado, generaciones y linaje de la familia.</p>
-        <div class="card-action-row"><span>Ver</span><span>→</span></div>
-      </button>
-
-      <button class="nav-card" onclick="switchTab('mascotas', event)" id="btn-mascotas">
-        <div class="card-icon-box">🐾</div>
-        <h3>Animalines</h3>
-        <p>Árbol y perfiles de las mascotas del legado.</p>
-        <div class="card-action-row"><span>Ver</span><span>→</span></div>
-      </button>
-
-      <button class="nav-card" onclick="switchTab('casas', event)" id="btn-casas">
-        <div class="card-icon-box">🏰</div>
-        <h3>Casa</h3>
-        <p>Residencias y solares del mundo Sim.</p>
-        <div class="card-action-row"><span>Ver</span><span>→</span></div>
-      </button>
+      <button class="nav-card active" onclick="switchTab('lore', event)" id="btn-lore"><div class="card-icon-box">📖</div><h3>Historia</h3><p>Capítulos mágicos y acontecimientos.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" onclick="switchTab('sims', event)" id="btn-sims"><div class="card-icon-box">👤</div><h3>Sims</h3><p>Fichas y biografías de los miembros del legado.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" onclick="switchTab('arbol', event)" id="btn-arbol"><div class="card-icon-box">👥</div><h3>Árbol genealógico</h3><p>Legado, generaciones y linaje de la familia.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" onclick="switchTab('mascotas', event)" id="btn-mascotas"><div class="card-icon-box">🐾</div><h3>Animalines</h3><p>Árbol y perfiles de las mascotas del legado.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" onclick="switchTab('casas', event)" id="btn-casas"><div class="card-icon-box">🏰</div><h3>Casa</h3><p>Residencias y solares del mundo Sim.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
     </nav>
-
     <main>
-      <section id="lore" class="tab-content active">
-        <div class="tree-header-flex">
-          <div>
-            <h3>Acontecimientos e Historias</h3>
-            <p>Capítulos mágicos y acontecimientos</p>
-          </div>
-          <button class="action-btn" onclick="openLoreModal()">+ Registrar Capítulo</button>
-        </div>
-        <div class="cards-grid" id="loreGrid"></div>
-      </section>
-
-      <section id="sims" class="tab-content">
-        <div class="tree-header-flex">
-          <div>
-            <h3>Fichas de Sims</h3>
-            <p>Directorio y biografías de los Sims creados</p>
-          </div>
-          <button class="action-btn" onclick="openSimModal()">+ Añadir Sim</button>
-        </div>
-        <div class="cards-grid sims-list-mode" id="simsGrid"></div>
-      </section>
-
-      <section id="arbol" class="tab-content">
-        <div class="tree-header-flex">
-          <div>
-            <h3>Árbol genealógico</h3>
-            <div style="margin-top:6px;">
-              <select id="familyFilter" onchange="handleFamilyFilter()" class="filter-select">
-                <option value="">Todas las familias</option>
-              </select>
-            </div>
-          </div>
-          <div class="tree-actions-inline">
-            <div class="gen-pill">♡ Arbolito de novios</div>
-            <button class="action-btn" onclick="openSimModal()">+ Añadir Sim</button>
-          </div>
-        </div>
-        <div class="tree-viewport" id="treeContainer">
-          <div class="tree-wrapper" id="treeView"></div>
-        </div>
-      </section>
-
-      <section id="mascotas" class="tab-content">
-        <div class="tree-header-flex">
-          <div>
-            <h3>Animalines y Mascotas</h3>
-            <p>Linaje y compañeros de hogar</p>
-          </div>
-          <button class="action-btn" onclick="openPetModal()">+ Añadir Mascota</button>
-        </div>
-        <div class="tree-viewport tree-viewport--compact" id="petTreeContainer">
-          <div class="tree-wrapper" id="petTreeView"></div>
-        </div>
-        <div class="cards-grid" id="mascotasGrid"></div>
-      </section>
-
-      <section id="casas" class="tab-content">
-        <div class="tree-header-flex">
-          <div>
-            <h3>Residencias y Solares</h3>
-            <p>Ubicaciones en el mundo Sim</p>
-          </div>
-          <button class="action-btn" onclick="openHouseModal()">+ Añadir Residencia</button>
-        </div>
-        <div class="cards-grid" id="casasGrid"></div>
-      </section>
+      <section id="lore" class="tab-content active"><div class="tree-header-flex"><div><h3>Acontecimientos e Historias</h3><p>Capítulos mágicos y acontecimientos</p></div><button class="action-btn" onclick="openLoreModal()">+ Registrar Capítulo</button></div><div class="cards-grid" id="loreGrid"></div></section>
+      <section id="sims" class="tab-content"><div class="tree-header-flex"><div><h3>Fichas de Sims</h3><p>Directorio y biografías de los Sims creados</p></div><button class="action-btn" onclick="openSimModal()">+ Añadir Sim</button></div><div class="cards-grid sims-list-mode" id="simsGrid"></div></section>
+      <section id="arbol" class="tab-content"><div class="tree-header-flex"><div><h3>Árbol genealógico</h3><div style="margin-top:6px;"><select id="familyFilter" onchange="handleFamilyFilter()" class="filter-select"><option value="">Todas las familias</option></select></div></div><div class="tree-actions-inline"><div class="gen-pill">♡ Arbolito de novios</div><button class="action-btn" onclick="openSimModal()">+ Añadir Sim</button></div></div><div class="tree-viewport" id="treeContainer"><div class="tree-wrapper" id="treeView"></div></div></section>
+      <section id="mascotas" class="tab-content"><div class="tree-header-flex"><div><h3>Animalines y Mascotas</h3><p>Linaje y compañeros de hogar</p></div><button class="action-btn" onclick="openPetModal()">+ Añadir Mascota</button></div><div class="tree-viewport tree-viewport--compact" id="petTreeContainer"><div class="tree-wrapper" id="petTreeView"></div></div><div class="cards-grid" id="mascotasGrid"></div></section>
+      <section id="casas" class="tab-content"><div class="tree-header-flex"><div><h3>Residencias y Solares</h3><p>Ubicaciones en el mundo Sim</p></div><button class="action-btn" onclick="openHouseModal()">+ Añadir Residencia</button></div><div class="cards-grid" id="casasGrid"></div></section>
     </main>
   </div>
-
-  <!-- MODALES -->
-  <div class="modal-overlay" id="simModal">
-    <div class="modal-card">
-      <h2 id="simModalTitle">Añadir Nuevo Sim</h2>
-      <form id="simForm" onsubmit="saveSim(event)">
-        <input type="hidden" id="simId" value="">
-        <div class="form-group"><label>Nombre y Apellido:</label><input type="text" id="simName" required placeholder="Ej: Bella Goth"></div>
-        <div class="form-group"><label>Familia / Dinastía:</label><input type="text" id="simFamily" placeholder="Ej: Familia Principal"></div>
-        <div class="form-group">
-          <label>Generación o Rol:</label>
-          <select id="simGen">
-            <option value="Generación 1">Generación 1 (Fundador/a)</option>
-            <option value="Generación 2">Generación 2</option>
-            <option value="Generación 3">Generación 3</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Padre:</label><select id="simFatherSelect"><option value="">-- Ninguno --</option></select></div>
-        <div class="form-group"><label>Madre:</label><select id="simMotherSelect"><option value="">-- Ninguna --</option></select></div>
-        <div class="form-group"><label>Pareja / Cónyuge:</label><input type="text" id="simSpouse" placeholder="Ej: Mortimero Goth"></div>
-        <div class="form-group"><label>URL de Imagen / Foto:</label><input type="text" id="simImage" placeholder="https://..."></div>
-        <div class="form-group"><label>Rasgos:</label><input type="text" id="simTraits" placeholder="Ej: Romántico, Alegre"></div>
-        <div class="form-group"><label>Hogar:</label><input type="text" id="simHouse" placeholder="Ej: Mansión Aethelgard"></div>
-        <div class="form-group"><label>Lore / Biografía corta:</label><textarea id="simLore" rows="3" placeholder="Resumen o historia breve..."></textarea></div>
-        <div class="modal-actions">
-          <button type="button" class="cancel-btn" onclick="closeModal('simModal')">Cancelar</button>
-          <button type="submit" class="action-btn">Guardar Sim</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="loreModal">
-    <div class="modal-card">
-      <h2>Añadir Capítulo</h2>
-      <form id="loreForm" onsubmit="saveLoreEvent(event)">
-        <input type="hidden" id="loreId" value="">
-        <div class="form-group"><label>Título:</label><input type="text" id="loreTitle" required placeholder="Ej: El misterio"></div>
-        <div class="form-group"><label>Sims Involucrados:</label><select id="loreSimsSelect"><option value="">-- Seleccionar Sim --</option></select></div>
-        <div class="form-group"><label>Detalles:</label><textarea id="loreDesc" rows="4" required placeholder="Relato completo..."></textarea></div>
-        <div class="modal-actions">
-          <button type="button" class="cancel-btn" onclick="closeModal('loreModal')">Cancelar</button>
-          <button type="submit" class="action-btn">Guardar Evento</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="houseModal">
-    <div class="modal-card">
-      <h2>Añadir Residencia</h2>
-      <form id="houseForm" onsubmit="saveHouse(event)">
-        <input type="hidden" id="houseId" value="">
-        <div class="form-group"><label>Nombre del Solar:</label><input type="text" id="houseName" required placeholder="Ej: Mansión"></div>
-        <div class="form-group"><label>Mundo:</label><input type="text" id="houseWorld" placeholder="Ej: Forgotten Hollow"></div>
-        <div class="form-group"><label>Sims o Familia residente:</label><input type="text" id="houseSims" placeholder="Ej: Familia Rivera"></div>
-        <div class="form-group"><label>Notas:</label><textarea id="houseDesc" rows="3" placeholder="Detalles..."></textarea></div>
-        <div class="modal-actions">
-          <button type="button" class="cancel-btn" onclick="closeModal('houseModal')">Cancelar</button>
-          <button type="submit" class="action-btn">Guardar Residencia</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="petModal">
-    <div class="modal-card">
-      <h2>Añadir Mascota</h2>
-      <form id="petForm" onsubmit="savePet(event)">
-        <input type="hidden" id="petId" value="">
-        <div class="form-group"><label>Nombre:</label><input type="text" id="petName" required placeholder="Ej: Pelusa"></div>
-        <div class="form-group"><label>Padre / Madre (Árbol Mascotas):</label><select id="petParentSelect"><option value="">-- Ninguno (Fundador) --</option></select></div>
-        <div class="form-group"><label>Especie/Detalles:</label><input type="text" id="petMeta" placeholder="Ej: Gato Persa"></div>
-        <div class="form-group"><label>Dueño:</label><input type="text" id="petOwner" placeholder="Ej: Luna Rivera"></div>
-        <div class="form-group"><label>URL Imagen / Foto:</label><input type="text" id="petImage" placeholder="https://..."></div>
-        <div class="form-group"><label>Notas:</label><textarea id="petDesc" rows="3" placeholder="Notas..."></textarea></div>
-        <div class="modal-actions">
-          <button type="button" class="cancel-btn" onclick="closeModal('petModal')">Cancelar</button>
-          <button type="submit" class="action-btn">Guardar Mascota</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
+  <div class="modal-overlay" id="simModal"><div class="modal-card"><h2 id="simModalTitle">Añadir Nuevo Sim</h2><form id="simForm" onsubmit="saveSim(event)"><input type="hidden" id="simId" value=""><div class="form-group"><label>Nombre y Apellido:</label><input type="text" id="simName" required></div><div class="form-group"><label>Familia / Dinastía:</label><input type="text" id="simFamily"></div><div class="form-group"><label>Generación o Rol:</label><select id="simGen"><option value="Generación 1">Generación 1 (Fundador/a)</option><option value="Generación 2">Generación 2</option><option value="Generación 3">Generación 3</option></select></div><div class="form-group"><label>Padre:</label><select id="simFatherSelect"><option value="">-- Ninguno --</option></select></div><div class="form-group"><label>Madre:</label><select id="simMotherSelect"><option value="">-- Ninguna --</option></select></div><div class="form-group"><label>Pareja / Cónyuge:</label><input type="text" id="simSpouse"></div><div class="form-group"><label>URL de Imagen / Foto:</label><input type="text" id="simImage"></div><div class="form-group"><label>Rasgos:</label><input type="text" id="simTraits"></div><div class="form-group"><label>Hogar:</label><input type="text" id="simHouse"></div><div class="form-group"><label>Lore / Biografía corta:</label><textarea id="simLore" rows="3"></textarea></div><div class="modal-actions"><button type="button" class="cancel-btn" onclick="closeModal('simModal')">Cancelar</button><button type="submit" class="action-btn">Guardar Sim</button></div></form></div></div>
+  <div class="modal-overlay" id="loreModal"><div class="modal-card"><h2>Añadir Capítulo</h2><form id="loreForm" onsubmit="saveLoreEvent(event)"><input type="hidden" id="loreId" value=""><div class="form-group"><label>Título:</label><input type="text" id="loreTitle" required></div><div class="form-group"><label>Sims Involucrados:</label><select id="loreSimsSelect"><option value="">-- Seleccionar Sim --</option></select></div><div class="form-group"><label>Detalles:</label><textarea id="loreDesc" rows="4" required></textarea></div><div class="modal-actions"><button type="button" class="cancel-btn" onclick="closeModal('loreModal')">Cancelar</button><button type="submit" class="action-btn">Guardar Evento</button></div></form></div></div>
+  <div class="modal-overlay" id="houseModal"><div class="modal-card"><h2>Añadir Residencia</h2><form id="houseForm" onsubmit="saveHouse(event)"><input type="hidden" id="houseId" value=""><div class="form-group"><label>Nombre del Solar:</label><input type="text" id="houseName" required></div><div class="form-group"><label>Mundo:</label><input type="text" id="houseWorld"></div><div class="form-group"><label>Sims o Familia residente:</label><input type="text" id="houseSims"></div><div class="form-group"><label>Notas:</label><textarea id="houseDesc" rows="3"></textarea></div><div class="modal-actions"><button type="button" class="cancel-btn" onclick="closeModal('houseModal')">Cancelar</button><button type="submit" class="action-btn">Guardar Residencia</button></div></form></div></div>
+  <div class="modal-overlay" id="petModal"><div class="modal-card"><h2>Añadir Mascota</h2><form id="petForm" onsubmit="savePet(event)"><input type="hidden" id="petId" value=""><div class="form-group"><label>Nombre:</label><input type="text" id="petName" required></div><div class="form-group"><label>Padre / Madre (Árbol Mascotas):</label><select id="petParentSelect"><option value="">-- Ninguno (Fundador) --</option></select></div><div class="form-group"><label>Especie/Detalles:</label><input type="text" id="petMeta"></div><div class="form-group"><label>Dueño:</label><input type="text" id="petOwner"></div><div class="form-group"><label>URL Imagen / Foto:</label><input type="text" id="petImage"></div><div class="form-group"><label>Notas:</label><textarea id="petDesc" rows="3"></textarea></div><div class="modal-actions"><button type="button" class="cancel-btn" onclick="closeModal('petModal')">Cancelar</button><button type="submit" class="action-btn">Guardar Mascota</button></div></form></div></div>
   <script src="../js/app.js"></script>
 </body>
 </html>
