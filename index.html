@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bitácora de Mundos — Libro de Historias</title>
+  <title>Bitácora de Mundos — Grimorio de Cuentos</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fondamento:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="has-fixed-header hub-page" data-base="./">
 
@@ -15,29 +16,45 @@
 
   <section class="storybook-stage">
     <div class="storybook-intro">
-      <span class="storybook-kicker">✦ Grimorio de Legados y Mundos</span>
-      <h2>Elige el tomo de vuestra historia</h2>
-      <p>Pasa las páginas con animación de libro o abre el tomo para entrar en su bitácora.</p>
+      <span class="storybook-kicker">✦ Grimorio Encantado de Legados</span>
+      <h2>El tomo de vuestra historia</h2>
+      <p>Abre el libro para despertar sus páginas o gira las hojas para elegir el mundo al que viajar.</p>
     </div>
 
-    <div class="book-shell">
-      <button type="button" class="book-nav-btn" id="prevPageBtn" aria-label="Página anterior">‹</button>
-
-      <div class="book-frame" id="bookFrame">
-        <div class="book-cover-rim"></div>
-        <div class="book-spine"></div>
-        <div class="book-page" id="bookPage"></div>
-        <div class="page-leaf" id="pageLeaf" aria-hidden="true"></div>
+    <div class="book-arena" id="bookArena">
+      <!-- CUBIERTA CERRADA -->
+      <div class="book-closed-wrap" id="bookClosedWrap">
+        <button type="button" class="book-cover-closed" id="openBookBtn" aria-label="Abrir el grimorio">
+          <span class="cover-corner tl">❧</span>
+          <span class="cover-corner tr">❧</span>
+          <span class="cover-corner bl">❧</span>
+          <span class="cover-corner br">❧</span>
+          <div class="cover-emblem">✦</div>
+          <h3 class="cover-title">Bitácora de Mundos</h3>
+          <p class="cover-sub">Cuentos, partidas y juramentos</p>
+          <span class="cover-seal">Abrir grimorio</span>
+        </button>
       </div>
 
-      <button type="button" class="book-nav-btn" id="nextPageBtn" aria-label="Página siguiente">›</button>
-    </div>
+      <!-- LIBRO ABIERTO -->
+      <div class="book-open-wrap is-hidden" id="bookOpenWrap">
+        <div class="book-frame" id="bookFrame">
+          <div class="book-spine"></div>
+          <div class="book-page" id="bookPage"></div>
+          <div class="page-leaf" id="pageLeaf" aria-hidden="true"></div>
+        </div>
 
-    <div class="book-dots" id="bookDots" aria-label="Selector de páginas"></div>
+        <div class="book-controls-bar">
+          <button type="button" class="book-nav-btn" id="prevPageBtn">‹ Anterior</button>
+          <div class="book-dots" id="bookDots" aria-label="Selector de páginas"></div>
+          <button type="button" class="book-nav-btn" id="nextPageBtn">Siguiente ›</button>
+          <button type="button" class="book-close-btn" id="closeBookBtn">Cerrar libro</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <footer class="epic-footer">
-    <div class="footer-foliage" aria-hidden="true"></div>
     <div class="footer-inner">
       <div class="footer-cast" aria-label="Emblemas de mundos">
         <span class="cast-badge" title="Los Sims">💎</span>
