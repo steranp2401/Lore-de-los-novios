@@ -1,1 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Crossing — Diario de la Isla</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fondamento:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="has-fixed-header game-page theme-ac" data-base="../" data-game="ac">
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <section class="hero game-hero-ac">
+    <div class="hero-crest">🍃 Isla &amp; Campamento</div>
+    <h2>Diario de la Isla · Animal Crossing</h2>
+    <p>Vecinos, proyectos de decoración, colecciones del museo y recuerdos de cada estación.</p>
+    <button class="btn-hero" id="openJournalModalBtn">+ Nueva nota de isla</button>
+  </section>
+
+  <div class="top-controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="gameSearchInput" placeholder="Buscar vecino, proyecto, bicho, recuerdo...">
+    </div>
+    <div class="stats-badges">
+      <span class="stat-pill">Entradas: <strong id="statGameEntries">0</strong></span>
+      <span class="stat-pill">Temporada: <strong>Bosque</strong></span>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <nav class="sims-sidebar">
+      <button class="nav-card active" data-game-tab="all"><div class="card-icon-box">🌿</div><h3>Todo</h3><p>Visión general de la isla.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" data-game-tab="Vecino"><div class="card-icon-box">🏡</div><h3>Vecinos</h3><p>Aldeanos, regalos y casas.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" data-game-tab="Proyecto"><div class="card-icon-box">🪵</div><h3>Proyectos</h3><p>Puentes, rampas y zonas.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+      <button class="nav-card" data-game-tab="Colección"><div class="card-icon-box">🦋</div><h3>Museo</h3><p>Fósiles, peces y arte.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
+    </nav>
+    <main>
+      <section class="tab-content active">
+        <div class="tree-header-flex">
+          <div><h3>Cuaderno de Sherwood / Isla</h3><p>Guardado local por navegador</p></div>
+          <button class="action-btn" id="openJournalModalBtnInline">+ Añadir entrada</button>
+        </div>
+        <div class="cards-grid" id="journalGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="journalModal">
+    <div class="modal-card">
+      <h2>Nueva entrada · Animal Crossing</h2>
+      <form id="journalForm">
+        <div class="form-group"><label>Título:</label><input type="text" id="journalTitle" required placeholder="Ej: Cascada de Canela"></div>
+        <div class="form-group">
+          <label>Categoría:</label>
+          <select id="journalMeta">
+            <option value="Vecino">Vecino</option>
+            <option value="Proyecto">Proyecto</option>
+            <option value="Colección">Colección</option>
+            <option value="Recuerdo">Recuerdo</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Notas:</label><textarea id="journalDesc" rows="4" required placeholder="Detalles, ideas o regalos..."></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeJournalModalBtn">Cancelar</button>
+          <button type="submit" class="action-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="../js/app.js"></script>
+</body>
+</html>
 
