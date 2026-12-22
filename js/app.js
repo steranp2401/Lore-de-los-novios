@@ -1,7 +1,10 @@
 const SUPABASE_URL = "https://sdmlcxqlrywncxtezjsn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_vVuqmA40xDlawc6AhCT1TQ_yZ-j2wz7";
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db =
+  window.supabase && typeof window.supabase.createClient === "function"
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 
 const GAMES = [
   {
@@ -63,6 +66,10 @@ let selectedFamily = "";
 let expandedSims = new Set();
 
 async function loadAllData() {
+  if (!db) {
+    renderAll();
+    return;
+  }
   try {
     await Promise.all([fetchSims(), fetchLore(), fetchHouses(), fetchPets()]);
   } catch (err) {
@@ -74,21 +81,25 @@ async function loadAllData() {
 }
 
 async function fetchSims() {
+  if (!db) return;
   const { data, error } = await db.from('sims').select('*').order('id', { ascending: true });
   if (!error && data) simsData = data;
 }
 
 async function fetchLore() {
+  if (!db) return;
   const { data, error } = await db.from('lore_events').select('*').order('id', { ascending: true });
   if (!error && data) extraLore = data;
 }
 
 async function fetchHouses() {
+  if (!db) return;
   const { data, error } = await db.from('houses').select('*').order('id', { ascending: true });
   if (!error && data) housesData = data;
 }
 
 async function fetchPets() {
+  if (!db) return;
   const { data, error } = await db.from('pets').select('*').order('id', { ascending: true });
   if (!error && data) petsData = data;
 }
@@ -149,6 +160,7 @@ window.openSimModal = function(parentId = null, editId = null) {
 
 window.saveSim = async function(e) {
   e.preventDefault();
+  if (!db) return;
   const editId = document.getElementById('simId').value;
   const fatherVal = document.getElementById('simFatherSelect').value;
   const motherVal = document.getElementById('simMotherSelect').value;
@@ -208,6 +220,7 @@ window.openLoreModal = function(editId = null) {
 
 window.saveLoreEvent = async function(e) {
   e.preventDefault();
+  if (!db) return;
   const editId = document.getElementById('loreId').value;
   const payload = {
     title: document.getElementById('loreTitle').value,
@@ -251,6 +264,7 @@ window.openHouseModal = function(editId = null) {
 
 window.saveHouse = async function(e) {
   e.preventDefault();
+  if (!db) return;
   const editId = document.getElementById('houseId').value;
   const payload = {
     name: document.getElementById('houseName').value,
@@ -304,6 +318,7 @@ window.openPetModal = function(parentId = null, editId = null) {
 
 window.savePet = async function(e) {
   e.preventDefault();
+  if (!db) return;
   const editId = document.getElementById('petId').value;
   const parentSelectVal = document.getElementById('petParentSelect').value;
 
@@ -334,6 +349,7 @@ window.savePet = async function(e) {
 };
 
 window.deleteItem = async function(type, id) {
+  if (!db) return;
   if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
   let table = type === 'sim' ? 'sims' : type === 'lore' ? 'lore_events' : type === 'house' ? 'houses' : 'pets';
   const { error } = await db.from(table).delete().eq('id', id);
