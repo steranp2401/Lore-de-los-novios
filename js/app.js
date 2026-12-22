@@ -1,6 +1,7 @@
 const SUPABASE_URL = "https://sdmlcxqlrywncxtezjsn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_vVuqmA40xDlawc6AhCT1TQ_yZ-j2wz7";
 const COUPLE_AVATAR_STORAGE_KEY = "bitacora_couple_avatar_url";
+const BOOK_OPEN_KEY = "bitacora_book_opened";
 
 const db =
   window.supabase && typeof window.supabase.createClient === "function"
@@ -15,12 +16,8 @@ const BOOK_PAGES = [
     image: "assets/games/sims.jpg",
     url: "html/sims.html",
     cta: "Abrir bitácora de Los Sims",
-    accent: "#2f6f7e",
-    glow: "rgba(47, 111, 126, 0.28)",
-    badgeBg: "rgba(47, 111, 126, 0.16)",
-    paper: "#f5f9fa",
-    gradient: "linear-gradient(135deg, #1b434d, #2f6f7e)",
-    icon: "💎"
+    accent: "#2f6f7e", glow: "rgba(47, 111, 126, 0.25)", badgeBg: "rgba(47, 111, 126, 0.15)", paper: "#f5f9fa",
+    gradient: "linear-gradient(135deg, #1b434d, #2f6f7e)", icon: "💎"
   },
   {
     chapter: "Capítulo II · Isla y Vecinos",
@@ -29,12 +26,8 @@ const BOOK_PAGES = [
     image: "assets/games/animal-crossing.jpg",
     url: "html/animal-crossing.html",
     cta: "Abrir diario de la isla",
-    accent: "#3d7a4a",
-    glow: "rgba(61, 122, 74, 0.28)",
-    badgeBg: "rgba(61, 122, 74, 0.16)",
-    paper: "#f7faf4",
-    gradient: "linear-gradient(135deg, #24472c, #4b8255)",
-    icon: "🍃"
+    accent: "#3d7a4a", glow: "rgba(61, 122, 74, 0.25)", badgeBg: "rgba(61, 122, 74, 0.16)", paper: "#f7faf4",
+    gradient: "linear-gradient(135deg, #24472c, #4b8255)", icon: "🍃"
   },
   {
     chapter: "Capítulo III · Rivellon",
@@ -43,12 +36,8 @@ const BOOK_PAGES = [
     image: "assets/games/divinity-os2.jpg",
     url: "html/divinity.html",
     cta: "Abrir crónicas de Rivellon",
-    accent: "#8c3b2b",
-    glow: "rgba(140, 59, 43, 0.28)",
-    badgeBg: "rgba(140, 59, 43, 0.16)",
-    paper: "#fcf6f2",
-    gradient: "linear-gradient(135deg, #421b15, #8c3b2b)",
-    icon: "⚔️"
+    accent: "#b85b35", glow: "rgba(184, 91, 53, 0.28)", badgeBg: "rgba(184, 91, 53, 0.18)", paper: "#fcf6f2",
+    gradient: "linear-gradient(135deg, #421b15, #b85b35)", icon: "⚔️"
   },
   {
     chapter: "Capítulo IV · Thedas",
@@ -57,12 +46,8 @@ const BOOK_PAGES = [
     image: "assets/games/dragon-age.jpg",
     url: "html/dragon-age.html",
     cta: "Abrir archivos de Thedas",
-    accent: "#7a263a",
-    glow: "rgba(122, 38, 58, 0.28)",
-    badgeBg: "rgba(122, 38, 58, 0.16)",
-    paper: "#fbf4f6",
-    gradient: "linear-gradient(135deg, #36121b, #7a263a)",
-    icon: "🐉"
+    accent: "#8e263d", glow: "rgba(142, 38, 61, 0.28)", badgeBg: "rgba(142, 38, 61, 0.18)", paper: "#fbf4f6",
+    gradient: "linear-gradient(135deg, #36121b, #8e263d)", icon: "🐉"
   },
   {
     chapter: "Capítulo V · Tamriel Norte",
@@ -71,12 +56,8 @@ const BOOK_PAGES = [
     image: "assets/games/skyrim.jpg",
     url: "html/skyrim.html",
     cta: "Abrir cantos de Skyrim",
-    accent: "#335c81",
-    glow: "rgba(51, 92, 129, 0.28)",
-    badgeBg: "rgba(51, 92, 129, 0.16)",
-    paper: "#f4f7fa",
-    gradient: "linear-gradient(135deg, #1a3045, #335c81)",
-    icon: "🏔️"
+    accent: "#35638a", glow: "rgba(53, 99, 138, 0.26)", badgeBg: "rgba(53, 99, 138, 0.16)", paper: "#f4f7fa",
+    gradient: "linear-gradient(135deg, #1a3045, #35638a)", icon: "🏔️"
   },
   {
     chapter: "Capítulo VI · Cyrodiil",
@@ -85,12 +66,8 @@ const BOOK_PAGES = [
     image: "assets/games/oblivion.jpg",
     url: "html/oblivion.html",
     cta: "Abrir memorias de Cyrodiil",
-    accent: "#9c6b1f",
-    glow: "rgba(156, 107, 31, 0.28)",
-    badgeBg: "rgba(156, 107, 31, 0.16)",
-    paper: "#fcf9f0",
-    gradient: "linear-gradient(135deg, #4a320d, #9c6b1f)",
-    icon: "🏛️"
+    accent: "#9c6b1f", glow: "rgba(156, 107, 31, 0.26)", badgeBg: "rgba(156, 107, 31, 0.16)", paper: "#fcf9f0",
+    gradient: "linear-gradient(135deg, #4a320d, #9c6b1f)", icon: "🏛️"
   },
   {
     chapter: "Capítulo VII · Relato Abierto",
@@ -99,12 +76,8 @@ const BOOK_PAGES = [
     image: "assets/games/tale-of.jpg",
     url: "html/tale-of.html",
     cta: "Abrir tomo Tale of",
-    accent: "#5e437a",
-    glow: "rgba(94, 67, 122, 0.28)",
-    badgeBg: "rgba(94, 67, 122, 0.16)",
-    paper: "#f8f5fb",
-    gradient: "linear-gradient(135deg, #2d1f3d, #5e437a)",
-    icon: "📜"
+    accent: "#634582", glow: "rgba(99, 69, 130, 0.26)", badgeBg: "rgba(99, 69, 130, 0.16)", paper: "#f8f5fb",
+    gradient: "linear-gradient(135deg, #2d1f3d, #634582)", icon: "📜"
   }
 ];
 
@@ -129,7 +102,6 @@ function mountAmbientLeaves() {
 function getCoupleAvatarUrl() {
   try { return localStorage.getItem(COUPLE_AVATAR_STORAGE_KEY) || ""; } catch { return ""; }
 }
-
 function renderCoupleAvatarContent() {
   const url = getCoupleAvatarUrl();
   if (url) return `<img src="${url}" alt="Foto de pareja" onerror="this.remove(); this.parentElement.textContent='💑';">`;
@@ -140,7 +112,6 @@ function mountFixedHeader() {
   if (!document.body.classList.contains("has-fixed-header") || document.getElementById("siteHeader")) return;
   const base = document.body.dataset.base || "./";
   const isHome = document.body.classList.contains("hub-page");
-
   const header = document.createElement("header");
   header.id = "siteHeader";
   header.className = "site-header";
@@ -152,10 +123,9 @@ function mountFixedHeader() {
     </div>
   `;
   document.body.prepend(header);
-
   document.getElementById("coupleAvatarBtn")?.addEventListener("click", () => {
     const current = getCoupleAvatarUrl();
-    const nextUrl = prompt("Pega la URL de vuestra foto para el círculo del header (vacío para quitarla):", current);
+    const nextUrl = prompt("URL de vuestra foto para el círculo del header (vacío para quitarla):", current);
     if (nextUrl === null) return;
     try {
       if (nextUrl.trim()) localStorage.setItem(COUPLE_AVATAR_STORAGE_KEY, nextUrl.trim());
@@ -177,7 +147,6 @@ function renderBookPageContent(index) {
   const pageEl = document.getElementById("bookPage");
   const dotsEl = document.getElementById("bookDots");
   if (!pageEl) return;
-
   const item = BOOK_PAGES[index] || BOOK_PAGES[0];
   applyBookTheme(item);
 
@@ -194,7 +163,6 @@ function renderBookPageContent(index) {
       </div>
     </div>
   `;
-
   if (dotsEl) {
     dotsEl.innerHTML = BOOK_PAGES.map((p, i) =>
       `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="${p.title}" onclick="turnBookTo(${i})"></button>`
@@ -202,12 +170,20 @@ function renderBookPageContent(index) {
   }
 }
 
+function setBookOpened(opened) {
+  const closedWrap = document.getElementById("bookClosedWrap");
+  const openWrap = document.getElementById("bookOpenWrap");
+  closedWrap?.classList.toggle("is-hidden", opened);
+  openWrap?.classList.toggle("is-hidden", !opened);
+  try { sessionStorage.setItem(BOOK_OPEN_KEY, opened ? "1" : "0"); } catch {}
+  if (opened) renderBookPageContent(currentBookPage);
+}
+
 window.turnBookTo = function(targetIndex, direction = "next") {
   if (isTurningPage) return;
   const total = BOOK_PAGES.length;
   const normalized = ((targetIndex % total) + total) % total;
   if (normalized === currentBookPage) return;
-
   const leaf = document.getElementById("pageLeaf");
   isTurningPage = true;
   if (leaf) {
@@ -215,27 +191,22 @@ window.turnBookTo = function(targetIndex, direction = "next") {
     void leaf.offsetWidth;
     leaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
   }
-
-  setTimeout(() => {
-    currentBookPage = normalized;
-    renderBookPageContent(currentBookPage);
-  }, 260);
-
-  setTimeout(() => {
-    if (leaf) leaf.classList.remove("flip-next", "flip-prev");
-    isTurningPage = false;
-  }, 680);
+  setTimeout(() => { currentBookPage = normalized; renderBookPageContent(currentBookPage); }, 260);
+  setTimeout(() => { leaf?.classList.remove("flip-next", "flip-prev"); isTurningPage = false; }, 650);
 };
 
 function initStorybookHub() {
-  renderBookPageContent(currentBookPage);
+  const wasOpened = (() => { try { return sessionStorage.getItem(BOOK_OPEN_KEY) === "1"; } catch { return false; } })();
+  setBookOpened(wasOpened);
+  document.getElementById("openBookBtn")?.addEventListener("click", () => setBookOpened(true));
+  document.getElementById("closeBookBtn")?.addEventListener("click", () => setBookOpened(false));
   document.getElementById("prevPageBtn")?.addEventListener("click", () => window.turnBookTo(currentBookPage - 1, "prev"));
   document.getElementById("nextPageBtn")?.addEventListener("click", () => window.turnBookTo(currentBookPage + 1, "next"));
 }
 
-/* BITÁCORA LOCAL PARA EL RESTO DE JUEGOS */
-function initGameJournal(gameKey) {
-  const storageKey = `bitacora_journal_${gameKey}`;
+/* BITÁCORA CON SUPABASE (tabla game_entries) + FALLBACK LOCALSTORAGE */
+async function initGameJournal(gameKey) {
+  const localKey = `bitacora_journal_${gameKey}`;
   const grid = document.getElementById("journalGrid");
   const modal = document.getElementById("journalModal");
   const form = document.getElementById("journalForm");
@@ -243,20 +214,27 @@ function initGameJournal(gameKey) {
   const statEl = document.getElementById("statGameEntries");
   if (!grid || !modal || !form) return;
 
+  let entries = [];
   let activeCategory = "all";
   let query = "";
 
-  const readEntries = () => {
-    try { return JSON.parse(localStorage.getItem(storageKey) || "[]"); } catch { return []; }
-  };
-  const writeEntries = (list) => {
-    try { localStorage.setItem(storageKey, JSON.stringify(list)); } catch {}
+  const readLocal = () => { try { return JSON.parse(localStorage.getItem(localKey) || "[]"); } catch { return []; } };
+  const writeLocal = (list) => { try { localStorage.setItem(localKey, JSON.stringify(list)); } catch {} };
+
+  const loadEntries = async () => {
+    entries = readLocal();
+    if (!db) return;
+    try {
+      const { data, error } = await db.from("game_entries").select("*").eq("game_key", gameKey).order("id", { ascending: false });
+      if (!error && Array.isArray(data)) {
+        entries = data.map(r => ({ id: r.id, title: r.title, meta: r.category || "Crónica", desc: r.content || "" }));
+        writeLocal(entries);
+      }
+    } catch {}
   };
 
   const render = () => {
-    const entries = readEntries();
     if (statEl) statEl.textContent = String(entries.length);
-
     const filtered = entries
       .map((entry, idx) => ({ entry, idx }))
       .filter(({ entry }) => {
@@ -267,23 +245,28 @@ function initGameJournal(gameKey) {
       });
 
     if (!filtered.length) {
-      grid.innerHTML = `<div class="info-card"><h3>✦ Sin entradas aquí</h3><p>Añade una nueva crónica o cambia de pestaña.</p></div>`;
+      grid.innerHTML = `<div class="info-card"><h3>✦ Sin entradas aquí</h3><p>Añade una nueva entrada o cambia de pestaña.</p></div>`;
       return;
     }
 
     grid.innerHTML = filtered.map(({ entry, idx }) => `
       <div class="info-card">
-        <button class="delete-btn" data-del="${idx}" title="Eliminar">✕</button>
+        <button class="delete-btn" data-idx="${idx}" data-id="${entry.id || ""}" title="Eliminar">✕</button>
         <h3>${entry.title}</h3>
         <div class="meta" style="color:var(--theme-accent); font-size:0.8rem; font-weight:700;">${entry.meta || "Crónica"}</div>
         <p style="font-size:0.88rem; line-height:1.5;">${entry.desc}</p>
       </div>
     `).join("");
 
-    grid.querySelectorAll("[data-del]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const next = readEntries().filter((_, i) => i !== Number(btn.dataset.del));
-        writeEntries(next);
+    grid.querySelectorAll(".delete-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const idx = Number(btn.dataset.idx);
+        const dbId = btn.dataset.id;
+        if (db && dbId) {
+          try { await db.from("game_entries").delete().eq("id", dbId); } catch {}
+        }
+        entries = entries.filter((_, i) => i !== idx);
+        writeLocal(entries);
         render();
       });
     });
@@ -303,25 +286,29 @@ function initGameJournal(gameKey) {
     });
   });
 
-  searchEl?.addEventListener("input", () => {
-    query = searchEl.value || "";
-    render();
-  });
+  searchEl?.addEventListener("input", () => { query = searchEl.value || ""; render(); });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const list = readEntries();
-    list.unshift({
+    const item = {
       title: document.getElementById("journalTitle").value.trim(),
       meta: document.getElementById("journalMeta").value.trim(),
       desc: document.getElementById("journalDesc").value.trim()
-    });
-    writeEntries(list);
+    };
+    if (db) {
+      try {
+        const { data, error } = await db.from("game_entries").insert([{ game_key: gameKey, title: item.title, category: item.meta, content: item.desc }]).select().single();
+        if (!error && data) item.id = data.id;
+      } catch {}
+    }
+    entries.unshift(item);
+    writeLocal(entries);
     form.reset();
     modal.style.display = "none";
     render();
   });
 
+  await loadEntries();
   render();
 }
 
@@ -331,9 +318,7 @@ let searchQuery = "", selectedFamily = "", expandedSims = new Set();
 
 async function loadAllData() {
   if (!db) { renderAll(); return; }
-  try {
-    await Promise.all([fetchSims(), fetchLore(), fetchHouses(), fetchPets()]);
-  } catch (err) { console.error(err); }
+  try { await Promise.all([fetchSims(), fetchLore(), fetchHouses(), fetchPets()]); } catch (e) { console.error(e); }
   finally { updateFamilyFilterOptions(); renderAll(); }
 }
 async function fetchSims() { const { data } = await db.from('sims').select('*').order('id', { ascending: true }); if (data) simsData = data; }
@@ -351,26 +336,19 @@ window.openModal = (id) => { const el = document.getElementById(id); if (el) el.
 window.closeModal = (id) => { const el = document.getElementById(id); if (el) el.style.display = 'none'; };
 
 window.openSimModal = (parentId = null, editId = null) => {
-  document.getElementById('simForm').reset();
-  document.getElementById('simId').value = "";
+  document.getElementById('simForm').reset(); document.getElementById('simId').value = "";
   const fSel = document.getElementById('simFatherSelect'), mSel = document.getElementById('simMotherSelect');
-  fSel.innerHTML = '<option value="">-- Ninguno --</option>';
-  mSel.innerHTML = '<option value="">-- Ninguna --</option>';
+  fSel.innerHTML = '<option value="">-- Ninguno --</option>'; mSel.innerHTML = '<option value="">-- Ninguna --</option>';
   simsData.forEach(s => { fSel.innerHTML += `<option value="${s.id}">${s.name}</option>`; mSel.innerHTML += `<option value="${s.id}">${s.name}</option>`; });
   if (parentId) fSel.value = parentId;
   if (editId) {
     const sim = simsData.find(s => String(s.id) === String(editId));
     if (sim) {
-      document.getElementById('simId').value = sim.id;
-      document.getElementById('simName').value = sim.name || "";
-      document.getElementById('simFamily').value = sim.family || "";
-      document.getElementById('simGen').value = sim.generation || "Generación 1";
-      fSel.value = sim.father_id || ""; mSel.value = sim.mother_id || "";
-      document.getElementById('simSpouse').value = sim.spouse || "";
-      document.getElementById('simImage').value = sim.image_url || "";
-      document.getElementById('simTraits').value = sim.traits || "";
-      document.getElementById('simHouse').value = sim.house || "";
-      document.getElementById('simLore').value = sim.lore || "";
+      document.getElementById('simId').value = sim.id; document.getElementById('simName').value = sim.name || "";
+      document.getElementById('simFamily').value = sim.family || ""; document.getElementById('simGen').value = sim.generation || "Generación 1";
+      fSel.value = sim.father_id || ""; mSel.value = sim.mother_id || ""; document.getElementById('simSpouse').value = sim.spouse || "";
+      document.getElementById('simImage').value = sim.image_url || ""; document.getElementById('simTraits').value = sim.traits || "";
+      document.getElementById('simHouse').value = sim.house || ""; document.getElementById('simLore').value = sim.lore || "";
     }
   }
   window.openModal('simModal');
@@ -379,16 +357,11 @@ window.saveSim = async (e) => {
   e.preventDefault(); if (!db) return;
   const editId = document.getElementById('simId').value;
   const payload = {
-    father_id: document.getElementById('simFatherSelect').value || null,
-    mother_id: document.getElementById('simMotherSelect').value || null,
-    name: document.getElementById('simName').value,
-    family: document.getElementById('simFamily').value || "Principal",
-    generation: document.getElementById('simGen').value,
-    spouse: document.getElementById('simSpouse').value || "",
-    image_url: document.getElementById('simImage').value || "",
-    traits: document.getElementById('simTraits').value || "Sin rasgos",
-    house: document.getElementById('simHouse').value || "",
-    lore: document.getElementById('simLore').value || ""
+    father_id: document.getElementById('simFatherSelect').value || null, mother_id: document.getElementById('simMotherSelect').value || null,
+    name: document.getElementById('simName').value, family: document.getElementById('simFamily').value || "Principal",
+    generation: document.getElementById('simGen').value, spouse: document.getElementById('simSpouse').value || "",
+    image_url: document.getElementById('simImage').value || "", traits: document.getElementById('simTraits').value || "Sin rasgos",
+    house: document.getElementById('simHouse').value || "", lore: document.getElementById('simLore').value || ""
   };
   const res = editId ? await db.from('sims').update(payload).eq('id', editId) : await db.from('sims').insert([payload]);
   if (res.error) alert(res.error.message); else { window.closeModal('simModal'); await fetchSims(); updateFamilyFilterOptions(); renderAll(); }
@@ -437,8 +410,7 @@ window.savePet = async (e) => {
 window.deleteItem = async (type, id) => {
   if (!db || !confirm("¿Seguro que deseas eliminar este registro?")) return;
   const table = type === 'sim' ? 'sims' : type === 'lore' ? 'lore_events' : type === 'house' ? 'houses' : 'pets';
-  await db.from(table).delete().eq('id', id);
-  await loadAllData();
+  await db.from(table).delete().eq('id', id); await loadAllData();
 };
 function updateFamilyFilterOptions() {
   const select = document.getElementById('familyFilter'); if (!select) return;
@@ -451,8 +423,8 @@ window.handleSearch = () => { searchQuery = (document.getElementById('searchInpu
 
 function renderTree() {
   const c = document.getElementById('treeView'); if (!c) return;
-  let list = simsData.filter(s => (!searchQuery || (s.name || '').toLowerCase().includes(searchQuery) || (s.traits || '').toLowerCase().includes(searchQuery)) && (!selectedFamily || s.family === selectedFamily));
-  if (!list.length) { c.innerHTML = `<div style="padding:40px; color:#675345;">No hay Sims en esta familia.</div>`; return; }
+  const list = simsData.filter(s => (!searchQuery || (s.name || '').toLowerCase().includes(searchQuery) || (s.traits || '').toLowerCase().includes(searchQuery)) && (!selectedFamily || s.family === selectedFamily));
+  if (!list.length) { c.innerHTML = `<div style="padding:40px; color:#665244;">No hay Sims en esta familia.</div>`; return; }
   const used = new Set();
   const card = (s) => `<div class="sim-tree-card"><div class="sim-avatar">${s.image_url ? `<img src="${s.image_url}" alt="Sim">` : '🔮'}</div><h4>${s.name}</h4><div class="sim-tree-meta">${s.generation || ''}</div>${s.spouse ? `<div style="font-size:0.75rem;color:var(--terracotta);font-weight:600;">💍 ${s.spouse}</div>` : ''}<div class="card-actions-bottom"><button class="mini-btn" onclick="openSimModal(null,'${s.id}')">Editar</button><button class="mini-btn" onclick="openSimModal('${s.id}')">+ Hijo</button><button class="mini-btn" onclick="deleteItem('sim','${s.id}')" style="color:#a93226;">✕</button></div></div>`;
   const branch = (pids) => {
@@ -478,7 +450,7 @@ function renderTree() {
 function renderPetTree() {
   const c = document.getElementById('petTreeView'); if (!c) return;
   const roots = petsData.filter(p => !p.parent_id);
-  if (!roots.length) { c.innerHTML = `<div style="padding:15px;color:#675345;font-size:0.85rem;">Sin linaje de mascotas.</div>`; return; }
+  if (!roots.length) { c.innerHTML = `<div style="padding:15px;color:#665244;font-size:0.85rem;">Sin linaje de mascotas.</div>`; return; }
   const b = (pid) => { const kids = petsData.filter(p => String(p.parent_id) === String(pid)); return kids.length ? '<ul>' + kids.map(k => `<li><div class="sim-tree-card" style="width:140px;"><h4>${k.name}</h4><div class="sim-tree-meta">${k.meta || ''}</div></div>${b(k.id)}</li>`).join('') + '</ul>' : ''; };
   c.innerHTML = '<ul>' + roots.map(r => `<li><div class="sim-tree-card" style="width:140px;"><h4>${r.name}</h4><div class="sim-tree-meta">${r.meta || ''}</div></div>${b(r.id)}</li>`).join('') + '</ul>';
 }
@@ -496,29 +468,15 @@ function renderSims() {
     return `<div class="sim-expanded-card"><button class="delete-btn" onclick="deleteItem('sim','${s.id}')">✕</button><h3>${s.name}</h3><div style="color:var(--theme-accent);font-size:0.8rem;">${s.generation || ''} · ${s.family || 'Principal'}</div><div class="sim-expanded-content">${txt}${long ? `<br><button class="read-more-btn" onclick="toggleSimBio('${s.id}')">${exp ? 'Leer menos ▲' : 'Leer más ▼'}</button>` : ''}</div><div class="card-actions-bottom" style="justify-content:flex-end;"><button class="mini-btn" onclick="openSimModal(null,'${s.id}')">Editar Ficha</button></div></div>`;
   }).join('') : `<div class="info-card"><p>No hay fichas.</p></div>`;
 }
-function renderHouses() {
-  const g = document.getElementById('casasGrid'); if (!g) return;
-  g.innerHTML = housesData.length ? housesData.map(h => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('house','${h.id}')">✕</button><h3>🏰 ${h.name}</h3><p style="font-size:0.85rem;">${h.desc || ''}</p></div>`).join('') : `<div class="info-card"><p>No hay residencias.</p></div>`;
-}
-function renderPets() {
-  renderPetTree();
-  const g = document.getElementById('mascotasGrid'); if (!g) return;
-  g.innerHTML = petsData.length ? petsData.map(p => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('pet','${p.id}')">✕</button><h3>🐾 ${p.name}</h3><p style="font-size:0.85rem;">${p.desc || ''}</p></div>`).join('') : `<div class="info-card"><p>No hay mascotas.</p></div>`;
-}
-function updateStats() {
-  const m = { statSims: simsData.length, statLore: extraLore.length, statHouses: housesData.length, statPets: petsData.length };
-  Object.entries(m).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.innerText = v; });
-}
+function renderHouses() { const g = document.getElementById('casasGrid'); if (!g) return; g.innerHTML = housesData.length ? housesData.map(h => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('house','${h.id}')">✕</button><h3>🏰 ${h.name}</h3><p style="font-size:0.85rem;">${h.desc || ''}</p></div>`).join('') : `<div class="info-card"><p>No hay residencias.</p></div>`; }
+function renderPets() { renderPetTree(); const g = document.getElementById('mascotasGrid'); if (!g) return; g.innerHTML = petsData.length ? petsData.map(p => `<div class="info-card"><button class="delete-btn" onclick="deleteItem('pet','${p.id}')">✕</button><h3>🐾 ${p.name}</h3><p style="font-size:0.85rem;">${p.desc || ''}</p></div>`).join('') : `<div class="info-card"><p>No hay mascotas.</p></div>`; }
+function updateStats() { const m = { statSims: simsData.length, statLore: extraLore.length, statHouses: housesData.length, statPets: petsData.length }; Object.entries(m).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.innerText = v; }); }
 function renderAll() { renderTree(); renderLore(); renderSims(); renderHouses(); renderPets(); updateStats(); }
 
 document.addEventListener('DOMContentLoaded', () => {
   mountFixedHeader();
   mountAmbientLeaves();
-  if (document.body.classList.contains('hub-page')) {
-    initStorybookHub();
-  } else if (document.body.classList.contains('sims-page')) {
-    loadAllData();
-  } else if (document.body.dataset.game) {
-    initGameJournal(document.body.dataset.game);
-  }
+  if (document.body.classList.contains('hub-page')) initStorybookHub();
+  else if (document.body.classList.contains('sims-page')) loadAllData();
+  else if (document.body.dataset.game) initGameJournal(document.body.dataset.game);
 });
