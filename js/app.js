@@ -1,20 +1,53 @@
 const SUPABASE_URL = "https://sdmlcxqlrywncxtezjsn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_vVuqmA40xDlawc6AhCT1TQ_yZ-j2wz7";
+const COUPLE_AVATAR_STORAGE_KEY = "bitacora_couple_avatar_url";
 
 const db =
   window.supabase && typeof window.supabase.createClient === "function"
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
     : null;
 
-const GAMES = [
+const BOOK_PAGES = [
   {
+    chapter: "Capítulo I · Legado y Lore",
     title: "Los Sims",
-    tag: "Legado & Lore",
-    description: "Historia, fichas de Sims, árbol genealógico, mascotas y residencias.",
+    description:
+      "La Profecía del Primogénito: capítulos, fichas de Sims, árbol genealógico con parejas, animalines y residencias.",
     image: "assets/games/sims.jpg",
-    url: "html/sims.html"
+    url: "html/sims.html",
+    cta: "Abrir bitácora de Los Sims",
+    available: true
+  },
+  {
+    chapter: "Capítulo II · Próximamente",
+    title: "Crónicas del Bosque",
+    description:
+      "Página reservada para tu siguiente juego de rol o vida acogedora. Cuando quieras añadirlo, solo hay que enlazar su HTML.",
+    image: "",
+    url: "",
+    cta: "En preparación",
+    available: false
   }
 ];
+
+let currentBookPage = 0;
+let isTurningPage = false;
+
+function getCoupleAvatarUrl() {
+  try {
+    return localStorage.getItem(COUPLE_AVATAR_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function renderCoupleAvatarContent() {
+  const url = getCoupleAvatarUrl();
+  if (url) {
+    return `<img src="${url}" alt="Foto de pareja" onerror="this.remove(); this.parentElement.textContent='💑';">`;
+  }
+  return "💑";
+}
 
 function mountFixedHeader() {
   if (!document.body.classList.contains("has-fixed-header")) return;
@@ -28,32 +61,97 @@ function mountFixedHeader() {
   header.className = "site-header";
   header.innerHTML = `
     <a class="site-brand" href="${base}index.html">✦ Bitácora de Mundos</a>
-    <nav class="site-nav">
-      <a href="${base}index.html" class="${!isSims ? "active" : ""}">Inicio</a>
-      <a href="${base}html/sims.html" class="${isSims ? "active" : ""}">Los Sims</a>
-    </nav>
+    <div class="header-couple-slot">
+      <button type="button" class="couple-avatar-btn" id="coupleAvatarBtn" title="Cambiar foto de pareja">
+        ${renderCoupleAvatarContent()}
+      </button>
+      <nav class="site-nav">
+        <a href="${base}index.html" class="${!isSims ? "active" : ""}">Inicio</a>
+        <a href="${base}html/sims.html" class="${isSims ? "active" : ""}">Los Sims</a>
+      </nav>
+    </div>
   `;
   document.body.prepend(header);
+
+  const avatarBtn = document.getElementById("coupleAvatarBtn");
+  if (avatarBtn) {
+    avatarBtn.addEventListener("click", () => {
+      const current = getCoupleAvatarUrl();
+      const nextUrl = prompt("Pega la URL de vuestra foto para el círculo del header (vacío para quitarla):", current);
+      if (nextUrl === null) return;
+      try {
+        if (nextUrl.trim()) localStorage.setItem(COUPLE_AVATAR_STORAGE_KEY, nextUrl.trim());
+        else localStorage.removeItem(COUPLE_AVATAR_STORAGE_KEY);
+      } catch {}
+      avatarBtn.innerHTML = renderCoupleAvatarContent();
+    });
+  }
 }
 
-function renderGamesHub() {
-  const grid = document.getElementById("gamesGrid");
-  if (!grid) return;
+function renderBookPageContent(index) {
+  const pageEl = document.getElementById("bookPage");
+  const dotsEl = document.getElementById("bookDots");
+  if (!pageEl) return;
 
-  grid.innerHTML = GAMES.map((game) => `
-    <a class="game-card" href="${game.url}">
-      <img class="game-cover" src="${game.image}" alt="${game.title}" onerror="this.style.background='#1b2438';" />
-      <div class="game-body">
-        <span class="game-tag">${game.tag}</span>
-        <h3>${game.title}</h3>
-        <p>${game.description}</p>
-        <div class="game-cta">
-          <span>Abrir bitácora</span>
-          <span>→</span>
-        </div>
+  const item = BOOK_PAGES[index] || BOOK_PAGES[0];
+  const coverMarkup = item.image
+    ? `<img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='<div class=\\'book-cover-fallback\\'><span>📖</span><span>${item.title}</span></div>';">`
+    : `<div class="book-cover-fallback"><span>🌿</span><span>${item.title}</span></div>`;
+
+  const actionMarkup = item.available
+    ? `<a class="book-open-btn" href="${item.url}">${item.cta} <span>→</span></a>`
+    : `<span class="book-open-btn is-locked">${item.cta}</span>`;
+
+  pageEl.innerHTML = `
+    <div class="book-spread">
+      <div class="book-cover-box">${coverMarkup}</div>
+      <div class="book-details">
+        <span class="book-chapter-tag">${item.chapter}</span>
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+        ${actionMarkup}
       </div>
-    </a>
-  `).join("");
+    </div>
+  `;
+
+  if (dotsEl) {
+    dotsEl.innerHTML = BOOK_PAGES.map((_, i) =>
+      `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="Ir a página ${i + 1}" onclick="turnBookTo(${i})"></button>`
+    ).join("");
+  }
+}
+
+window.turnBookTo = function(targetIndex, direction = "next") {
+  if (isTurningPage) return;
+  const total = BOOK_PAGES.length;
+  const normalized = ((targetIndex % total) + total) % total;
+  if (normalized === currentBookPage) return;
+
+  const pageEl = document.getElementById("bookPage");
+  if (!pageEl) {
+    currentBookPage = normalized;
+    renderBookPageContent(currentBookPage);
+    return;
+  }
+
+  isTurningPage = true;
+  const turnClass = direction === "prev" ? "is-turning-prev" : "is-turning-next";
+  pageEl.classList.add(turnClass);
+
+  setTimeout(() => {
+    currentBookPage = normalized;
+    renderBookPageContent(currentBookPage);
+    pageEl.classList.remove("is-turning-next", "is-turning-prev");
+    isTurningPage = false;
+  }, 360);
+};
+
+function initStorybookHub() {
+  renderBookPageContent(currentBookPage);
+  const prevBtn = document.getElementById("prevPageBtn");
+  const nextBtn = document.getElementById("nextPageBtn");
+  if (prevBtn) prevBtn.addEventListener("click", () => window.turnBookTo(currentBookPage - 1, "prev"));
+  if (nextBtn) nextBtn.addEventListener("click", () => window.turnBookTo(currentBookPage + 1, "next"));
 }
 
 let simsData = [];
@@ -178,16 +276,11 @@ window.saveSim = async function(e) {
     lore: document.getElementById('simLore').value || ""
   };
 
-  let error;
-  if (editId) {
-    const res = await db.from('sims').update(simPayload).eq('id', editId);
-    error = res.error;
-  } else {
-    const res = await db.from('sims').insert([simPayload]);
-    error = res.error;
-  }
+  const res = editId
+    ? await db.from('sims').update(simPayload).eq('id', editId)
+    : await db.from('sims').insert([simPayload]);
 
-  if (error) alert("Error al guardar Sim: " + error.message);
+  if (res.error) alert("Error al guardar Sim: " + res.error.message);
   else {
     window.closeModal('simModal');
     await fetchSims();
@@ -228,16 +321,11 @@ window.saveLoreEvent = async function(e) {
     desc: document.getElementById('loreDesc').value
   };
 
-  let error;
-  if (editId) {
-    const res = await db.from('lore_events').update(payload).eq('id', editId);
-    error = res.error;
-  } else {
-    const res = await db.from('lore_events').insert([payload]);
-    error = res.error;
-  }
+  const res = editId
+    ? await db.from('lore_events').update(payload).eq('id', editId)
+    : await db.from('lore_events').insert([payload]);
 
-  if (error) alert("Error: " + error.message);
+  if (res.error) alert("Error: " + res.error.message);
   else {
     window.closeModal('loreModal');
     await fetchLore();
@@ -273,16 +361,11 @@ window.saveHouse = async function(e) {
     desc: document.getElementById('houseDesc').value || ""
   };
 
-  let error;
-  if (editId) {
-    const res = await db.from('houses').update(payload).eq('id', editId);
-    error = res.error;
-  } else {
-    const res = await db.from('houses').insert([payload]);
-    error = res.error;
-  }
+  const res = editId
+    ? await db.from('houses').update(payload).eq('id', editId)
+    : await db.from('houses').insert([payload]);
 
-  if (error) alert("Error: " + error.message);
+  if (res.error) alert("Error: " + res.error.message);
   else {
     window.closeModal('houseModal');
     await fetchHouses();
@@ -331,16 +414,11 @@ window.savePet = async function(e) {
     desc: document.getElementById('petDesc').value || ""
   };
 
-  let error;
-  if (editId) {
-    const res = await db.from('pets').update(payload).eq('id', editId);
-    error = res.error;
-  } else {
-    const res = await db.from('pets').insert([payload]);
-    error = res.error;
-  }
+  const res = editId
+    ? await db.from('pets').update(payload).eq('id', editId)
+    : await db.from('pets').insert([payload]);
 
-  if (error) alert("Error: " + error.message);
+  if (res.error) alert("Error: " + res.error.message);
   else {
     window.closeModal('petModal');
     await fetchPets();
@@ -351,7 +429,7 @@ window.savePet = async function(e) {
 window.deleteItem = async function(type, id) {
   if (!db) return;
   if (!confirm("¿Seguro que deseas eliminar este registro?")) return;
-  let table = type === 'sim' ? 'sims' : type === 'lore' ? 'lore_events' : type === 'house' ? 'houses' : 'pets';
+  const table = type === 'sim' ? 'sims' : type === 'lore' ? 'lore_events' : type === 'house' ? 'houses' : 'pets';
   const { error } = await db.from(table).delete().eq('id', id);
   if (error) alert("Error: " + error.message);
   await loadAllData();
@@ -382,11 +460,10 @@ function renderTree() {
     (s.name && s.name.toLowerCase().includes(searchQuery)) ||
     (s.traits && s.traits.toLowerCase().includes(searchQuery))
   );
-
   if (selectedFamily) filteredSims = filteredSims.filter(s => s.family === selectedFamily);
 
   if (filteredSims.length === 0) {
-    container.innerHTML = `<div class="empty-state" style="padding:40px; color:#6e6592;">No hay Sims en esta familia. ¡Añade tu primer fundador!</div>`;
+    container.innerHTML = `<div class="empty-state" style="padding:40px; color:#695547;">No hay Sims en esta familia. ¡Añade tu primer fundador!</div>`;
     return;
   }
 
@@ -397,12 +474,12 @@ function renderTree() {
         <div class="sim-avatar">${avatarContent}</div>
         <h4>${sim.name}</h4>
         <div class="sim-tree-meta">${sim.generation || ''}</div>
-        ${sim.spouse ? `<div style="font-size:0.75rem; color:#7c52f6; font-weight:600;">💍 ${sim.spouse}</div>` : ''}
-        ${sim.traits ? `<div style="font-size:0.7rem; color:#6e6592; margin-top:2px;">${sim.traits}</div>` : ''}
+        ${sim.spouse ? `<div style="font-size:0.75rem; color:#9c5a3c; font-weight:600;">💍 ${sim.spouse}</div>` : ''}
+        ${sim.traits ? `<div style="font-size:0.7rem; color:#695547; margin-top:2px;">${sim.traits}</div>` : ''}
         <div class="card-actions-bottom">
           <button class="mini-btn" onclick="openSimModal(null, '${sim.id}')">Editar</button>
           <button class="mini-btn" onclick="openSimModal('${sim.id}')">+ Hijo</button>
-          <button class="mini-btn" onclick="deleteItem('sim', '${sim.id}')" style="color:#ff4d4d;">✕</button>
+          <button class="mini-btn" onclick="deleteItem('sim', '${sim.id}')" style="color:#a93226;">✕</button>
         </div>
       </div>
     `;
@@ -420,7 +497,6 @@ function renderTree() {
     let branchHtml = '<ul>';
     children.forEach(child => {
       if (renderedSimIds.has(String(child.id))) return;
-
       const partner = filteredSims.find(p =>
         String(p.id) !== String(child.id) &&
         !renderedSimIds.has(String(p.id)) &&
@@ -451,16 +527,13 @@ function renderTree() {
         branchHtml += `<li>${renderSingleCard(child)}${buildRecursiveTree([String(child.id)])}</li>`;
       }
     });
-    branchHtml += '</ul>';
-    return branchHtml;
+    return branchHtml + '</ul>';
   }
 
   const rootSims = filteredSims.filter(s => !s.father_id && !s.mother_id);
   let treeHtml = '<ul>';
-
   rootSims.forEach(sim => {
     if (renderedSimIds.has(String(sim.id))) return;
-
     const partner = rootSims.find(p =>
       String(p.id) !== String(sim.id) &&
       !renderedSimIds.has(String(p.id)) &&
@@ -473,7 +546,6 @@ function renderTree() {
         )
       )
     );
-
     renderedSimIds.add(String(sim.id));
     if (partner) {
       renderedSimIds.add(String(partner.id));
@@ -491,32 +563,27 @@ function renderTree() {
       treeHtml += `<li>${renderSingleCard(sim)}${buildRecursiveTree([String(sim.id)])}</li>`;
     }
   });
-
-  treeHtml += '</ul>';
-  container.innerHTML = treeHtml;
+  container.innerHTML = treeHtml + '</ul>';
 }
 
 function renderPetTree() {
   const container = document.getElementById('petTreeView');
   if (!container) return;
-
   const filteredPets = petsData.filter(p =>
     (p.name && p.name.toLowerCase().includes(searchQuery)) ||
     (p.meta && p.meta.toLowerCase().includes(searchQuery))
   );
-
   if (filteredPets.length === 0) {
-    container.innerHTML = `<div style="padding:15px; color:#6e6592; font-size:0.8rem;">No hay linaje de mascotas registrado.</div>`;
+    container.innerHTML = `<div style="padding:15px; color:#695547; font-size:0.8rem;">No hay linaje de mascotas registrado.</div>`;
     return;
   }
-
   function buildPetBranch(parentId) {
     const children = filteredPets.filter(p => String(p.parent_id) === String(parentId));
     if (children.length === 0) return '';
-    let branchHtml = '<ul>';
+    let html = '<ul>';
     children.forEach(child => {
       const avatarContent = child.image_url ? `<img src="${child.image_url}" alt="Mascota">` : `🐾`;
-      branchHtml += `
+      html += `
         <li>
           <div class="sim-tree-card" style="width:140px;">
             <div class="sim-avatar">${avatarContent}</div>
@@ -531,15 +598,13 @@ function renderPetTree() {
         </li>
       `;
     });
-    branchHtml += '</ul>';
-    return branchHtml;
+    return html + '</ul>';
   }
-
   const roots = filteredPets.filter(p => !p.parent_id);
-  let treeHtml = '<ul>';
+  let html = '<ul>';
   roots.forEach(root => {
     const avatarContent = root.image_url ? `<img src="${root.image_url}" alt="Mascota">` : `🐾`;
-    treeHtml += `
+    html += `
       <li>
         <div class="sim-tree-card" style="width:140px;">
           <div class="sim-avatar">${avatarContent}</div>
@@ -554,22 +619,20 @@ function renderPetTree() {
       </li>
     `;
   });
-  treeHtml += '</ul>';
-  container.innerHTML = treeHtml;
+  container.innerHTML = html + '</ul>';
 }
 
 function renderLore() {
   const loreGrid = document.getElementById('loreGrid');
   if (!loreGrid) return;
   let html = '';
-
   extraLore.forEach(ev => {
     if (searchQuery && !ev.title.toLowerCase().includes(searchQuery) && !ev.desc.toLowerCase().includes(searchQuery)) return;
     html += `
       <div class="info-card">
         <button class="delete-btn" onclick="deleteItem('lore', '${ev.id}')">✕</button>
         <h3>📖 ${ev.title}</h3>
-        <div class="meta" style="color:#7c52f6; font-size:0.78rem;">Sims: ${ev.sims || 'Sin definir'}</div>
+        <div class="meta" style="color:#9c5a3c; font-size:0.78rem;">Sims: ${ev.sims || 'Sin definir'}</div>
         <p style="font-size:0.85rem;">${ev.desc}</p>
         <div class="card-actions-bottom">
           <button class="mini-btn" onclick="openLoreModal('${ev.id}')">Editar Capítulo</button>
@@ -577,9 +640,7 @@ function renderLore() {
       </div>
     `;
   });
-
-  if (!html) html = `<div class="empty-state">No hay eventos de historia registrados.</div>`;
-  loreGrid.innerHTML = html;
+  loreGrid.innerHTML = html || `<div class="empty-state">No hay eventos de historia registrados.</div>`;
 }
 
 window.toggleSimBio = function(id) {
@@ -592,65 +653,58 @@ function renderSims() {
   const simsGrid = document.getElementById('simsGrid');
   if (!simsGrid) return;
   let html = '';
-
   simsData.forEach(sim => {
     if (searchQuery && !sim.name.toLowerCase().includes(searchQuery) && !(sim.lore && sim.lore.toLowerCase().includes(searchQuery))) return;
     const avatarContent = sim.image_url ? `<img src="${sim.image_url}" alt="Sim" style="width:100%; height:100%; object-fit:cover;">` : `👤`;
-
     const loreText = sim.lore || "";
-    const characterLimit = 140;
-    const isLong = loreText.length > characterLimit;
+    const isLong = loreText.length > 140;
     const isExpanded = expandedSims.has(String(sim.id));
-    const displayLore = (isLong && !isExpanded) ? loreText.substring(0, characterLimit) + "..." : loreText;
+    const displayLore = (isLong && !isExpanded) ? loreText.substring(0, 140) + "..." : loreText;
 
     html += `
       <div class="sim-expanded-card">
         <button class="delete-btn" onclick="deleteItem('sim', '${sim.id}')">✕</button>
         <div style="display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap;">
-          <div style="width:60px; height:60px; border-radius:50%; background:#eee7fb; overflow:hidden; border:2px solid #ebdffd; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <div style="width:60px; height:60px; border-radius:50%; background:#e6d7be; overflow:hidden; border:2px solid #b99f7d; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
             ${avatarContent}
           </div>
           <div style="flex:1; min-width:220px;">
-            <h3 style="margin-bottom:2px; font-size:1.2rem; color:var(--color-text-title);">${sim.name}</h3>
-            <div class="meta" style="color:#7c52f6; font-size:0.8rem; margin-bottom:8px; font-weight:600;">${sim.generation || ''} • Dinastía: ${sim.family || 'Principal'}</div>
-            <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.83rem; margin-bottom:8px; color:var(--color-text-muted);">
+            <h3 style="margin-bottom:2px; font-size:1.2rem; color:#1f352b;">${sim.name}</h3>
+            <div class="meta" style="color:#9c5a3c; font-size:0.8rem; margin-bottom:8px; font-weight:600;">${sim.generation || ''} • Dinastía: ${sim.family || 'Principal'}</div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.83rem; margin-bottom:8px; color:#695547;">
               ${sim.spouse ? `<span>💍 <strong>Cónyuge:</strong> ${sim.spouse}</span>` : ''}
               ${sim.traits ? `<span>✨ <strong>Rasgos:</strong> ${sim.traits}</span>` : ''}
               ${sim.house ? `<span>🏡 <strong>Hogar:</strong> ${sim.house}</span>` : ''}
             </div>
-            <div class="sim-expanded-content" style="font-size:0.88rem; line-height:1.4; color:var(--color-text-main);">
-              ${displayLore ? displayLore : '<span style="color:#999; font-style:italic;">Sin biografía registrada.</span>'}
+            <div class="sim-expanded-content" style="font-size:0.88rem; line-height:1.45;">
+              ${displayLore || '<span style="color:#8a7968; font-style:italic;">Sin biografía registrada.</span>'}
               ${isLong ? `<br><button class="read-more-btn" onclick="toggleSimBio('${sim.id}')">${isExpanded ? 'Leer menos ▲' : 'Leer más ▼'}</button>` : ''}
             </div>
           </div>
         </div>
-        <div class="card-actions-bottom" style="justify-content:flex-end; margin-top:2px;">
+        <div class="card-actions-bottom" style="justify-content:flex-end;">
           <button class="mini-btn" onclick="openSimModal(null, '${sim.id}')">Editar Ficha</button>
         </div>
       </div>
     `;
   });
-
-  if (!html) html = `<div class="empty-state">No hay fichas de Sims registradas.</div>`;
-  simsGrid.innerHTML = html;
+  simsGrid.innerHTML = html || `<div class="empty-state">No hay fichas de Sims registradas.</div>`;
 }
 
 function renderHouses() {
   const housesGrid = document.getElementById('casasGrid');
   if (!housesGrid) return;
   let html = '';
-
   housesData.forEach(h => {
     if (searchQuery && !h.name.toLowerCase().includes(searchQuery) && !h.world.toLowerCase().includes(searchQuery)) return;
     const residentSims = simsData.filter(s => s.house && s.house.toLowerCase().trim() === h.name.toLowerCase().trim());
     const finalResidents = residentSims.map(s => s.name).join(', ') || h.sims || 'Sin asignación';
-
     html += `
       <div class="info-card">
         <button class="delete-btn" onclick="deleteItem('house', '${h.id}')">✕</button>
         <h3>🏰 ${h.name}</h3>
         <div class="meta" style="font-size:0.78rem;">📍 Mundo: ${h.world || 'Mundo Sim'}</div>
-        <div class="meta" style="color:#7c52f6; font-size:0.78rem;">👥 Residentes: ${finalResidents}</div>
+        <div class="meta" style="color:#9c5a3c; font-size:0.78rem;">👥 Residentes: ${finalResidents}</div>
         <p style="font-size:0.85rem;">${h.desc || "Sin notas."}</p>
         <div class="card-actions-bottom">
           <button class="mini-btn" onclick="openHouseModal('${h.id}')">Editar Residencia</button>
@@ -658,9 +712,7 @@ function renderHouses() {
       </div>
     `;
   });
-
-  if (!html) html = `<div class="empty-state">No hay residencias registradas.</div>`;
-  housesGrid.innerHTML = html;
+  housesGrid.innerHTML = html || `<div class="empty-state">No hay residencias registradas.</div>`;
 }
 
 function renderPets() {
@@ -668,7 +720,6 @@ function renderPets() {
   const mascotasGrid = document.getElementById('mascotasGrid');
   if (!mascotasGrid) return;
   let html = '';
-
   petsData.forEach(p => {
     if (searchQuery && !p.name.toLowerCase().includes(searchQuery) && !p.owner.toLowerCase().includes(searchQuery)) return;
     html += `
@@ -683,20 +734,20 @@ function renderPets() {
       </div>
     `;
   });
-
-  if (!html) html = `<div class="empty-state">No hay mascotas registradas.</div>`;
-  mascotasGrid.innerHTML = html;
+  mascotasGrid.innerHTML = html || `<div class="empty-state">No hay mascotas registradas.</div>`;
 }
 
 function updateStats() {
-  const elSims = document.getElementById('statSims');
-  const elLore = document.getElementById('statLore');
-  const elHouses = document.getElementById('statHouses');
-  const elPets = document.getElementById('statPets');
-  if (elSims) elSims.innerText = simsData.length;
-  if (elLore) elLore.innerText = extraLore.length;
-  if (elHouses) elHouses.innerText = housesData.length;
-  if (elPets) elPets.innerText = petsData.length;
+  const map = {
+    statSims: simsData.length,
+    statLore: extraLore.length,
+    statHouses: housesData.length,
+    statPets: petsData.length
+  };
+  Object.entries(map).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerText = val;
+  });
 }
 
 window.handleSearch = function() {
@@ -719,7 +770,7 @@ function renderAll() {
 document.addEventListener('DOMContentLoaded', () => {
   mountFixedHeader();
   if (document.body.classList.contains('hub-page')) {
-    renderGamesHub();
+    initStorybookHub();
   } else {
     loadAllData();
   }
