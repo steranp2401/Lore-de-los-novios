@@ -28,7 +28,7 @@ const BOOK_PAGES = [
     chapter: "Capítulo II · Isla y Vecinos",
     title: "Animal Crossing",
     description:
-      "Cuaderno de campamento, vecinos, estaciones, colecciones y paseos bajo los pinos.",
+      "Vecinos con su foto y especie, además de un tablón de diseños, mapas e ideas para la isla.",
     image: "assets/games/animal-crossing.jpg",
     url: "html/animal-crossing.html",
     cta: "Abrir diario de la isla",
@@ -43,7 +43,7 @@ const BOOK_PAGES = [
     chapter: "Capítulo III · Rivellon",
     title: "Divinity: Original Sin 2",
     description:
-      "Crónicas del grupo, pactos elementales, builds y decisiones que marcaron el viaje.",
+      "Fichas de personaje con origen, raza, clase, atributos, habilidades de combate, civiles y talentos.",
     image: "assets/games/divinity-os2.jpg",
     url: "html/divinity.html",
     cta: "Abrir crónicas de Rivellon",
@@ -73,7 +73,7 @@ const BOOK_PAGES = [
     chapter: "Capítulo V · Tamriel Norte",
     title: "Skyrim",
     description:
-      "Registro del Sangre de Dragón, gremios, hogares y rutas por las cumbres nevadas.",
+      "Builds del Sangre de Dragón: raza, piedra guardián, habilidades, gritos, facciones y hogar.",
     image: "assets/games/skyrim.jpg",
     url: "html/skyrim.html",
     cta: "Abrir cantos de Skyrim",
@@ -88,7 +88,7 @@ const BOOK_PAGES = [
     chapter: "Capítulo VI · Cyrodiil",
     title: "Oblivion",
     description:
-      "Memorias de las puertas, cofradías, reliquias y paseos por Ciudad Imperial.",
+      "Builds imperiales: raza, signo de nacimiento, especialización, atributos y habilidades principales.",
     image: "assets/games/oblivion.jpg",
     url: "html/oblivion.html",
     cta: "Abrir memorias de Cyrodiil",
@@ -100,10 +100,10 @@ const BOOK_PAGES = [
     icon: "🏛️"
   },
   {
-    chapter: "Capítulo VII · Relato Abierto",
+    chapter: "Capítulo VII · Saga Tales of",
     title: "Tales of",
     description:
-      "Tomo reservado para tu historia de Tales of: capítulos, personajes y notas de partida.",
+      "Elige tu juego de la saga, añade sus personajes y forma tu equipo de 4 integrantes.",
     image: "assets/games/tale-of.jpg",
     url: "html/tales-of.html",
     cta: "Abrir tomo Tales of",
@@ -118,6 +118,14 @@ const BOOK_PAGES = [
 
 let currentBookPage = 0;
 let isTurningPage = false;
+
+function esc(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 function mountAmbientLeaves() {
   const layer = document.getElementById("ambientLayer");
@@ -145,7 +153,7 @@ function getCoupleAvatarUrl() {
 function renderCoupleAvatarContent() {
   const url = getCoupleAvatarUrl();
   if (url) {
-    return `<img src="${url}" alt="Foto de pareja" onerror="this.remove(); this.parentElement.textContent='💑';">`;
+    return `<img src="${esc(url)}" alt="Foto de pareja" onerror="this.remove(); this.parentElement.textContent='💑';">`;
   }
   return "💑";
 }
@@ -201,6 +209,9 @@ function mountEpicFooter() {
   document.body.appendChild(footer);
 }
 
+/* ===========================
+   GRIMORIO (index.html)
+=========================== */
 function applyBookTheme(item) {
   const root = document.documentElement;
   root.style.setProperty("--theme-accent", item.accent);
@@ -220,22 +231,23 @@ function renderBookPageContent(index) {
 
   leftEl.innerHTML = `
     <div class="book-cover-box">
-      <img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='<div class=\\'book-cover-art\\' style=\\'background:${item.gradient}\\'><span>${item.icon}</span><span>${item.title}</span></div>';" />
+      <img src="${item.image}" alt="${esc(item.title)}" onerror="this.outerHTML='<div class=\\'book-cover-art\\' style=\\'background:${item.gradient}\\'><span>${item.icon}</span><span>${esc(item.title)}</span></div>';" />
     </div>
     <span class="page-turn-hint">‹ Toca para retroceder</span>
   `;
 
   rightEl.innerHTML = `
-    <span class="book-chapter-tag">${item.chapter}</span>
-    <h3>${item.title}</h3>
-    <p>${item.description}</p>
-    <a class="book-open-btn" href="${item.url}">${item.cta} <span>→</span></a>
+    <span class="book-chapter-tag">${esc(item.chapter)}</span>
+    <h3>${esc(item.title)}</h3>
+    <p>${esc(item.description)}</p>
+    <a class="book-open-btn" href="${item.url}">${esc(item.cta)} <span>→</span></a>
     <span class="page-turn-hint">Toca para pasar ›</span>
   `;
 
   if (dotsEl) {
-    dotsEl.innerHTML = BOOK_PAGES.map((p, i) =>
-      `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="${p.title}" onclick="turnBookTo(${i}, '${i >= index ? "forward" : "backward"}')"></button>`
+    dotsEl.innerHTML = BOOK_PAGES.map(
+      (p, i) =>
+        `<button type="button" class="book-dot ${i === index ? "active" : ""}" aria-label="${esc(p.title)}" onclick="turnBookTo(${i}, '${i >= index ? "forward" : "backward"}')"></button>`
     ).join("");
   }
 }
@@ -251,7 +263,7 @@ function setBookOpened(opened) {
   if (opened) renderBookPageContent(currentBookPage);
 }
 
-window.turnBookTo = function(targetIndex, direction = "forward") {
+window.turnBookTo = function (targetIndex, direction = "forward") {
   if (isTurningPage) return;
   const total = BOOK_PAGES.length;
   const normalized = ((targetIndex % total) + total) % total;
@@ -259,18 +271,15 @@ window.turnBookTo = function(targetIndex, direction = "forward") {
 
   const sheet = document.getElementById("flipSheet");
   isTurningPage = true;
-
   if (sheet) {
     sheet.classList.remove("turn-forward", "turn-backward");
     void sheet.offsetWidth;
     sheet.classList.add(direction === "backward" ? "turn-backward" : "turn-forward");
   }
-
   setTimeout(() => {
     currentBookPage = normalized;
     renderBookPageContent(currentBookPage);
   }, 260);
-
   setTimeout(() => {
     sheet?.classList.remove("turn-forward", "turn-backward");
     isTurningPage = false;
@@ -290,130 +299,107 @@ function initStorybookHub() {
   document.getElementById("openBookBtn")?.addEventListener("click", () => setBookOpened(true));
   document.getElementById("closeBookBtn")?.addEventListener("click", () => setBookOpened(false));
 
-  const leftEl = document.getElementById("leftPage");
-  const rightEl = document.getElementById("rightPage");
-
-  leftEl?.addEventListener("click", (e) => {
+  document.getElementById("leftPage")?.addEventListener("click", (e) => {
     if (e.target.closest("a, button")) return;
     window.turnBookTo(currentBookPage - 1, "backward");
   });
-
-  rightEl?.addEventListener("click", (e) => {
+  document.getElementById("rightPage")?.addEventListener("click", (e) => {
     if (e.target.closest("a, button")) return;
     window.turnBookTo(currentBookPage + 1, "forward");
   });
 }
 
-/* BITÁCORA CON SUPABASE (tabla game_entries) + FALLBACK LOCALSTORAGE */
-async function initGameJournal(gameKey) {
-  const localKey = `bitacora_journal_${gameKey}`;
-  const grid = document.getElementById("journalGrid");
-  const modal = document.getElementById("journalModal");
-  const form = document.getElementById("journalForm");
-  const searchEl = document.getElementById("gameSearchInput");
-  const statEl = document.getElementById("statGameEntries");
-  if (!grid || !modal || !form) return;
-
-  let entries = [];
-  let activeCategory = "all";
+/* ===========================
+   ANIMAL CROSSING
+   Tablas: ac_villagers, ac_designs
+=========================== */
+async function initAnimalCrossing() {
+  if (!db) return;
+  let villagers = [];
+  let designs = [];
+  let activeTab = "villagers";
   let query = "";
 
-  const readLocal = () => {
-    try {
-      return JSON.parse(localStorage.getItem(localKey) || "[]");
-    } catch {
-      return [];
-    }
-  };
-  const writeLocal = (list) => {
-    try {
-      localStorage.setItem(localKey, JSON.stringify(list));
-    } catch {}
-  };
+  const grid = document.getElementById("acGrid");
+  const statV = document.getElementById("statVillagers");
+  const statD = document.getElementById("statDesigns");
+  const searchEl = document.getElementById("acSearch");
 
-  const loadEntries = async () => {
-    entries = readLocal();
-    if (!db) return;
-    try {
-      const { data, error } = await db
-        .from("game_entries")
-        .select("*")
-        .eq("game_key", gameKey)
-        .order("id", { ascending: false });
-      if (!error && Array.isArray(data)) {
-        entries = data.map((r) => ({
-          id: r.id,
-          title: r.title,
-          meta: r.category || "Crónica",
-          desc: r.content || ""
-        }));
-        writeLocal(entries);
-      }
-    } catch {}
-  };
+  async function refresh() {
+    const [vRes, dRes] = await Promise.all([
+      db.from("ac_villagers").select("*").order("id", { ascending: false }),
+      db.from("ac_designs").select("*").order("id", { ascending: false })
+    ]);
+    villagers = vRes.data || [];
+    designs = dRes.data || [];
+    if (statV) statV.textContent = villagers.length;
+    if (statD) statD.textContent = designs.length;
+    render();
+  }
 
-  const render = () => {
-    if (statEl) statEl.textContent = String(entries.length);
-    const filtered = entries
-      .map((entry, idx) => ({ entry, idx }))
-      .filter(({ entry }) => {
-        const matchCat = activeCategory === "all" || entry.meta === activeCategory;
-        const q = query.toLowerCase().trim();
-        const matchQ =
+  function render() {
+    if (!grid) return;
+    const q = query.toLowerCase().trim();
+    if (activeTab === "villagers") {
+      const list = villagers.filter(
+        (v) =>
           !q ||
-          (entry.title || "").toLowerCase().includes(q) ||
-          (entry.desc || "").toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-    if (!filtered.length) {
-      grid.innerHTML = `<div class="info-card"><h3>✦ Sin entradas aquí</h3><p>Añade una nueva entrada o cambia de pestaña.</p></div>`;
-      return;
+          (v.name || "").toLowerCase().includes(q) ||
+          (v.species || "").toLowerCase().includes(q) ||
+          (v.personality || "").toLowerCase().includes(q)
+      );
+      grid.innerHTML = list.length
+        ? list
+            .map(
+              (v) => `
+          <div class="info-card">
+            <button class="delete-btn" data-del-type="ac_villagers" data-id="${v.id}" title="Eliminar">✕</button>
+            ${v.image_url ? `<img src="${esc(v.image_url)}" alt="${esc(v.name)}" style="width:100%;height:170px;object-fit:cover;border-radius:12px;">` : ""}
+            <h3>🏡 ${esc(v.name)}</h3>
+            <div style="color:var(--theme-accent);font-size:0.8rem;font-weight:700;">${esc(v.species)}${v.personality ? " · " + esc(v.personality) : ""}</div>
+            ${v.notes ? `<p style="font-size:0.86rem;">${esc(v.notes)}</p>` : ""}
+          </div>`
+            )
+            .join("")
+        : `<div class="info-card"><h3>Sin vecinos aún</h3><p>Pulsa «+ Añadir vecino» para registrar tus aldeanos.</p></div>`;
+    } else {
+      const list = designs.filter(
+        (d) =>
+          !q ||
+          (d.title || "").toLowerCase().includes(q) ||
+          (d.design_type || "").toLowerCase().includes(q) ||
+          (d.code || "").toLowerCase().includes(q)
+      );
+      grid.innerHTML = list.length
+        ? list
+            .map(
+              (d) => `
+          <div class="info-card">
+            <button class="delete-btn" data-del-type="ac_designs" data-id="${d.id}" title="Eliminar">✕</button>
+            ${d.image_url ? `<img src="${esc(d.image_url)}" alt="${esc(d.title)}" style="width:100%;height:190px;object-fit:cover;border-radius:12px;">` : ""}
+            <h3>🗺️ ${esc(d.title)}</h3>
+            <div style="color:var(--theme-accent);font-size:0.8rem;font-weight:700;">${esc(d.design_type)}${d.code ? " · " + esc(d.code) : ""}</div>
+            ${d.notes ? `<p style="font-size:0.86rem;">${esc(d.notes)}</p>` : ""}
+          </div>`
+            )
+            .join("")
+        : `<div class="info-card"><h3>Sin diseños aún</h3><p>Pulsa «+ Añadir diseño / mapa» para guardar tus ideas.</p></div>`;
     }
-
-    grid.innerHTML = filtered
-      .map(
-        ({ entry, idx }) => `
-      <div class="info-card">
-        <button class="delete-btn" data-idx="${idx}" data-id="${entry.id || ""}" title="Eliminar">✕</button>
-        <h3>${entry.title}</h3>
-        <div class="meta" style="color:var(--theme-accent); font-size:0.8rem; font-weight:700;">${entry.meta || "Crónica"}</div>
-        <p style="font-size:0.88rem; line-height:1.5;">${entry.desc}</p>
-      </div>
-    `
-      )
-      .join("");
 
     grid.querySelectorAll(".delete-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const idx = Number(btn.dataset.idx);
-        const dbId = btn.dataset.id;
-        if (db && dbId) {
-          try {
-            await db.from("game_entries").delete().eq("id", dbId);
-          } catch {}
-        }
-        entries = entries.filter((_, i) => i !== idx);
-        writeLocal(entries);
-        render();
+        if (!confirm("¿Eliminar este registro?")) return;
+        await db.from(btn.dataset.delType).delete().eq("id", btn.dataset.id);
+        refresh();
       });
     });
-  };
+  }
 
-  const openModal = () => {
-    modal.style.display = "flex";
-  };
-  document.getElementById("openJournalModalBtn")?.addEventListener("click", openModal);
-  document.getElementById("openJournalModalBtnInline")?.addEventListener("click", openModal);
-  document.getElementById("closeJournalModalBtn")?.addEventListener("click", () => {
-    modal.style.display = "none";
-  });
-
-  document.querySelectorAll("[data-game-tab]").forEach((btn) => {
+  document.querySelectorAll("[data-ac-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-game-tab]").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("[data-ac-tab]").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      activeCategory = btn.dataset.gameTab || "all";
+      activeTab = btn.dataset.acTab;
       render();
     });
   });
@@ -423,35 +409,519 @@ async function initGameJournal(gameKey) {
     render();
   });
 
-  form.addEventListener("submit", async (e) => {
+  document.getElementById("openVillagerModalBtn")?.addEventListener("click", () => {
+    document.getElementById("villagerModal").style.display = "flex";
+  });
+  document.getElementById("closeVillagerModalBtn")?.addEventListener("click", () => {
+    document.getElementById("villagerModal").style.display = "none";
+  });
+  document.getElementById("villagerForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const item = {
-      title: document.getElementById("journalTitle").value.trim(),
-      meta: document.getElementById("journalMeta").value.trim(),
-      desc: document.getElementById("journalDesc").value.trim()
-    };
-    if (db) {
-      try {
-        const { data, error } = await db
-          .from("game_entries")
-          .insert([{ game_key: gameKey, title: item.title, category: item.meta, content: item.desc }])
-          .select()
-          .single();
-        if (!error && data) item.id = data.id;
-      } catch {}
-    }
-    entries.unshift(item);
-    writeLocal(entries);
-    form.reset();
-    modal.style.display = "none";
-    render();
+    const { error } = await db.from("ac_villagers").insert([
+      {
+        name: document.getElementById("vName").value.trim(),
+        image_url: document.getElementById("vImage").value.trim(),
+        species: document.getElementById("vSpecies").value.trim(),
+        personality: document.getElementById("vPersonality").value.trim(),
+        notes: document.getElementById("vNotes").value.trim()
+      }
+    ]);
+    if (error) return alert(error.message);
+    e.target.reset();
+    document.getElementById("villagerModal").style.display = "none";
+    activeTab = "villagers";
+    refresh();
   });
 
-  await loadEntries();
-  render();
+  document.getElementById("openDesignModalBtn")?.addEventListener("click", () => {
+    document.getElementById("designModal").style.display = "flex";
+  });
+  document.getElementById("closeDesignModalBtn")?.addEventListener("click", () => {
+    document.getElementById("designModal").style.display = "none";
+  });
+  document.getElementById("designForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await db.from("ac_designs").insert([
+      {
+        title: document.getElementById("dTitle").value.trim(),
+        image_url: document.getElementById("dImage").value.trim(),
+        design_type: document.getElementById("dType").value,
+        code: document.getElementById("dCode").value.trim(),
+        notes: document.getElementById("dNotes").value.trim()
+      }
+    ]);
+    if (error) return alert(error.message);
+    e.target.reset();
+    document.getElementById("designModal").style.display = "none";
+    activeTab = "designs";
+    refresh();
+  });
+
+  await refresh();
 }
 
-/* LÓGICA DE LOS SIMS (SUPABASE) */
+/* ===========================
+   DIVINITY: ORIGINAL SIN 2
+   Tabla: divinity_characters
+=========================== */
+async function initDivinity() {
+  if (!db) return;
+  let list = [];
+  let query = "";
+  const grid = document.getElementById("divinityGrid");
+  const stat = document.getElementById("statDivinity");
+
+  async function refresh() {
+    const { data } = await db.from("divinity_characters").select("*").order("id", { ascending: false });
+    list = data || [];
+    if (stat) stat.textContent = list.length;
+    render();
+  }
+
+  function render() {
+    if (!grid) return;
+    const q = query.toLowerCase().trim();
+    const filtered = list.filter(
+      (c) =>
+        !q ||
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.race || "").toLowerCase().includes(q) ||
+        (c.class_preset || "").toLowerCase().includes(q) ||
+        (c.tags || "").toLowerCase().includes(q)
+    );
+    grid.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (c) => `
+        <div class="info-card">
+          <button class="delete-btn" data-id="${c.id}" title="Eliminar">✕</button>
+          ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:190px;object-fit:cover;border-radius:10px;">` : ""}
+          <h3>⚔️ ${esc(c.name)}</h3>
+          <div style="color:var(--theme-accent);font-size:0.8rem;font-weight:700;">${esc(c.origin)} · ${esc(c.race)} · ${esc(c.class_preset)}</div>
+          ${c.attributes ? `<p style="font-size:0.82rem;"><strong>Atributos:</strong> ${esc(c.attributes)}</p>` : ""}
+          ${c.combat_abilities ? `<p style="font-size:0.82rem;"><strong>Combate:</strong> ${esc(c.combat_abilities)}</p>` : ""}
+          ${c.civil_abilities ? `<p style="font-size:0.82rem;"><strong>Civiles:</strong> ${esc(c.civil_abilities)}</p>` : ""}
+          ${c.talents ? `<p style="font-size:0.82rem;"><strong>Talentos:</strong> ${esc(c.talents)}</p>` : ""}
+          ${c.tags ? `<div style="font-size:0.75rem;color:var(--ink-muted);">🏷️ ${esc(c.tags)}</div>` : ""}
+          ${c.description ? `<p style="font-size:0.85rem;margin-top:4px;">${esc(c.description)}</p>` : ""}
+        </div>`
+          )
+          .join("")
+      : `<div class="info-card"><h3>Sin personajes aún</h3><p>Añade tu primer personaje de Rivellon.</p></div>`;
+
+    grid.querySelectorAll(".delete-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("¿Eliminar este personaje?")) return;
+        await db.from("divinity_characters").delete().eq("id", btn.dataset.id);
+        refresh();
+      });
+    });
+  }
+
+  document.getElementById("divSearch")?.addEventListener("input", (e) => {
+    query = e.target.value || "";
+    render();
+  });
+  document.getElementById("openDivModalBtn")?.addEventListener("click", () => {
+    document.getElementById("divModal").style.display = "flex";
+  });
+  document.getElementById("closeDivModalBtn")?.addEventListener("click", () => {
+    document.getElementById("divModal").style.display = "none";
+  });
+  document.getElementById("divForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await db.from("divinity_characters").insert([
+      {
+        name: document.getElementById("divName").value.trim(),
+        image_url: document.getElementById("divImage").value.trim(),
+        origin: document.getElementById("divOrigin").value.trim(),
+        race: document.getElementById("divRace").value.trim(),
+        class_preset: document.getElementById("divClass").value.trim(),
+        attributes: document.getElementById("divAttributes").value.trim(),
+        combat_abilities: document.getElementById("divCombat").value.trim(),
+        civil_abilities: document.getElementById("divCivil").value.trim(),
+        talents: document.getElementById("divTalents").value.trim(),
+        tags: document.getElementById("divTags").value.trim(),
+        description: document.getElementById("divDesc").value.trim()
+      }
+    ]);
+    if (error) return alert(error.message);
+    e.target.reset();
+    document.getElementById("divModal").style.display = "none";
+    refresh();
+  });
+
+  await refresh();
+}
+
+/* ===========================
+   OBLIVION
+   Tabla: oblivion_characters
+=========================== */
+async function initOblivion() {
+  if (!db) return;
+  let list = [];
+  let query = "";
+  const grid = document.getElementById("oblivionGrid");
+  const stat = document.getElementById("statOblivion");
+
+  async function refresh() {
+    const { data } = await db.from("oblivion_characters").select("*").order("id", { ascending: false });
+    list = data || [];
+    if (stat) stat.textContent = list.length;
+    render();
+  }
+
+  function render() {
+    if (!grid) return;
+    const q = query.toLowerCase().trim();
+    const filtered = list.filter(
+      (c) =>
+        !q ||
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.race || "").toLowerCase().includes(q) ||
+        (c.class_name || "").toLowerCase().includes(q)
+    );
+    grid.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (c) => `
+        <div class="info-card">
+          <button class="delete-btn" data-id="${c.id}" title="Eliminar">✕</button>
+          ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:190px;object-fit:cover;border-radius:10px;">` : ""}
+          <h3>🏛️ ${esc(c.name)}</h3>
+          <div style="color:var(--theme-accent);font-size:0.8rem;font-weight:700;">${esc(c.race)} · ${esc(c.class_name)} · ${esc(c.birthsign)}</div>
+          ${c.specialization ? `<p style="font-size:0.82rem;"><strong>Especialización:</strong> ${esc(c.specialization)}</p>` : ""}
+          ${c.favored_attributes ? `<p style="font-size:0.82rem;"><strong>Atributos favoritos:</strong> ${esc(c.favored_attributes)}</p>` : ""}
+          ${c.major_skills ? `<p style="font-size:0.82rem;"><strong>Habilidades principales:</strong> ${esc(c.major_skills)}</p>` : ""}
+          ${c.guild_faction ? `<p style="font-size:0.82rem;"><strong>Gremios:</strong> ${esc(c.guild_faction)}</p>` : ""}
+          ${c.description ? `<p style="font-size:0.85rem;margin-top:4px;">${esc(c.description)}</p>` : ""}
+        </div>`
+          )
+          .join("")
+      : `<div class="info-card"><h3>Sin personajes aún</h3><p>Añade tu build de Cyrodiil.</p></div>`;
+
+    grid.querySelectorAll(".delete-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("¿Eliminar este personaje?")) return;
+        await db.from("oblivion_characters").delete().eq("id", btn.dataset.id);
+        refresh();
+      });
+    });
+  }
+
+  document.getElementById("obSearch")?.addEventListener("input", (e) => {
+    query = e.target.value || "";
+    render();
+  });
+  document.getElementById("openObModalBtn")?.addEventListener("click", () => {
+    document.getElementById("obModal").style.display = "flex";
+  });
+  document.getElementById("closeObModalBtn")?.addEventListener("click", () => {
+    document.getElementById("obModal").style.display = "none";
+  });
+  document.getElementById("obForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await db.from("oblivion_characters").insert([
+      {
+        name: document.getElementById("obName").value.trim(),
+        image_url: document.getElementById("obImage").value.trim(),
+        race: document.getElementById("obRace").value.trim(),
+        birthsign: document.getElementById("obBirthsign").value.trim(),
+        specialization: document.getElementById("obSpec").value.trim(),
+        favored_attributes: document.getElementById("obFavAttr").value.trim(),
+        class_name: document.getElementById("obClass").value.trim(),
+        major_skills: document.getElementById("obMajorSkills").value.trim(),
+        guild_faction: document.getElementById("obGuild").value.trim(),
+        description: document.getElementById("obDesc").value.trim()
+      }
+    ]);
+    if (error) return alert(error.message);
+    e.target.reset();
+    document.getElementById("obModal").style.display = "none";
+    refresh();
+  });
+
+  await refresh();
+}
+
+/* ===========================
+   SKYRIM
+   Tabla: skyrim_characters
+=========================== */
+async function initSkyrim() {
+  if (!db) return;
+  let list = [];
+  let query = "";
+  const grid = document.getElementById("skyrimGrid");
+  const stat = document.getElementById("statSkyrim");
+
+  async function refresh() {
+    const { data } = await db.from("skyrim_characters").select("*").order("id", { ascending: false });
+    list = data || [];
+    if (stat) stat.textContent = list.length;
+    render();
+  }
+
+  function render() {
+    if (!grid) return;
+    const q = query.toLowerCase().trim();
+    const filtered = list.filter(
+      (c) =>
+        !q ||
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.race || "").toLowerCase().includes(q) ||
+        (c.playstyle || "").toLowerCase().includes(q)
+    );
+    grid.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (c) => `
+        <div class="info-card">
+          <button class="delete-btn" data-id="${c.id}" title="Eliminar">✕</button>
+          ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:190px;object-fit:cover;border-radius:10px;">` : ""}
+          <h3>🏔️ ${esc(c.name)}</h3>
+          <div style="color:var(--theme-accent);font-size:0.8rem;font-weight:700;">${esc(c.race)} · ${esc(c.playstyle)}</div>
+          ${c.standing_stone ? `<p style="font-size:0.82rem;"><strong>Piedra Guardián:</strong> ${esc(c.standing_stone)}</p>` : ""}
+          ${c.main_skills ? `<p style="font-size:0.82rem;"><strong>Habilidades:</strong> ${esc(c.main_skills)}</p>` : ""}
+          ${c.shouts ? `<p style="font-size:0.82rem;"><strong>Gritos:</strong> ${esc(c.shouts)}</p>` : ""}
+          ${c.factions ? `<p style="font-size:0.82rem;"><strong>Facciones:</strong> ${esc(c.factions)}</p>` : ""}
+          ${c.home_spouse ? `<p style="font-size:0.82rem;"><strong>Hogar / Pareja:</strong> ${esc(c.home_spouse)}</p>` : ""}
+          ${c.description ? `<p style="font-size:0.85rem;margin-top:4px;">${esc(c.description)}</p>` : ""}
+        </div>`
+          )
+          .join("")
+      : `<div class="info-card"><h3>Sin personajes aún</h3><p>Añade tu Sangre de Dragón.</p></div>`;
+
+    grid.querySelectorAll(".delete-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("¿Eliminar este personaje?")) return;
+        await db.from("skyrim_characters").delete().eq("id", btn.dataset.id);
+        refresh();
+      });
+    });
+  }
+
+  document.getElementById("skySearch")?.addEventListener("input", (e) => {
+    query = e.target.value || "";
+    render();
+  });
+  document.getElementById("openSkyModalBtn")?.addEventListener("click", () => {
+    document.getElementById("skyModal").style.display = "flex";
+  });
+  document.getElementById("closeSkyModalBtn")?.addEventListener("click", () => {
+    document.getElementById("skyModal").style.display = "none";
+  });
+  document.getElementById("skyForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await db.from("skyrim_characters").insert([
+      {
+        name: document.getElementById("skyName").value.trim(),
+        image_url: document.getElementById("skyImage").value.trim(),
+        race: document.getElementById("skyRace").value.trim(),
+        standing_stone: document.getElementById("skyStone").value.trim(),
+        playstyle: document.getElementById("skyPlaystyle").value.trim(),
+        main_skills: document.getElementById("skySkills").value.trim(),
+        shouts: document.getElementById("skyShouts").value.trim(),
+        factions: document.getElementById("skyFactions").value.trim(),
+        home_spouse: document.getElementById("skyHome").value.trim(),
+        description: document.getElementById("skyDesc").value.trim()
+      }
+    ]);
+    if (error) return alert(error.message);
+    e.target.reset();
+    document.getElementById("skyModal").style.display = "none";
+    refresh();
+  });
+
+  await refresh();
+}
+
+/* ===========================
+   TALES OF (Selector de juego + Equipo de 4)
+   Tablas: tales_games, tales_characters
+=========================== */
+async function initTalesOf() {
+  if (!db) return;
+  let games = [];
+  let characters = [];
+  let selectedSlug = "";
+
+  const gamesListEl = document.getElementById("talesGamesList");
+  const partyGridEl = document.getElementById("talesPartyGrid");
+  const rosterGridEl = document.getElementById("talesRosterGrid");
+  const activeTitleEl = document.getElementById("activeTalesTitle");
+  const partyCountEl = document.getElementById("talesPartyCount");
+  const gameSelectEl = document.getElementById("talesCharGame");
+
+  async function refresh() {
+    const [gRes, cRes] = await Promise.all([
+      db.from("tales_games").select("*").order("id", { ascending: true }),
+      db.from("tales_characters").select("*").order("id", { ascending: true })
+    ]);
+    games = gRes.data || [];
+    characters = cRes.data || [];
+    if (!selectedSlug && games.length) selectedSlug = games[0].slug;
+    if (selectedSlug && !games.some((g) => g.slug === selectedSlug) && games.length) selectedSlug = games[0].slug;
+    render();
+  }
+
+  function render() {
+    if (gamesListEl) {
+      gamesListEl.innerHTML = games.length
+        ? games
+            .map(
+              (g) => `
+          <button type="button" class="nav-card ${g.slug === selectedSlug ? "active" : ""}" data-slug="${esc(g.slug)}">
+            <div class="card-icon-box">📜</div>
+            <h3>${esc(g.title)}</h3>
+            <p>${characters.filter((c) => c.game_slug === g.slug).length} personajes</p>
+            <div class="card-action-row"><span>Abrir</span><span>→</span></div>
+          </button>`
+            )
+            .join("")
+        : `<p style="font-size:0.85rem;color:var(--ink-muted);">Añade tu primer Tales of.</p>`;
+
+      gamesListEl.querySelectorAll("[data-slug]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSlug = btn.dataset.slug;
+          render();
+        });
+      });
+    }
+
+    if (gameSelectEl) {
+      gameSelectEl.innerHTML = games
+        .map(
+          (g) =>
+            `<option value="${esc(g.slug)}" ${g.slug === selectedSlug ? "selected" : ""}>${esc(g.title)}</option>`
+        )
+        .join("");
+    }
+
+    const activeGame = games.find((g) => g.slug === selectedSlug);
+    if (activeTitleEl) activeTitleEl.textContent = activeGame ? activeGame.title : "Selecciona un Tales of";
+
+    const gameChars = characters.filter((c) => c.game_slug === selectedSlug);
+    const party = gameChars.filter((c) => c.in_party);
+    if (partyCountEl) partyCountEl.textContent = `${party.length} / 4`;
+
+    if (partyGridEl) {
+      partyGridEl.innerHTML = party.length
+        ? party
+            .map(
+              (c) => `
+          <div class="info-card" style="border:2px solid var(--theme-accent);">
+            ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;">` : ""}
+            <h3>⭐ ${esc(c.name)}</h3>
+            ${c.role_tag ? `<div style="color:var(--theme-accent);font-size:0.78rem;font-weight:700;">${esc(c.role_tag)}</div>` : ""}
+            <button type="button" class="mini-btn" data-toggle-id="${c.id}" data-in-party="true">Quitar del equipo</button>
+          </div>`
+            )
+            .join("")
+        : `<div class="info-card"><p>Aún no has elegido integrantes para tu equipo de este Tales.</p></div>`;
+    }
+
+    if (rosterGridEl) {
+      rosterGridEl.innerHTML = gameChars.length
+        ? gameChars
+            .map(
+              (c) => `
+          <div class="info-card">
+            <button class="delete-btn" data-del-char="${c.id}" title="Eliminar">✕</button>
+            ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:170px;object-fit:cover;border-radius:10px;">` : ""}
+            <h3>${esc(c.name)}</h3>
+            ${c.role_tag ? `<div style="color:var(--theme-accent);font-size:0.78rem;font-weight:700;">🏷️ ${esc(c.role_tag)}</div>` : ""}
+            ${c.description ? `<p style="font-size:0.84rem;">${esc(c.description)}</p>` : ""}
+            <div class="card-actions-bottom" style="justify-content:flex-start;">
+              <button type="button" class="action-btn" style="padding:6px 12px;font-size:0.8rem;" data-toggle-id="${c.id}" data-in-party="${c.in_party ? "true" : "false"}">
+                ${c.in_party ? "Quitar del equipo" : "+ Añadir a mi equipo"}
+              </button>
+            </div>
+          </div>`
+            )
+            .join("")
+        : `<div class="info-card"><p>No hay personajes en este juego todavía.</p></div>`;
+    }
+
+    document.querySelectorAll("[data-toggle-id]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.toggleId;
+        const currentlyIn = btn.dataset.inParty === "true";
+        if (!currentlyIn && party.length >= 4) {
+          alert("Tu equipo ya tiene 4 integrantes. Quita uno antes de añadir otro.");
+          return;
+        }
+        await db.from("tales_characters").update({ in_party: !currentlyIn }).eq("id", id);
+        refresh();
+      });
+    });
+
+    rosterGridEl?.querySelectorAll("[data-del-char]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!confirm("¿Eliminar este personaje?")) return;
+        await db.from("tales_characters").delete().eq("id", btn.dataset.delChar);
+        refresh();
+      });
+    });
+  }
+
+  document.getElementById("openTalesGameModalBtn")?.addEventListener("click", () => {
+    document.getElementById("talesGameModal").style.display = "flex";
+  });
+  document.getElementById("closeTalesGameModalBtn")?.addEventListener("click", () => {
+    document.getElementById("talesGameModal").style.display = "none";
+  });
+  document.getElementById("talesGameForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const title = document.getElementById("tGameTitle").value.trim();
+    const slug = title
+      .toLowerCase()
+      .replace(/^tales of\s+/i, "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+    const { error } = await db.from("tales_games").insert([{ slug, title }]);
+    if (error) return alert(error.message);
+    selectedSlug = slug;
+    e.target.reset();
+    document.getElementById("talesGameModal").style.display = "none";
+    refresh();
+  });
+
+  document.getElementById("openTalesCharModalBtn")?.addEventListener("click", () => {
+    document.getElementById("talesCharModal").style.display = "flex";
+  });
+  document.getElementById("closeTalesCharModalBtn")?.addEventListener("click", () => {
+    document.getElementById("talesCharModal").style.display = "none";
+  });
+  document.getElementById("talesCharForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const game_slug = document.getElementById("talesCharGame").value;
+    const { error } = await db.from("tales_characters").insert([
+      {
+        game_slug,
+        name: document.getElementById("tCharName").value.trim(),
+        image_url: document.getElementById("tCharImage").value.trim(),
+        role_tag: document.getElementById("tCharRole").value.trim(),
+        description: document.getElementById("tCharDesc").value.trim(),
+        in_party: false
+      }
+    ]);
+    if (error) return alert(error.message);
+    selectedSlug = game_slug;
+    e.target.reset();
+    document.getElementById("talesCharModal").style.display = "none";
+    refresh();
+  });
+
+  await refresh();
+}
+
+/* ===========================
+   LÓGICA DE LOS SIMS (sin cambios)
+=========================== */
 let simsData = [],
   extraLore = [],
   housesData = [],
@@ -505,7 +975,6 @@ window.closeModal = (id) => {
   const el = document.getElementById(id);
   if (el) el.style.display = "none";
 };
-
 window.openSimModal = (parentId = null, editId = null) => {
   document.getElementById("simForm").reset();
   document.getElementById("simId").value = "";
@@ -707,7 +1176,6 @@ window.handleSearch = () => {
   searchQuery = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
   renderAll();
 };
-
 function renderTree() {
   const c = document.getElementById("treeView");
   if (!c) return;
@@ -892,7 +1360,13 @@ document.addEventListener("DOMContentLoaded", () => {
   mountFixedHeader();
   mountAmbientLeaves();
   mountEpicFooter();
+
+  const game = document.body.dataset.game;
   if (document.body.classList.contains("hub-page")) initStorybookHub();
   else if (document.body.classList.contains("sims-page")) loadAllData();
-  else if (document.body.dataset.game) initGameJournal(document.body.dataset.game);
+  else if (game === "ac") initAnimalCrossing();
+  else if (game === "divinity") initDivinity();
+  else if (game === "oblivion") initOblivion();
+  else if (game === "skyrim") initSkyrim();
+  else if (game === "taleof") initTalesOf();
 });
