@@ -11,19 +11,23 @@
 </head>
 <body class="has-fixed-header hub-page" data-base="./">
 
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
   <section class="storybook-stage">
     <div class="storybook-intro">
-      <span class="storybook-kicker">✦ Archivo de Legados y Mundos</span>
+      <span class="storybook-kicker">✦ Grimorio de Legados y Mundos</span>
       <h2>Elige el tomo de vuestra historia</h2>
-      <p>Pasa las páginas del libro para cambiar de juego o abre la cubierta para entrar en su bitácora.</p>
+      <p>Pasa las páginas con animación de libro o abre el tomo para entrar en su bitácora.</p>
     </div>
 
     <div class="book-shell">
       <button type="button" class="book-nav-btn" id="prevPageBtn" aria-label="Página anterior">‹</button>
 
       <div class="book-frame" id="bookFrame">
+        <div class="book-cover-rim"></div>
         <div class="book-spine"></div>
         <div class="book-page" id="bookPage"></div>
+        <div class="page-leaf" id="pageLeaf" aria-hidden="true"></div>
       </div>
 
       <button type="button" class="book-nav-btn" id="nextPageBtn" aria-label="Página siguiente">›</button>
@@ -31,6 +35,22 @@
 
     <div class="book-dots" id="bookDots" aria-label="Selector de páginas"></div>
   </section>
+
+  <footer class="epic-footer">
+    <div class="footer-foliage" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-cast" aria-label="Emblemas de mundos">
+        <span class="cast-badge" title="Los Sims">💎</span>
+        <span class="cast-badge" title="Animal Crossing">🍃</span>
+        <span class="cast-badge" title="Divinity: Original Sin 2">⚔️</span>
+        <span class="cast-badge" title="Dragon Age: Inquisition">🐉</span>
+        <span class="cast-badge" title="Skyrim">🏔️</span>
+        <span class="cast-badge" title="Oblivion">🏛️</span>
+        <span class="cast-badge" title="Tale of">📜</span>
+      </div>
+      <p class="footer-copy">Bitácora de Mundos · Archivo personal de partidas, romances y leyendas</p>
+    </div>
+  </footer>
 
   <script src="js/app.js"></script>
 </body>
