@@ -3,70 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tale of — Tomo Abierto</title>
+  <title>Tales of · Registro de jueguitos</title>
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fondamento:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="has-fixed-header game-page theme-taleof" data-base="../" data-game="taleof">
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
 
   <section class="hero game-hero-taleof">
-    <div class="hero-crest">📜 Relato Abierto</div>
-    <h2>Tomo Abierto · Tale of</h2>
-    <p>Capítulos, personajes, escenas favoritas y notas de esta aventura.</p>
-    <button class="btn-hero" id="openJournalModalBtn">+ Escribir capítulo</button>
+    <span class="hero-crest">Capítulo VII · Saga Tales of</span>
+    <h2>Tales of</h2>
+    <p>Elige un juego de la saga, añade sus personajes y forma tu equipo de 4 integrantes.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn-hero" id="openTalesGameModalBtn">+ Nuevo Tales of</button>
+      <button type="button" class="btn-hero" id="openTalesCharModalBtn">+ Añadir personaje</button>
+    </div>
   </section>
 
-  <div class="top-controls">
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="gameSearchInput" placeholder="Buscar capítulo, personaje, cita...">
-    </div>
-    <div class="stats-badges">
-      <span class="stat-pill">Páginas: <strong id="statGameEntries">0</strong></span>
-      <span class="stat-pill">Estado: <strong>En curso</strong></span>
-    </div>
-  </div>
+  <main class="main-layout">
+    <aside class="sims-sidebar" id="talesGamesList"></aside>
 
-  <div class="main-layout">
-    <nav class="sims-sidebar">
-      <button class="nav-card active" data-game-tab="all"><div class="card-icon-box">✦</div><h3>Todo</h3><p>El tomo completo.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Capítulo"><div class="card-icon-box">📖</div><h3>Capítulos</h3><p>Eventos principales.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-      <button class="nav-card" data-game-tab="Personaje"><div class="card-icon-box">🎭</div><h3>Personajes</h3><p>Aliados y frases.</p><div class="card-action-row"><span>Ver</span><span>→</span></div></button>
-    </nav>
-    <main>
-      <section class="tab-content active">
-        <div class="tree-header-flex">
-          <div><h3>Manuscrito</h3><p>Guardado local por navegador</p></div>
-          <button class="action-btn" id="openJournalModalBtnInline">+ Añadir entrada</button>
-        </div>
-        <div class="cards-grid" id="journalGrid"></div>
-      </section>
-    </main>
-  </div>
+    <section class="tab-content active">
+      <div class="tree-header-flex">
+        <h3 id="activeTalesTitle">Tales of</h3>
+        <div class="gen-pill">Tu equipo: <span id="talesPartyCount">0 / 4</span></div>
+      </div>
 
-  <div class="modal-overlay" id="journalModal">
+      <h4 style="font-family:'Fondamento',cursive;margin-bottom:10px;color:var(--theme-accent);">⭐ Tu equipo</h4>
+      <div class="cards-grid" id="talesPartyGrid" style="margin-bottom:26px;"></div>
+
+      <h4 style="font-family:'Fondamento',cursive;margin-bottom:10px;">📜 Personajes de este juego</h4>
+      <div class="cards-grid" id="talesRosterGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Nuevo Juego de Tales -->
+  <div class="modal-overlay" id="talesGameModal">
     <div class="modal-card">
-      <h2>Nueva entrada · Tale of</h2>
-      <form id="journalForm">
-        <div class="form-group"><label>Título:</label><input type="text" id="journalTitle" required></div>
-        <div class="form-group">
-          <label>Categoría:</label>
-          <select id="journalMeta">
-            <option value="Capítulo">Capítulo</option>
-            <option value="Personaje">Personaje</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Notas:</label><textarea id="journalDesc" rows="4" required></textarea></div>
+      <h3 style="font-family:'Fondamento',cursive;margin-bottom:12px;">Añadir juego de la saga</h3>
+      <form id="talesGameForm">
+        <div class="form-group"><label>Nombre del juego</label><input type="text" id="tGameTitle" required placeholder="Ej. Tales of Berseria"></div>
         <div class="modal-actions">
-          <button type="button" class="cancel-btn" id="closeJournalModalBtn">Cancelar</button>
+          <button type="button" class="cancel-btn" id="closeTalesGameModalBtn">Cancelar</button>
           <button type="submit" class="action-btn">Guardar</button>
         </div>
       </form>
     </div>
   </div>
+
+  <!-- Modal Nuevo Personaje -->
+  <div class="modal-overlay" id="talesCharModal">
+    <div class="modal-card">
+      <h3 style="font-family:'Fondamento',cursive;margin-bottom:12px;">Añadir personaje</h3>
+      <form id="talesCharForm">
+        <div class="form-group"><label>Juego al que pertenece</label><select id="talesCharGame" required></select></div>
+        <div class="form-group"><label>Nombre</label><input type="text" id="tCharName" required></div>
+        <div class="form-group"><label>URL de imagen</label><input type="url" id="tCharImage" placeholder="https://..."></div>
+        <div class="form-group"><label>Etiqueta / Rol</label><input type="text" id="tCharRole" placeholder="Espadachín, Sanador, Mago, Tanque..."></div>
+        <div class="form-group"><label>Descripción</label><textarea id="tCharDesc" rows="3"></textarea></div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" id="closeTalesCharModalBtn">Cancelar</button>
+          <button type="submit" class="action-btn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="../js/app.js"></script>
 </body>
 </html>
