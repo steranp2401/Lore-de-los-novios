@@ -16,7 +16,6 @@
 
   --book-closed-w: 320px;
   --book-open-pc-w: 780px;
-  --book-open-mobile-w: 390px;
 
   --theme-accent: #2a4b3b;
   --theme-glow: rgba(42, 75, 59, 0.24);
@@ -119,7 +118,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .cover-title { font-family: 'Berkshire Swash', cursive; font-size: 1.75rem; font-weight: 400; }
 .cover-seal { margin-top: 8px; background: linear-gradient(135deg, var(--gold), var(--terracotta)); color: #19120c; font-weight: 700; padding: 9px 22px; border-radius: 999px; font-size: 0.9rem; }
 
-/* LIBRO ABIERTO EN PC */
+/* LIBRO ABIERTO: SIEMPRE DOS HOJAS LADO A LADO (PC Y MÓVIL) */
 .book-topbar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 12px; width: min(var(--book-open-pc-w), 100%); margin: 0 auto 12px; padding: 0 4px; flex-wrap: wrap;
@@ -376,89 +375,65 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   .couple-avatar-btn { width: 38px; height: 38px; font-size: 1rem; }
   .site-nav a { padding: 6px 10px; font-size: 0.78rem; }
 
-  .storybook-stage { width: calc(100% - 16px); padding: 12px 0 20px; }
+  .storybook-stage { width: calc(100% - 14px); padding: 12px 0 20px; }
+  .book-topbar { width: 100%; margin: 0 auto 10px; }
 
-  .book-topbar {
-    width: min(var(--book-open-mobile-w), 100%);
-    margin: 0 auto 10px;
-  }
-
-  /* Misma escala vertical que la cubierta cerrada, unificada en una sola hoja */
+  /* Doble hoja lado a lado también en móvil (imagen izquierda, texto derecha) */
   .book-spread-shell {
-    grid-template-columns: 1fr;
-    width: min(var(--book-open-mobile-w), 100%);
-    gap: 0;
-    padding: 8px;
-    border-radius: 18px;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    padding: 6px;
+    border-radius: 16px;
     perspective: 1400px;
-    transform-style: preserve-3d;
   }
 
-  .book-gutter { display: none; }
+  .book-gutter {
+    top: 6px;
+    bottom: 6px;
+    width: 12px;
+  }
 
   .book-leaf {
-    min-height: 0;
-    padding: 12px 14px;
-    box-shadow: none !important;
-  }
-
-  /* Texto y botón arriba, imagen debajo */
-  .book-leaf--right {
-    order: 1;
-    border-radius: 12px 12px 0 0;
-    padding-top: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px dashed rgba(181, 151, 109, 0.55);
-    align-items: center;
-    text-align: center;
+    min-height: 230px;
+    padding: 12px 10px;
   }
 
   .book-leaf--left {
-    order: 2;
-    border-radius: 0 0 12px 12px;
-    padding-top: 12px;
-    padding-bottom: 28px;
-    border-bottom: none;
+    order: 0;
+    border-radius: 12px 3px 3px 12px;
+    box-shadow: inset -10px 0 14px -12px rgba(36, 22, 16, 0.35);
   }
 
-  .book-cover-box { max-width: 100%; aspect-ratio: 16 / 10; max-height: 145px; }
-  .book-chapter-tag { margin-bottom: 6px; }
-  .book-leaf--right h3 { font-size: 1.55rem; margin-bottom: 6px; }
-  .book-leaf--right p { font-size: 0.88rem; line-height: 1.45; margin-bottom: 12px; }
-  .book-open-btn { padding: 9px 18px; font-size: 0.86rem; }
+  .book-leaf--right {
+    order: 0;
+    border-radius: 3px 12px 12px 3px;
+    box-shadow: inset 10px 0 14px -12px rgba(36, 22, 16, 0.35);
+    align-items: flex-start;
+    text-align: left;
+  }
 
-  .book-leaf--right .page-turn-hint { display: none; }
-  .book-leaf--left .page-turn-hint { left: 12px; bottom: 8px; font-size: 0.7rem; }
+  .book-cover-box { max-width: 100%; aspect-ratio: 4 / 3; }
+  .book-chapter-tag { font-size: 0.65rem; padding: 3px 8px; margin-bottom: 6px; }
+  .book-leaf--right h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .book-leaf--right p { font-size: 0.76rem; line-height: 1.38; margin-bottom: 10px; }
+  .book-open-btn { padding: 7px 12px; font-size: 0.76rem; }
+  .page-turn-hint { font-size: 0.62rem; bottom: 6px; }
+  .book-leaf--left .page-turn-hint { left: 8px; }
+  .book-leaf--right .page-turn-hint { right: 8px; }
 
-  /* Animación 3D visible en móvil */
   .flip-sheet {
-    display: block;
-    top: 8px;
-    bottom: 8px;
-    left: 8px;
-    right: 8px;
-    width: auto;
-    height: auto;
-    border-radius: 12px;
-    z-index: 15;
-    backface-visibility: hidden;
-    background: linear-gradient(110deg, #e5d5b7 0%, var(--theme-paper) 55%, #cbb48c 100%);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    top: 6px;
+    bottom: 6px;
+    width: calc(50% - 6px);
   }
-  .flip-sheet.turn-forward {
-    transform-origin: left center;
-    animation: mobileFlipForward 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .flip-sheet.turn-backward {
-    transform-origin: right center;
-    animation: mobileFlipBackward 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
+  .flip-sheet.turn-forward { right: 6px; }
+  .flip-sheet.turn-backward { left: 6px; }
 
   .mobile-book-nav {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    width: min(var(--book-open-mobile-w), 100%);
+    gap: 8px;
+    width: 100%;
     margin: 10px auto 0;
   }
 
@@ -468,16 +443,4 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   .nav-card { min-width: 150px; padding: 11px; flex-shrink: 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-}
-
-@keyframes mobileFlipForward {
-  0%   { opacity: 0.95; transform: rotateY(0deg); }
-  50%  { opacity: 1;    transform: rotateY(-85deg); }
-  100% { opacity: 0;    transform: rotateY(-165deg); }
-}
-
-@keyframes mobileFlipBackward {
-  0%   { opacity: 0.95; transform: rotateY(0deg); }
-  50%  { opacity: 1;    transform: rotateY(85deg); }
-  100% { opacity: 0;    transform: rotateY(165deg); }
 }
