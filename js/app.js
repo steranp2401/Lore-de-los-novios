@@ -229,11 +229,12 @@ function renderBookPageContent(index) {
   const item = BOOK_PAGES[index] || BOOK_PAGES[0];
   applyBookTheme(item);
 
+  const prevHint = index === 0 ? "" : `<span class="page-turn-hint">‹ Toca para retroceder</span>`;
   leftEl.innerHTML = `
     <div class="book-cover-box">
       <img src="${item.image}" alt="${esc(item.title)}" onerror="this.outerHTML='<div class=\\'book-cover-art\\' style=\\'background:${item.gradient}\\'><span>${item.icon}</span><span>${esc(item.title)}</span></div>';" />
     </div>
-    <span class="page-turn-hint">‹ Toca para retroceder</span>
+    ${prevHint}
   `;
 
   rightEl.innerHTML = `
@@ -307,6 +308,24 @@ function initStorybookHub() {
     if (e.target.closest("a, button")) return;
     window.turnBookTo(currentBookPage + 1, "forward");
   });
+
+  const openWrap = document.getElementById("bookOpenWrap");
+  if (openWrap && !document.getElementById("mobileBookNav")) {
+    const nav = document.createElement("div");
+    nav.id = "mobileBookNav";
+    nav.className = "mobile-book-nav";
+    nav.innerHTML = `
+      <button type="button" id="mobilePrevPage">‹ Anterior</button>
+      <button type="button" id="mobileNextPage">Siguiente ›</button>
+    `;
+    openWrap.appendChild(nav);
+    document.getElementById("mobilePrevPage")?.addEventListener("click", () => {
+      window.turnBookTo(currentBookPage - 1, "backward");
+    });
+    document.getElementById("mobileNextPage")?.addEventListener("click", () => {
+      window.turnBookTo(currentBookPage + 1, "forward");
+    });
+  }
 }
 
 /* ===========================
