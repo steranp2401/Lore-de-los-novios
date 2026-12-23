@@ -247,6 +247,57 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .filter-select { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-ink); background: var(--parchment-bg); }
 .gen-pill { background: var(--theme-badge-bg); color: var(--theme-accent); padding: 6px 12px; border-radius: 18px; font-size: 0.78rem; font-weight: 700; border: 1px solid var(--theme-accent); }
 
+/* REJILLA DE RETRATOS CIRCULARES (Vecinos AC y Personajes/Equipo Tales of) */
+.portrait-panel {
+  background: var(--parchment-card);
+  border: 1px solid var(--border-ink);
+  border-radius: 22px;
+  padding: clamp(16px, 3vw, 26px);
+  box-shadow: 0 10px 26px rgba(41, 28, 20, 0.08);
+}
+.portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2.5vw, 24px);
+  align-items: start;
+}
+.portrait-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 18px;
+  background: transparent;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.portrait-card:hover {
+  transform: translateY(-3px);
+  background: rgba(226, 208, 176, 0.35);
+}
+.portrait-avatar {
+  width: clamp(78px, 11vw, 112px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e6dcc8;
+  border: 3px solid var(--theme-accent);
+  box-shadow: 0 6px 14px rgba(24, 18, 14, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+.portrait-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait-name { font-family: 'Fondamento', cursive; font-size: clamp(0.95rem, 1.6vw, 1.12rem); color: var(--ink-dark); line-height: 1.2; }
+.portrait-sub { font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; }
+.portrait-card .delete-btn {
+  top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(251, 246, 235, 0.92); font-size: 0.78rem;
+}
+
 .tree-viewport { background: linear-gradient(180deg, #faf5ea 0%, #ede0c9 100%); border-radius: 16px; border: 1px solid var(--border-ink); padding: 22px 12px; min-height: 280px; overflow-x: auto; text-align: center; }
 .tree-viewport--compact { margin-bottom: 16px; }
 .tree-wrapper { display: inline-block; min-width: 100%; }
@@ -290,13 +341,28 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .cancel-btn { background: transparent; border: 1px solid var(--border-ink); color: var(--ink-dark); padding: 8px 16px; border-radius: 10px; cursor: pointer; }
 
+@media (max-width: 900px) {
+  .portrait-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 760px) {
-  .book-spread-shell { grid-template-columns: 1fr; }
-  .book-gutter { display: none; }
-  .book-leaf { min-height: 250px; border-radius: 14px; }
+  :root { --site-header-h: 64px; }
+
+  .site-header { padding: 0 10px; gap: 6px; }
+  .site-brand { font-size: 0.95rem; }
+  .couple-avatar-btn { width: 38px; height: 38px; font-size: 1rem; }
+  .site-nav a { padding: 6px 10px; font-size: 0.78rem; }
+
+  .storybook-stage { width: calc(100% - 16px); padding: 14px 0 22px; }
+  .book-spread-shell { grid-template-columns: 1fr; padding: 8px; border-radius: 18px; }
+  .book-gutter, .flip-sheet { display: none; }
+  .book-leaf { min-height: auto; padding: 18px 14px 36px; border-radius: 14px; }
   .book-leaf--right { align-items: center; text-align: center; }
-  .flip-sheet { display: none; }
-  .main-layout { grid-template-columns: 1fr; }
-  .sims-sidebar { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
-  .nav-card { min-width: 170px; flex-shrink: 0; }
+
+  .top-controls, .main-layout { width: calc(100% - 16px); }
+  .main-layout { grid-template-columns: 1fr; gap: 14px; }
+  .sims-sidebar { flex-direction: row; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 8px; padding-bottom: 6px; }
+  .nav-card { min-width: 150px; padding: 11px; flex-shrink: 0; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
