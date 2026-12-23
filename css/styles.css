@@ -115,10 +115,10 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .cover-title { font-family: 'Berkshire Swash', cursive; font-size: 1.75rem; font-weight: 400; }
 .cover-seal { margin-top: 8px; background: linear-gradient(135deg, var(--gold), var(--terracotta)); color: #19120c; font-weight: 700; padding: 9px 22px; border-radius: 999px; font-size: 0.9rem; }
 
-/* LIBRO ABIERTO SIEMPRE EN VERTICAL (PC Y MÓVIL) */
+/* LIBRO ABIERTO EN VERTICAL (PC Y MÓVIL) CON ANIMACIÓN 3D */
 .book-topbar {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin-bottom: 12px; padding: 0 4px; flex-wrap: wrap;
+  gap: 12px; margin: 0 auto 12px; width: min(560px, 100%); padding: 0 4px; flex-wrap: wrap;
 }
 .book-dots { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .book-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--forest-dark); background: transparent; cursor: pointer; }
@@ -132,45 +132,109 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   width: min(560px, 100%);
   margin: 0 auto;
   background: linear-gradient(145deg, #4b2f21 0%, #241610 100%);
-  padding: 12px;
+  padding: clamp(10px, 1.8vw, 14px);
   border-radius: 22px;
   border: 3px solid var(--gold);
   box-shadow: 0 24px 52px rgba(24, 18, 14, 0.34), 0 0 32px var(--theme-glow);
-  gap: 10px;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  gap: 0;
 }
 
-.book-gutter,
-.flip-sheet,
-.page-turn-hint {
-  display: none;
+.book-gutter {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  order: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 15, 10, 0.08) 0%,
+    rgba(24, 15, 10, 0.42) 48%,
+    rgba(255, 246, 228, 0.25) 55%,
+    rgba(24, 15, 10, 0.28) 100%
+  );
+  z-index: 6;
+  pointer-events: none;
 }
 
 .book-leaf {
   position: relative;
-  min-height: auto;
-  padding: clamp(18px, 3vw, 28px);
+  padding: clamp(18px, 3vw, 26px);
   background: var(--theme-paper);
-  border-radius: 16px;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  cursor: pointer;
   user-select: none;
   transition: filter 0.2s ease;
 }
 .book-leaf:hover { filter: brightness(0.985); }
-.book-leaf--right { order: 1; }
-.book-leaf--left { order: 2; }
 
-.book-cover-box { width: 100%; max-width: 340px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 2.5px solid var(--theme-accent); box-shadow: 0 10px 22px rgba(24, 18, 14, 0.18); }
+/* Imagen arriba, texto y botón debajo (PC y móvil) */
+.book-leaf--left {
+  order: 1;
+  border-radius: 14px 14px 4px 4px;
+  box-shadow: inset 0 -14px 20px -16px rgba(36, 22, 16, 0.32);
+  padding-bottom: 34px;
+}
+.book-leaf--right {
+  order: 3;
+  border-radius: 4px 4px 14px 14px;
+  box-shadow: inset 0 14px 20px -16px rgba(36, 22, 16, 0.32);
+  padding-bottom: 38px;
+}
+
+.page-turn-hint { position: absolute; bottom: 10px; font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); opacity: 0.85; pointer-events: none; }
+.book-leaf--left .page-turn-hint { left: 16px; }
+.book-leaf--right .page-turn-hint { right: 16px; }
+
+.book-cover-box { width: 100%; max-width: 380px; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; border: 2.5px solid var(--theme-accent); box-shadow: 0 10px 22px rgba(24, 18, 14, 0.18); }
 .book-cover-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .book-cover-art { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fbf6eb; font-family: 'Fondamento', cursive; font-size: 1.35rem; padding: 16px; }
 .book-chapter-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--theme-accent); background: var(--theme-badge-bg); border: 1px solid var(--theme-accent); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-.book-leaf--right h3 { font-family: 'Berkshire Swash', cursive; font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 400; color: var(--forest-dark); margin-bottom: 10px; }
-.book-leaf--right p { color: var(--ink-muted); line-height: 1.6; margin-bottom: 18px; font-size: 0.96rem; max-width: 44ch; }
+.book-leaf--right h3 { font-family: 'Berkshire Swash', cursive; font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 400; color: var(--forest-dark); margin-bottom: 8px; }
+.book-leaf--right p { color: var(--ink-muted); line-height: 1.55; margin-bottom: 16px; font-size: 0.95rem; max-width: 44ch; }
 .book-open-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, var(--theme-accent) 0%, #18221d 100%); color: #fbf6eb; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; }
+
+/* HOJA 3D GIRATORIA EN VERTICAL */
+.flip-sheet {
+  position: absolute;
+  left: clamp(10px, 1.8vw, 14px);
+  right: clamp(10px, 1.8vw, 14px);
+  height: calc(50% - clamp(10px, 1.8vw, 14px));
+  background: linear-gradient(180deg, #e9dcc4 0%, var(--theme-paper) 85%, #d4c09e 100%);
+  border: 1px solid var(--border-ink);
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+.flip-sheet.turn-forward {
+  bottom: clamp(10px, 1.8vw, 14px);
+  transform-origin: top center;
+  border-radius: 4px 4px 14px 14px;
+  animation: sheetTurnForwardV 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.flip-sheet.turn-backward {
+  top: clamp(10px, 1.8vw, 14px);
+  transform-origin: bottom center;
+  border-radius: 14px 14px 4px 4px;
+  animation: sheetTurnBackwardV 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes sheetTurnForwardV {
+  0% { opacity: 0.96; transform: rotateX(0deg); }
+  55% { opacity: 1; transform: rotateX(95deg); }
+  100% { opacity: 0; transform: rotateX(178deg); }
+}
+@keyframes sheetTurnBackwardV {
+  0% { opacity: 0.96; transform: rotateX(0deg); }
+  55% { opacity: 1; transform: rotateX(-95deg); }
+  100% { opacity: 0; transform: rotateX(-178deg); }
+}
 
 /* NAVEGACIÓN DEL LIBRO (PC Y MÓVIL) */
 .mobile-book-nav {
@@ -190,9 +254,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   border-radius: 12px;
   cursor: pointer;
 }
-.mobile-book-nav button:hover {
-  background: var(--parchment-deep);
-}
+.mobile-book-nav button:hover { background: var(--parchment-deep); }
 
 /* FOOTER SIEMPRE COMPLETO */
 .epic-footer {
@@ -253,7 +315,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .filter-select { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-ink); background: var(--parchment-bg); }
 .gen-pill { background: var(--theme-badge-bg); color: var(--theme-accent); padding: 6px 12px; border-radius: 18px; font-size: 0.78rem; font-weight: 700; border: 1px solid var(--theme-accent); }
 
-/* REJILLA DE RETRATOS CIRCULARES (Vecinos AC y Personajes/Equipo Tales of) */
+/* REJILLA DE RETRATOS CIRCULARES */
 .portrait-panel {
   background: var(--parchment-card);
   border: 1px solid var(--border-ink);
@@ -279,10 +341,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   background: transparent;
   transition: transform 0.2s ease, background 0.2s ease;
 }
-.portrait-card:hover {
-  transform: translateY(-3px);
-  background: rgba(226, 208, 176, 0.35);
-}
+.portrait-card:hover { transform: translateY(-3px); background: rgba(226, 208, 176, 0.35); }
 .portrait-avatar {
   width: clamp(78px, 11vw, 112px);
   aspect-ratio: 1 / 1;
@@ -361,7 +420,9 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 
   .storybook-stage { width: calc(100% - 16px); padding: 14px 0 22px; }
   .book-spread-shell { padding: 8px; border-radius: 18px; }
-  .book-leaf { padding: 18px 14px; border-radius: 14px; }
+  .book-leaf { padding: 16px 14px; }
+  .book-leaf--left { padding-bottom: 32px; }
+  .book-leaf--right { padding-bottom: 34px; }
 
   .top-controls, .main-layout { width: calc(100% - 16px); }
   .main-layout { grid-template-columns: 1fr; gap: 14px; }
