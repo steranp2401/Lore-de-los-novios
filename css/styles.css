@@ -119,7 +119,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .cover-title { font-family: 'Berkshire Swash', cursive; font-size: 1.75rem; font-weight: 400; }
 .cover-seal { margin-top: 8px; background: linear-gradient(135deg, var(--gold), var(--terracotta)); color: #19120c; font-weight: 700; padding: 9px 22px; border-radius: 999px; font-size: 0.9rem; }
 
-/* LIBRO ABIERTO EN PC (proporción coherente con la cubierta cerrada) */
+/* LIBRO ABIERTO EN PC */
 .book-topbar {
   display: flex; align-items: center; justify-content: space-between;
   gap: 12px; width: min(var(--book-open-pc-w), 100%); margin: 0 auto 12px; padding: 0 4px; flex-wrap: wrap;
@@ -398,34 +398,37 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 
   .book-leaf {
     min-height: 0;
-    padding: 14px;
+    padding: 12px 14px;
     box-shadow: none !important;
   }
 
-  .book-leaf--left {
+  /* Texto y botón arriba, imagen debajo */
+  .book-leaf--right {
     order: 1;
     border-radius: 12px 12px 0 0;
-    padding-bottom: 10px;
+    padding-top: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px dashed rgba(181, 151, 109, 0.55);
-  }
-
-  .book-leaf--right {
-    order: 2;
-    border-radius: 0 0 12px 12px;
-    padding-top: 12px;
-    padding-bottom: 34px;
     align-items: center;
     text-align: center;
   }
 
-  .book-cover-box { max-width: 100%; aspect-ratio: 16 / 10; max-height: 170px; }
+  .book-leaf--left {
+    order: 2;
+    border-radius: 0 0 12px 12px;
+    padding-top: 12px;
+    padding-bottom: 28px;
+    border-bottom: none;
+  }
+
+  .book-cover-box { max-width: 100%; aspect-ratio: 16 / 10; max-height: 145px; }
   .book-chapter-tag { margin-bottom: 6px; }
   .book-leaf--right h3 { font-size: 1.55rem; margin-bottom: 6px; }
   .book-leaf--right p { font-size: 0.88rem; line-height: 1.45; margin-bottom: 12px; }
   .book-open-btn { padding: 9px 18px; font-size: 0.86rem; }
 
-  .book-leaf--left .page-turn-hint { display: none; }
-  .book-leaf--right .page-turn-hint { right: 12px; bottom: 8px; font-size: 0.7rem; }
+  .book-leaf--right .page-turn-hint { display: none; }
+  .book-leaf--left .page-turn-hint { left: 12px; bottom: 8px; font-size: 0.7rem; }
 
   /* Animación 3D visible en móvil */
   .flip-sheet {
