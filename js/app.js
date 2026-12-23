@@ -348,20 +348,22 @@ async function initAnimalCrossing() {
           (v.species || "").toLowerCase().includes(q) ||
           (v.personality || "").toLowerCase().includes(q)
       );
+      grid.className = "portrait-panel";
       grid.innerHTML = list.length
-        ? list
+        ? `<div class="portrait-grid">${list
             .map(
               (v) => `
-          <div class="info-card">
+          <div class="portrait-card">
             <button class="delete-btn" data-del-type="ac_villagers" data-id="${v.id}" title="Eliminar">✕</button>
-            ${v.image_url ? `<img src="${esc(v.image_url)}" alt="${esc(v.name)}" style="width:100%;height:170px;object-fit:cover;border-radius:12px;">` : ""}
-            <h3>🏡 ${esc(v.name)}</h3>
-            <div style="color:var(--theme-accent);font-size:0.8rem;font-weight:700;">${esc(v.species)}${v.personality ? " · " + esc(v.personality) : ""}</div>
-            ${v.notes ? `<p style="font-size:0.86rem;">${esc(v.notes)}</p>` : ""}
+            <div class="portrait-avatar">
+              ${v.image_url ? `<img src="${esc(v.image_url)}" alt="${esc(v.name)}">` : "🐾"}
+            </div>
+            <div class="portrait-name">${esc(v.name)}</div>
+            ${v.species || v.personality ? `<div class="portrait-sub">${esc(v.species)}${v.personality ? " · " + esc(v.personality) : ""}</div>` : ""}
           </div>`
             )
-            .join("")
-        : `<div class="info-card"><h3>Sin vecinos aún</h3><p>Pulsa «+ Añadir vecino» para registrar tus aldeanos.</p></div>`;
+            .join("")}</div>`
+        : `<p style="text-align:center;color:var(--ink-muted);">Sin vecinos aún. Pulsa «+ Añadir vecino».</p>`;
     } else {
       const list = designs.filter(
         (d) =>
@@ -370,6 +372,7 @@ async function initAnimalCrossing() {
           (d.design_type || "").toLowerCase().includes(q) ||
           (d.code || "").toLowerCase().includes(q)
       );
+      grid.className = "cards-grid";
       grid.innerHTML = list.length
         ? list
             .map(
@@ -807,41 +810,44 @@ async function initTalesOf() {
     if (partyCountEl) partyCountEl.textContent = `${party.length} / 4`;
 
     if (partyGridEl) {
+      partyGridEl.className = "portrait-panel";
       partyGridEl.innerHTML = party.length
-        ? party
+        ? `<div class="portrait-grid">${party
             .map(
               (c) => `
-          <div class="info-card" style="border:2px solid var(--theme-accent);">
-            ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:150px;object-fit:cover;border-radius:10px;">` : ""}
-            <h3>⭐ ${esc(c.name)}</h3>
-            ${c.role_tag ? `<div style="color:var(--theme-accent);font-size:0.78rem;font-weight:700;">${esc(c.role_tag)}</div>` : ""}
-            <button type="button" class="mini-btn" data-toggle-id="${c.id}" data-in-party="true">Quitar del equipo</button>
+          <div class="portrait-card">
+            <div class="portrait-avatar" style="border-width:3.5px;">
+              ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">` : "⭐"}
+            </div>
+            <div class="portrait-name">${esc(c.name)}</div>
+            ${c.role_tag ? `<div class="portrait-sub">${esc(c.role_tag)}</div>` : ""}
+            <button type="button" class="mini-btn" data-toggle-id="${c.id}" data-in-party="true">Quitar</button>
           </div>`
             )
-            .join("")
-        : `<div class="info-card"><p>Aún no has elegido integrantes para tu equipo de este Tales.</p></div>`;
+            .join("")}</div>`
+        : `<p style="text-align:center;color:var(--ink-muted);">Aún no has elegido integrantes para tu equipo.</p>`;
     }
 
     if (rosterGridEl) {
+      rosterGridEl.className = "portrait-panel";
       rosterGridEl.innerHTML = gameChars.length
-        ? gameChars
+        ? `<div class="portrait-grid">${gameChars
             .map(
               (c) => `
-          <div class="info-card">
+          <div class="portrait-card">
             <button class="delete-btn" data-del-char="${c.id}" title="Eliminar">✕</button>
-            ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;height:170px;object-fit:cover;border-radius:10px;">` : ""}
-            <h3>${esc(c.name)}</h3>
-            ${c.role_tag ? `<div style="color:var(--theme-accent);font-size:0.78rem;font-weight:700;">🏷️ ${esc(c.role_tag)}</div>` : ""}
-            ${c.description ? `<p style="font-size:0.84rem;">${esc(c.description)}</p>` : ""}
-            <div class="card-actions-bottom" style="justify-content:flex-start;">
-              <button type="button" class="action-btn" style="padding:6px 12px;font-size:0.8rem;" data-toggle-id="${c.id}" data-in-party="${c.in_party ? "true" : "false"}">
-                ${c.in_party ? "Quitar del equipo" : "+ Añadir a mi equipo"}
-              </button>
+            <div class="portrait-avatar">
+              ${c.image_url ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">` : "📜"}
             </div>
+            <div class="portrait-name">${esc(c.name)}</div>
+            ${c.role_tag ? `<div class="portrait-sub">${esc(c.role_tag)}</div>` : ""}
+            <button type="button" class="mini-btn" data-toggle-id="${c.id}" data-in-party="${c.in_party ? "true" : "false"}">
+              ${c.in_party ? "En equipo ✓" : "+ Equipo"}
+            </button>
           </div>`
             )
-            .join("")
-        : `<div class="info-card"><p>No hay personajes en este juego todavía.</p></div>`;
+            .join("")}</div>`
+        : `<p style="text-align:center;color:var(--ink-muted);">No hay personajes en este juego todavía.</p>`;
     }
 
     document.querySelectorAll("[data-toggle-id]").forEach((btn) => {
@@ -920,7 +926,7 @@ async function initTalesOf() {
 }
 
 /* ===========================
-   LÓGICA DE LOS SIMS (sin cambios)
+   LÓGICA DE LOS SIMS
 =========================== */
 let simsData = [],
   extraLore = [],
