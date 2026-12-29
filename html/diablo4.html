@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diablo IV · El grimorio de los novios</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="has-fixed-header game-page theme-diablo4">
+  <div class="ambient-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="site-brand" href="index.html">✦ Registro de jueguitos</a>
+    <div class="header-couple-slot">
+      <button class="couple-avatar-btn" type="button" aria-label="Retrato de pareja">🔥</button>
+      <nav class="site-nav">
+        <a href="index.html">Inicio</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero game-hero-diablo4">
+    <span class="hero-crest">Santuario · Registro de campaña y builds</span>
+    <h2>Diablo IV</h2>
+    <p>Personajes, clases, aspectos, glifos y notas de temporada de la pareja.</p>
+    <button class="btn-hero" type="button" id="openCreateModalBtn">+ Añadir entrada</button>
+  </section>
+
+  <div class="top-controls">
+    <div class="search-box">
+      <span class="search-icon">🔎</span>
+      <input id="searchInput" type="search" placeholder="Buscar personaje, build, clase o nota..." />
+    </div>
+    <div class="stats-badges">
+      <span class="stat-pill">Entradas: <strong id="totalEntriesCount">0</strong></span>
+      <span class="stat-pill">Temporada: <strong id="seasonLabel">Actual</strong></span>
+    </div>
+  </div>
+
+  <main class="main-layout">
+    <aside class="sims-sidebar" aria-label="Secciones de Diablo IV">
+      <button class="nav-card active" data-tab="roster" type="button">
+        <div class="card-icon-box">⚔️</div>
+        <h3>Personajes</h3>
+        <p>Clases, niveles y roles</p>
+        <div class="card-action-row"><span>Ver</span><span>→</span></div>
+      </button>
+      <button class="nav-card" data-tab="builds" type="button">
+        <div class="card-icon-box">🩸</div>
+        <h3>Builds</h3>
+        <p>Habilidades, aspectos y glifos</p>
+        <div class="card-action-row"><span>Ver</span><span>→</span></div>
+      </button>
+      <button class="nav-card" data-tab="notes" type="button">
+        <div class="card-icon-box">📜</div>
+        <h3>Crónicas</h3>
+        <p>Jefes, eventos y botín</p>
+        <div class="card-action-row"><span>Ver</span><span>→</span></div>
+      </button>
+    </aside>
+
+    <section class="tab-content active" id="tab-roster">
+      <div class="tree-header-flex">
+        <h3>Galería de personajes</h3>
+        <div class="tree-actions-inline">
+          <select class="filter-select" id="classFilter">
+            <option value="all">Todas las clases</option>
+            <option value="Bárbaro">Bárbaro</option>
+            <option value="Druida">Druida</option>
+            <option value="Nigromante">Nigromante</option>
+            <option value="Pícaro">Pícaro</option>
+            <option value="Hechicero">Hechicero</option>
+            <option value="Spiritborn">Spiritborn</option>
+          </select>
+          <span class="gen-pill" id="rosterCounter">0 héroes</span>
+        </div>
+      </div>
+      <div class="portrait-panel">
+        <div class="portrait-grid" id="rosterGrid"></div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-builds">
+      <div class="tree-header-flex">
+        <h3>Builds y equipamiento</h3>
+        <span class="gen-pill" id="buildsCounter">0 builds</span>
+      </div>
+      <div class="cards-grid" id="buildsGrid"></div>
+    </section>
+
+    <section class="tab-content" id="tab-notes">
+      <div class="tree-header-flex">
+        <h3>Crónicas de Santuario</h3>
+        <span class="gen-pill" id="notesCounter">0 notas</span>
+      </div>
+      <div class="cards-grid" id="notesGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="entryModal" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="font-family:'Fondamento',cursive;margin-bottom:12px;">Nueva entrada</h3>
+      <form id="entryForm">
+        <div class="form-group">
+          <label for="entryType">Sección</label>
+          <select id="entryType">
+            <option value="roster">Personaje</option>
+            <option value="builds">Build</option>
+            <option value="notes">Crónica / Nota</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="entryTitle">Nombre / Título</label>
+          <input id="entryTitle" type="text" required placeholder="Ej. Lilith Slayer" />
+        </div>
+        <div class="form-group">
+          <label for="entryClass">Clase / Etiqueta</label>
+          <select id="entryClass">
+            <option value="Bárbaro">Bárbaro</option>
+            <option value="Druida">Druida</option>
+            <option value="Nigromante">Nigromante</option>
+            <option value="Pícaro">Pícaro</option>
+            <option value="Hechicero">Hechicero</option>
+            <option value="Spiritborn">Spiritborn</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="entryNotes">Detalles</label>
+          <textarea id="entryNotes" rows="4" placeholder="Habilidades clave, aspectos, objetivos..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="cancel-btn" type="button" id="cancelModalBtn">Cancelar</button>
+          <button class="action-btn" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="epic-footer">
+    <div class="footer-inner">
+      <div class="footer-cast">
+        <span class="cast-badge">💎</span>
+        <span class="cast-badge">🍃</span>
+        <span class="cast-badge">⚔️</span>
+        <span class="cast-badge">🐉</span>
+        <span class="cast-badge">🏔️</span>
+        <span class="cast-badge">🏛️</span>
+        <span class="cast-badge">🔥</span>
+      </div>
+      <p class="footer-copy">Registro de jueguitos · El grimorio de los novios</p>
+    </div>
+  </footer>
+
+  <script src="js/diablo4.js"></script>
+</body>
+</html>
