@@ -2,11 +2,13 @@ const SUPABASE_URL = "https://sdmlcxqlrywncxtezjsn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_vVuqmA40xDlawc6AhCT1TQ_yZ-j2wz7";
 const COUPLE_AVATAR_STORAGE_KEY = "bitacora_couple_avatar_url";
 const BOOK_OPEN_KEY = "bitacora_book_opened";
+const DIABLO4_STORAGE_KEY = "grimorio_diablo4_v1";
 
 const db =
   window.supabase && typeof window.supabase.createClient === "function"
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
     : null;
+window.db = db;
 
 const BOOK_PAGES = [
   {
@@ -113,6 +115,21 @@ const BOOK_PAGES = [
     paper: "#f8f5fb",
     gradient: "linear-gradient(135deg, #2d1f3d, #634582)",
     icon: "📜"
+  },
+  {
+    chapter: "Capítulo VIII · Santuario",
+    title: "Diablo IV",
+    description:
+      "Personajes, clases, aspectos, glifos y crónicas de temporada de la pareja en Santuario.",
+    image: "assets/games/diablo4.jpg",
+    url: "html/diablo4.html",
+    cta: "Abrir códice de Santuario",
+    accent: "#8f1d18",
+    glow: "rgba(143, 29, 24, 0.28)",
+    badgeBg: "rgba(143, 29, 24, 0.16)",
+    paper: "#fbf5ee",
+    gradient: "linear-gradient(135deg, #4b1513, #8f1d18)",
+    icon: "🔥"
   }
 ];
 
@@ -202,6 +219,7 @@ function mountEpicFooter() {
         <span class="cast-badge" title="Skyrim">🏔️</span>
         <span class="cast-badge" title="Oblivion">🏛️</span>
         <span class="cast-badge" title="Tales of">📜</span>
+        <span class="cast-badge" title="Diablo IV">🔥</span>
       </div>
       <p class="footer-copy">Registro de jueguitos · El grimorio de los novios</p>
     </div>
@@ -945,6 +963,206 @@ async function initTalesOf() {
 }
 
 /* ===========================
+   DIABLO IV
+   Respaldo local + tabla opcional: diablo4_entries
+=========================== */
+async function initDiablo4() {
+  const tableName = "diablo4_entries";
+  const defaults = {
+    roster: [
+      { id: "d4-hero-1", title: "Héroe Principal", heroClass: "Nigromante", notes: "Nivel 60 · Invocaciones y huesos" }
+    ],
+    builds: [
+      { id: "d4-build-1", title: "Build de Temporada", heroClass: "Hechicero", notes: "Enfoque elemental y control de masas" }
+    ],
+    notes: [
+      { id: "d4-note-1", title: "Objetivos en dúo", heroClass: "Spiritborn", notes: "Mareas infernales, jefes atormentados y glifos" }
+    ]
+  };
+
+  let state = (() => {
+    try {
+      const raw = localStorage.getItem(DIABLO4_STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaults));
+      const parsed = JSON.parse(raw);
+      return {
+        roster: Array.isArray(parsed.roster) ? parsed.roster : [],
+        builds: Array.isArray(parsed.builds) ? parsed.builds : [],
+        notes: Array.isArray(parsed.notes) ? parsed.notes : []
+      };
+    } catch {
+      return JSON.parse(JSON.stringify(defaults));
+    }
+  })();
+
+  let activeTab = "roster";
+
+  function saveLocal() {
+    try {
+      localStorage.setItem(DIABLO4_STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+
+  function newId() {
+    return globalThis.crypto?.randomUUID
+      ? crypto.randomUUID()
+      : `d4-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  function render() {
+    const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+    const classFilter = document.getElementById("classFilter")?.value || "all";
+
+    const matchesRoster = (item) => {
+      const textOk = !query || `${item.title} ${item.heroClass} ${item.notes}`.toLowerCase().includes(query);
+      const classOk = classFilter === "all" || item.heroClass === classFilter;
+      return textOk && classOk;
+    };
+    const matchesText = (item) => !query || `${item.title} ${item.heroClass} ${item.notes}`.toLowerCase().includes(query);
+
+    const rosterFiltered = state.roster.filter(matchesRoster);
+    const buildsFiltered = state.builds.filter(matchesText);
+    const notesFiltered = state.notes.filter(matchesText);
+
+    const rosterGrid = document.getElementById("rosterGrid");
+    if (rosterGrid) {
+      rosterGrid.innerHTML =
+        rosterFiltered
+          .map(
+            (item) => `
+          <article class="portrait-card">
+            <button class="delete-btn" type="button" data-section="roster" data-id="${esc(item.id)}" aria-label="Eliminar">✕</button>
+            <div class="portrait-avatar">⚔️</div>
+            <div class="portrait-name">${esc(item.title)}</div>
+            <div class="portrait-sub">${esc(item.heroClass)}</div>
+            ${item.notes ? `<p style="font-size:0.78rem;color:var(--ink-muted);">${esc(item.notes)}</p>` : ""}
+          </article>`
+          )
+          .join("") || '<p style="grid-column:1/-1;color:var(--ink-muted);">Sin personajes que coincidan.</p>';
+    }
+
+    const renderCards = (list, section) =>
+      list
+        .map(
+          (item) => `
+        <article class="info-card">
+          <button class="delete-btn" type="button" data-section="${section}" data-id="${esc(item.id)}" aria-label="Eliminar">✕</button>
+          <span class="book-chapter-tag" style="margin-bottom:0;width:fit-content;">${esc(item.heroClass)}</span>
+          <h4 style="font-family:'Fondamento',cursive;font-size:1.1rem;">${esc(item.title)}</h4>
+          <p style="font-size:0.88rem;color:var(--ink-muted);white-space:pre-line;">${esc(item.notes)}</p>
+        </article>`
+        )
+        .join("") || '<p style="color:var(--ink-muted);">Aún no hay entradas aquí.</p>';
+
+    const buildsGrid = document.getElementById("buildsGrid");
+    const notesGrid = document.getElementById("notesGrid");
+    if (buildsGrid) buildsGrid.innerHTML = renderCards(buildsFiltered, "builds");
+    if (notesGrid) notesGrid.innerHTML = renderCards(notesFiltered, "notes");
+
+    const total = state.roster.length + state.builds.length + state.notes.length;
+    const totalEl = document.getElementById("totalEntriesCount");
+    const rosterEl = document.getElementById("rosterCounter");
+    const buildsEl = document.getElementById("buildsCounter");
+    const notesEl = document.getElementById("notesCounter");
+    if (totalEl) totalEl.textContent = total;
+    if (rosterEl) rosterEl.textContent = `${state.roster.length} héroes`;
+    if (buildsEl) buildsEl.textContent = `${state.builds.length} builds`;
+    if (notesEl) notesEl.textContent = `${state.notes.length} notas`;
+  }
+
+  document.querySelectorAll(".nav-card[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".nav-card[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".tab-content").forEach((sec) => sec.classList.toggle("active", sec.id === `tab-${activeTab}`));
+    });
+  });
+
+  const modal = document.getElementById("entryModal");
+  document.getElementById("openCreateModalBtn")?.addEventListener("click", () => {
+    const typeSelect = document.getElementById("entryType");
+    if (typeSelect) typeSelect.value = activeTab;
+    if (modal) modal.style.display = "flex";
+  });
+  document.getElementById("cancelModalBtn")?.addEventListener("click", () => {
+    if (modal) modal.style.display = "none";
+  });
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) modal.style.display = "none";
+  });
+
+  document.getElementById("entryForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const section = document.getElementById("entryType")?.value || "roster";
+    const title = document.getElementById("entryTitle")?.value.trim() || "";
+    const heroClass = document.getElementById("entryClass")?.value || "Bárbaro";
+    const notes = document.getElementById("entryNotes")?.value.trim() || "";
+    if (!title) return;
+
+    const entry = { id: newId(), title, heroClass, notes };
+    state[section].unshift(entry);
+    saveLocal();
+    render();
+    e.target.reset();
+    if (modal) modal.style.display = "none";
+
+    if (db) {
+      try {
+        await db.from(tableName).upsert({
+          id: entry.id,
+          section,
+          title: entry.title,
+          hero_class: entry.heroClass,
+          notes: entry.notes
+        });
+      } catch {}
+    }
+  });
+
+  document.addEventListener("click", async (e) => {
+    const del = e.target.closest(".delete-btn[data-id]");
+    if (!del) return;
+    const { section, id } = del.dataset;
+    if (!state[section]) return;
+    state[section] = state[section].filter((item) => item.id !== id);
+    saveLocal();
+    render();
+
+    if (db) {
+      try {
+        await db.from(tableName).delete().eq("id", id);
+      } catch {}
+    }
+  });
+
+  document.getElementById("searchInput")?.addEventListener("input", render);
+  document.getElementById("classFilter")?.addEventListener("change", render);
+
+  render();
+
+  if (db) {
+    try {
+      const { data, error } = await db.from(tableName).select("*").order("created_at", { ascending: false });
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const next = { roster: [], builds: [], notes: [] };
+        for (const row of data) {
+          const section = ["roster", "builds", "notes"].includes(row.section) ? row.section : "notes";
+          next[section].push({
+            id: String(row.id),
+            title: row.title || "",
+            heroClass: row.hero_class || "Bárbaro",
+            notes: row.notes || ""
+          });
+        }
+        state = next;
+        saveLocal();
+        render();
+      }
+    } catch {}
+  }
+}
+
+/* ===========================
    LÓGICA DE LOS SIMS
 =========================== */
 let simsData = [],
@@ -1394,4 +1612,5 @@ document.addEventListener("DOMContentLoaded", () => {
   else if (game === "oblivion") initOblivion();
   else if (game === "skyrim") initSkyrim();
   else if (game === "taleof") initTalesOf();
+  else if (game === "diablo4") initDiablo4();
 });
