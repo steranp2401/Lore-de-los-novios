@@ -446,3 +446,21 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   .cards-grid { grid-template-columns: 1fr; }
   .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+.theme-diablo4 {
+  --theme-accent: #8f1d18;
+  --theme-glow: rgba(143, 29, 24, 0.28);
+  --theme-badge-bg: rgba(143, 29, 24, 0.16);
+  --theme-paper: #fbf5ee;
+}
+.game-hero-diablo4 {
+  background: radial-gradient(circle at 50% 20%, #4b1513 0%, #230c0b 72%, #110606 100%);
+  border-bottom-color: var(--gold) !important;
+}
+.game-hero-diablo4 h2,
+.game-hero-diablo4 p {
+  color: #f6e7dc;
+}
+.theme-diablo4 .info-card {
+  border-radius: 8px;
+  border-top: 3px solid var(--theme-accent);
+}
