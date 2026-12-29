@@ -4,25 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diablo IV · El grimorio de los novios</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
 </head>
-<body class="has-fixed-header game-page theme-diablo4">
-  <div class="ambient-layer" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="site-brand" href="index.html">✦ Registro de jueguitos</a>
-    <div class="header-couple-slot">
-      <button class="couple-avatar-btn" type="button" aria-label="Retrato de pareja">🔥</button>
-      <nav class="site-nav">
-        <a href="index.html">Inicio</a>
-      </nav>
-    </div>
-  </header>
+<body class="has-fixed-header game-page theme-diablo4" data-base="../" data-game="diablo4">
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
 
   <section class="hero game-hero-diablo4">
     <span class="hero-crest">Santuario · Registro de campaña y builds</span>
     <h2>Diablo IV</h2>
-    <p>Personajes, clases, aspectos, glifos y notas de temporada de la pareja.</p>
+    <p>Personajes, clases, aspectos, glifos y crónicas de temporada de la pareja.</p>
     <button class="btn-hero" type="button" id="openCreateModalBtn">+ Añadir entrada</button>
   </section>
 
@@ -136,21 +126,7 @@
     </div>
   </div>
 
-  <footer class="epic-footer">
-    <div class="footer-inner">
-      <div class="footer-cast">
-        <span class="cast-badge">💎</span>
-        <span class="cast-badge">🍃</span>
-        <span class="cast-badge">⚔️</span>
-        <span class="cast-badge">🐉</span>
-        <span class="cast-badge">🏔️</span>
-        <span class="cast-badge">🏛️</span>
-        <span class="cast-badge">🔥</span>
-      </div>
-      <p class="footer-copy">Registro de jueguitos · El grimorio de los novios</p>
-    </div>
-  </footer>
-
-  <script src="js/diablo4.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/app.js"></script>
 </body>
 </html>
