@@ -234,6 +234,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .theme-skyrim { --theme-accent: #35638a; --theme-glow: rgba(53, 99, 138, 0.25); --theme-badge-bg: rgba(53, 99, 138, 0.16); }
 .theme-oblivion { --theme-accent: #9c6b1f; --theme-glow: rgba(156, 107, 31, 0.25); --theme-badge-bg: rgba(156, 107, 31, 0.16); }
 .theme-taleof { --theme-accent: #634582; --theme-glow: rgba(99, 69, 130, 0.25); --theme-badge-bg: rgba(99, 69, 130, 0.16); }
+.theme-diablo4 { --theme-accent: #8f1d18; --theme-glow: rgba(143, 29, 24, 0.28); --theme-badge-bg: rgba(143, 29, 24, 0.16); --theme-paper: #fbf5ee; }
 
 .game-page .hero { text-align: center; padding: clamp(28px, 5vw, 44px) 16px 32px; border-bottom: 3px solid var(--border-ink); }
 .game-page .hero h2 { font-family: 'Berkshire Swash', cursive; font-size: clamp(1.7rem, 4vw, 2.7rem); font-weight: 400; margin-bottom: 8px; }
@@ -248,6 +249,8 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .game-hero-skyrim { background: radial-gradient(circle at 50% 20%, #e4eff7 0%, #a5c0d4 68%, #5e809b 100%); border-bottom-color: #2b4e6b !important; }
 .game-hero-oblivion { background: radial-gradient(circle at 50% 20%, #fbf1d7 0%, #e4cb93 68%, #b89146 100%); border-bottom-color: #9c6b1f !important; }
 .game-hero-taleof { background: radial-gradient(circle at 50% 20%, #f3ecfa 0%, #d8c8ec 68%, #a993c4 100%); border-bottom-color: #634582 !important; }
+.game-hero-diablo4 { background: radial-gradient(circle at 50% 20%, #4b1513 0%, #230c0b 72%, #110606 100%); border-bottom-color: var(--gold) !important; }
+.game-hero-diablo4 h2, .game-hero-diablo4 p { color: #f6e7dc; }
 
 .top-controls { position: relative; z-index: 2; width: min(1240px, 100% - 24px); margin: 18px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .search-box { flex: 1; min-width: 210px; position: relative; }
@@ -347,6 +350,7 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
 .theme-skyrim .info-card { border-radius: 8px; background: #f4f8fb; }
 .theme-oblivion .info-card { border-radius: 14px; border-top: 4px solid var(--gold); }
 .theme-ac .info-card { border-radius: 24px; background: #f8fcf5; }
+.theme-diablo4 .info-card { border-radius: 8px; border-top: 3px solid var(--theme-accent); }
 
 #simsGrid.sims-list-mode { display: flex !important; flex-direction: column !important; gap: 14px !important; }
 .sim-expanded-card { background: var(--parchment-card); border: 1px solid var(--border-ink); border-radius: 16px; padding: 16px; position: relative; display: flex; flex-direction: column; gap: 8px; }
@@ -445,22 +449,4 @@ body.has-fixed-header { padding-top: var(--site-header-h); }
   .nav-card { min-width: 150px; padding: 11px; flex-shrink: 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-}
-.theme-diablo4 {
-  --theme-accent: #8f1d18;
-  --theme-glow: rgba(143, 29, 24, 0.28);
-  --theme-badge-bg: rgba(143, 29, 24, 0.16);
-  --theme-paper: #fbf5ee;
-}
-.game-hero-diablo4 {
-  background: radial-gradient(circle at 50% 20%, #4b1513 0%, #230c0b 72%, #110606 100%);
-  border-bottom-color: var(--gold) !important;
-}
-.game-hero-diablo4 h2,
-.game-hero-diablo4 p {
-  color: #f6e7dc;
-}
-.theme-diablo4 .info-card {
-  border-radius: 8px;
-  border-top: 3px solid var(--theme-accent);
 }
